@@ -41,6 +41,7 @@ l.href='/assets/saha/kapak-korfez-'+(v==='altin'||v==='aksam'?'batim-':'')+(matc
 <link rel="stylesheet" href="/assets/vitrin.css?v=660a38d0">
 <link rel="stylesheet" href="/assets/elemental.css?v=0aef2f86">
 <link rel="stylesheet" href="/assets/evren.css?v=02e61f98">
+<link rel="stylesheet" href="/assets/sinema/sinema.css?v=096a3887">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"VideoObject","name":"Türbin nasıl elektrik üretir?","description":"Rüzgâr kanattan şebekeye: kaldırma kuvveti, dişli kutusu, jeneratör ve trafo. Rüzgâr türbini saha servis teknikeri Soner Soylu'dan 52 saniyelik anlatım.","thumbnailUrl":"https://sonersoylu.com/assets/video/turbin-elektrik.webp","contentUrl":"https://sonersoylu.com/assets/video/turbin-elektrik.mp4","uploadDate":"2026-10-02T07:30:00+03:00","duration":"PT52S","inLanguage":"tr","creator":{"@type":"Person","name":"Soner Soylu","url":"https://sonersoylu.com/"}}
@@ -182,6 +183,30 @@ b.classList.add('dny-hazirlaniyor');}catch(e){}})();</script>
       <p class="ralan-hata" id="rHata" role="status" hidden><span id="rHataMetin"></span> <button type="button" id="rYeniden">Yeniden dene</button></p>
       <p class="ralan-not"><span class="ralan-uzun">Open-Meteo tahmini; güç ve devir modelden hesaplanır, ölçüm değildir.</span><span class="ralan-kisa">Tahmin ve model, ölçüm değil.</span> <a href="/ruzgar/">Canlı rüzgâr &#8594;</a></p>
     </div>
+  </div>
+</section>
+
+<section id="sinema" class="sn" data-surum="2" aria-labelledby="sn-b">
+  <div class="sn-sahne">
+    <canvas class="sn-tuval" aria-hidden="true"></canvas>
+    <div class="sn-kare sn-kare-1" aria-hidden="true"></div><div class="sn-kare sn-kare-2" aria-hidden="true"></div><div class="sn-kare sn-kare-3" aria-hidden="true"></div>
+    <div class="sn-kare sn-kare-4" aria-hidden="true"></div><div class="sn-kare sn-kare-5" aria-hidden="true"></div><div class="sn-kare sn-kare-6" aria-hidden="true"></div>
+    <div class="sn-serit sn-serit-u" aria-hidden="true"></div><div class="sn-serit sn-serit-a" aria-hidden="true"></div>
+    <p class="sn-yuk" aria-hidden="true">Sahne kuruluyor</p>
+    <button type="button" class="sn-ses" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z"/><path class="sn-ses-dalga" d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8"/></svg><span>Sesi aç</span></button>
+    <p class="sn-not">Temsili 3B görselleştirme. Rotor çapı ve kule yüksekliği Nordex'in yayımladığı verilerden; ayrıntılar temsilîdir.</p>
+    <div class="sn-yazi">
+      <h2 id="sn-b" class="gizli">Rüzgârın içinde: Nordex N175/6.X, fırtınadan şafağa</h2>
+      <ol class="sn-kartlar">
+        <li class="sn-k sn-acik"><span class="sn-no">01 · Fırtına</span><p class="sn-b">Gece. Fırtına. Sırtta bir makine.</p><p class="sn-a">Nordex N175/6.X: Delta4000 serisinin 175 metrelik rotorlu türbini.</p></li>
+        <li class="sn-k" aria-hidden="true"><span class="sn-no">02 · Ölçek</span><p class="sn-b">Dipten bakınca kule bulutlara karışır.</p><p class="sn-a">Bu modelde göbek yüksekliği 199 metreye kadar çıkabiliyor. Tepeye giden yol, şu ışığı yanan kapıdan başlar ve kulenin içinden geçer.</p></li>
+        <li class="sn-k" aria-hidden="true"><span class="sn-no">03 · Kanat</span><p class="sn-b">Bulutun içinden geçen bir kanat.</p><p class="sn-a">175 metrelik rotor, bir futbol sahasının boyundan daha geniş bir daire tarar.</p></li>
+        <li class="sn-k" aria-hidden="true"><span class="sn-no">04 · Şafak</span><p class="sn-b">Fırtına diner, ışık gelir.</p><p class="sn-a">N175/6.X, rüzgârı hafif sahalar için tasarlandı. Nordex'e göre bu sahalarda önceki modellerden yüzde 22'ye kadar fazla enerji üretiyor.</p></li>
+        <li class="sn-k" aria-hidden="true"><span class="sn-no">05 · Zirve</span><p class="sn-b">Zirveden ufka.</p><p class="sn-a">Sırt boyunca dizilen türbinler aynı rüzgârı karşılar; her biri yüzünü rüzgâra döner.</p></li>
+        <li class="sn-k sn-son" aria-hidden="true"><span class="sn-no">06 · Rüzgârın içinde</span><p class="sn-b">Rüzgârın içinde.</p><p class="sn-a">Nordex N175/6.X · 175 m rotor · 7,3 MW güç moduna kadar.</p><a class="sn-dg" href="/deneyim/">Türbinin içine gir <span aria-hidden="true">&#8599;</span></a></li>
+      </ol>
+    </div>
+    <div class="sn-ilerleme" aria-hidden="true"><i></i></div>
   </div>
 </section>
 
@@ -378,6 +403,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 document.querySelectorAll('.el-proje figure,.el-kare').forEach(function(el){io.observe(el);});})();</script>
 <script src="/assets/site.js?v=c93d04fe" defer></script>
 <script src="/assets/ara.js?v=64c12366" defer></script>
+<script src="/assets/sinema/sinema.js?v=355c8149" defer></script>
 <script>
 (function () {
   /* mobil menü */
