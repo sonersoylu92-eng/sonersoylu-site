@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ekran — sonersoylu.com</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="description" content="Saat, tarih ve göbek yüksekliğinde rüzgâr; ekranı açık tutan sade gece ekranı.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Ekran">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="/ekran/ekran.webmanifest">
+<link rel="apple-touch-icon" href="/ekran/ikon.png">
+<style>
+  :root { --sonuk:.62; --ikincil:rgba(255,255,255,.42); }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body {
+    height:100%; background:#000; color:#fff; overflow:hidden;
+    font-family:-apple-system,"SF Pro Display",system-ui,sans-serif;
+    -webkit-user-select:none; user-select:none; -webkit-font-smoothing:antialiased;
+  }
+  #ekr {
+    height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:0; padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);
+    opacity:var(--sonuk); transition:opacity .8s ease, transform 2.4s ease; will-change:transform;
+  }
+  body.kis { --sonuk:.20; }
+  .saat { font-size:22vw; font-weight:200; letter-spacing:-.035em; line-height:1; font-variant-numeric:tabular-nums; }
+  .sn   { font-size:5.4vw; font-weight:300; color:var(--ikincil); margin-top:.35rem; font-variant-numeric:tabular-nums; }
+  .trh  { font-size:4.4vw; font-weight:400; color:var(--ikincil); margin-top:1.4rem; }
+
+  .ruz { margin-top:3rem; display:flex; gap:7vw; align-items:flex-start; }
+  .sh  { text-align:center; }
+  .sh .ad  { font-size:2.9vw; letter-spacing:.14em; text-transform:uppercase; color:var(--ikincil); }
+  .sh .dg  { font-size:10vw; font-weight:250; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .sh .ok  { font-size:5vw; font-weight:300; }
+  .sh .alt { font-size:2.8vw; color:var(--ikincil); margin-top:.1rem; }
+
+  .gun { margin-top:2.4rem; font-size:2.9vw; color:var(--ikincil); letter-spacing:.02em; }
+  .drm { position:fixed; left:0; right:0; bottom:calc(env(safe-area-inset-bottom) + .9rem);
+         text-align:center; font-size:2.5vw; color:rgba(255,255,255,.22); }
+  .uyari { color:#FFD60A; }
+</style>
+</head>
+<body>
+<div id="ekr">
+  <div class="saat" id="saat">--:--</div>
+  <div class="sn" id="sn">00</div>
+  <div class="trh" id="trh">—</div>
+  <div class="ruz" id="ruz"></div>
+  <div class="gun" id="gun"></div>
+</div>
+<div class="drm" id="drm">dokun: karart</div>
+
+<script>
+const SAHALAR = [["aliaga","Aliağa"],["bergama","Bergama"]];
+const OKLAR = ["↓","↙","←","↖","↑","↗","→","↘"];
+const ADLAR = ["K","KD","D","GD","G","GB","B","KB"];
+const CUT_IN = 3, NOMINAL = 12, CUT_OUT = 25;
+const GUNLER = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+const AYLAR = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+
+const iki = n => String(n).padStart(2,"0");
+const dilim = d => Math.round(((d % 360) / 45)) % 8;
+
+function renk(h){
+  if (h < CUT_IN)   return "#8E8E93";  // üretim yok
+  if (h >= CUT_OUT) return "#FF453A";  // durma eşiği
+  if (h >= NOMINAL) return "#FFD60A";  // yüksek
+  return "#30D158";                    // üretimde
+}
+
+function saatiYaz(){
+  const d = new Date();
+  saat.textContent = iki(d.getHours()) + ":" + iki(d.getMinutes());
+  sn.textContent   = iki(d.getSeconds());
+  trh.textContent  = d.getDate() + " " + AYLAR[d.getMonth()] + " " + GUNLER[d.getDay()];
+  // gece kendiliğinden daha sönük
+  const s = d.getHours();
+  document.body.classList.toggle("gece", s >= 22 || s < 7);
+  document.documentElement.style.setProperty("--sonuk",
+    document.body.classList.contains("kis") ? ".20" : (s >= 22 || s < 7 ? ".44" : ".62"));
+}
+
+async function sahaVerisi(anahtar, ad){
+  const r = await fetch("/api/ruzgar?s=" + anahtar, { cache:"no-store" });
+  if (!r.ok) throw new Error("kaynak");
+  const d = await r.json();
+  const c = d.current || {}, g = d.daily || {};
+  return {
+    ad,
+    hiz:   Math.round((c.wind_speed_120m ?? c.wind_speed_10m ?? 0) * 10) / 10,
+    yon:   c.wind_direction_120m ?? 0,
+    hamle: Math.round((c.wind_gusts_10m ?? 0) * 10) / 10,
+    sic:   Math.round(c.temperature_2m ?? 0),
+    dogus: (g.sunrise || [])[0] || "",
+    batis: (g.sunset  || [])[0] || ""
+  };
+}
+
+function saatKismi(iso){ return iso ? iso.slice(11,16) : "--:--"; }
+
+async function ruzgariYaz(){
+  try {
+    const veri = await Promise.all(SAHALAR.map(([k,a]) => sahaVerisi(k,a)));
+    ruz.innerHTML = veri.map(v => {
+      const i = dilim(v.yon);
+      return '<div class="sh">'
+        + '<div class="ad">' + v.ad + '</div>'
+        + '<div class="dg" style="color:' + renk(v.hiz) + '">'
+        +   '<span class="ok">' + OKLAR[i] + '</span> ' + v.hiz.toFixed(1)
+        + '</div>'
+        + '<div class="alt">m/s · ' + ADLAR[i] + ' · hamle ' + v.hamle.toFixed(1) + ' · ' + v.sic + '°</div>'
+        + '</div>';
+    }).join("");
+    const v = veri[0];
+    gun.textContent = "☀ " + saatKismi(v.dogus) + "   ☾ " + saatKismi(v.batis);
+    const d = new Date();
+    drm.textContent = "göbek yüksekliği 120 m · " + iki(d.getHours()) + ":" + iki(d.getMinutes()) + " · dokun: karart";
+    drm.classList.remove("uyari");
+  } catch (e) {
+    drm.textContent = "rüzgâr verisi alınamadı · dokun: karart";
+    drm.classList.add("uyari");
+  }
+}
+
+// ekranı açık tut
+let kilit = null;
+async function acikTut(){
+  try {
+    if ("wakeLock" in navigator && !kilit) {
+      kilit = await navigator.wakeLock.request("screen");
+      kilit.addEventListener("release", () => { kilit = null; });
+    }
+  } catch (e) {}
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") { kilit = null; acikTut(); saatiYaz(); ruzgariYaz(); }
+});
+
+// yanma koruması: içerik her dakika birkaç piksel kayar
+function kaydir(){
+  const x = (Math.random()*18 - 9).toFixed(1), y = (Math.random()*18 - 9).toFixed(1);
+  ekr.style.transform = "translate(" + x + "px," + y + "px)";
+}
+
+// dokunuş: iyice kıs / normale dön
+document.body.addEventListener("click", () => {
+  document.body.classList.toggle("kis");
+  saatiYaz();
+});
+
+saatiYaz();  setInterval(saatiYaz, 1000);
+ruzgariYaz(); setInterval(ruzgariYaz, 10*60*1000);
+kaydir();     setInterval(kaydir, 60*1000);
+acikTut();
+document.body.addEventListener("touchstart", acikTut, { passive:true, once:true });
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "Ekran",
+  "short_name": "Ekran",
+  "start_url": "/ekran/",
+  "scope": "/ekran/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "/ekran/ikon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}
