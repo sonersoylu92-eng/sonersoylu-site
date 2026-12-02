@@ -1,6 +1,6 @@
 # Dizi projesi — "KAYIT DIŞI" · ana plan
 
-Son güncelleme: 2 Aralık 2026 · Durum: **3. adım bitti, 4. ve 5. adım senden bekliyor.**
+Son güncelleme: 2 Aralık 2026 · Durum: **4b bitti. 4 (kanalı açmak) ve 5 (ElevenLabs) senden bekliyor.**
 
 ## Alınan kararlar (2 Aralık 2026)
 | Konu | Karar |
@@ -45,10 +45,10 @@ sinyal verir.
 | # | Adım | Kim | Durum |
 |---|---|---|---|
 | 1 | Kararlar: tür, ses, bütçe, kanal | Sen | ✅ |
-| 2 | Hikâye bibliası + 8 bölümlük sezon planı → `kayit-disi/BIBLE.md` | Ben | ✅ **onayını bekliyor** |
-| 3 | Bölüm 1 senaryosu (959 kelime, tahmini 9–10 dk) → `kayit-disi/bolum-01/senaryo.md` | Ben | ✅ **onayını bekliyor** |
-| 4 | Yeni kanalı aç (aşağıda, ~2 dk) | Sen | sırada |
-| 4b | Kanal logosu, kapak görseli, açıklama metni | Ben | 4'ten sonra |
+| 2 | Hikâye bibliası + 8 bölümlük sezon planı → `kayit-disi/BIBLE.md` | Ben | ✅ |
+| 3 | Bölüm 1 senaryosu (959 kelime, tahmini 9–10 dk) → `kayit-disi/bolum-01/senaryo.md` | Ben | ✅ onaylandı (2 Ara) |
+| 4 | Yeni kanalı aç: ad **Gece Arşivi** (2 Ara kararı) → `kanal/KANAL.md` | Sen | sırada |
+| 4b | Logo, kapak görseli, açıklama, anahtar kelimeler → `kanal/` | Ben | ✅ |
 | 5 | ElevenLabs Starter üyeliği. Ödeme tuşu sende. Bitince "hazır" de; anahtarı güvenli bir formla isterim, sohbete yapıştırma. | Sen → Ben | sırada |
 | 6 | Sesleri seç (Defne, Nermin, Selma, Ozan, anonsçu), seslendir, Whisper ile geri yazdırıp kontrol et | Ben | |
 | 7 | Ses tasarımı: bant cızırtısı, kaset filtresi, yağmur, telefon, drone müzik | Ben | |
@@ -76,6 +76,7 @@ sinyal verir.
 
 ## Dosyalar
 - `PLAN.md` — bu dosya
+- `kanal/` — logo (SVG + 800 px PNG), kapak görseli (2560×1440 JPG, kaynağı `banner.html`), `KANAL.md` metin paketi
 - `kayit-disi/BIBLE.md` — karakterler, sezon sırrı, 8 bölüm planı, ses kadrosu
 - `kayit-disi/bolum-01/senaryo.md` — Bölüm 1 senaryosu (zaman, ses, görsel notları)
 
