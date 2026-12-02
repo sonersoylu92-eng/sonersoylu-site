@@ -46,7 +46,7 @@ DEFNE: Benim dinleyebileceğim bir anne sesi yok. Evlatlığım. On sekiz yaşı
 
 > Yağmurlu cam, sokak lambası. Daktiloyla: "27 Kasım 2026 · 19.40"
 
-DEFNE: Kasımın son perşembesiydi. Kapatmak üzereydim. Kapıda altmışlarında bir kadın duruyordu. Elinde ıslak bir ayakkabı kutusu vardı.
+DEFNE: Kasımın son cumasıydı. Kapatmak üzereydim. Kapıda altmışlarında bir kadın duruyordu. Elinde ıslak bir ayakkabı kutusu vardı.
 
 SELMA: Kaset aktarıyorsunuz, değil mi?
 

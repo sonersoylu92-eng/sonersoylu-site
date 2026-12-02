@@ -30,7 +30,7 @@ kasetinde kendi adını duyar; kasetler çoğaldıkça bir köyün 30 yıllık s
 
 ## Mekânlar
 - **Manyetik** — Alsancak'ta bodrum kat stüdyo: kaset çalarlar, makaralı teyp, spektrogram ekranı, nem kokusu.
-- **Yelkıran** (uydurma) — Ege'de bir yarımadanın ucunda köy; karşısında Midilli görünür. Uçurum: "Gelin Kayası".
+- **Yelkıran** (uydurma) — Dikili kıyısında (Çandarlı yarımadası tarafı) bir yarımadanın ucunda köy; kuzeybatıda Midilli görünür. Karaburun **değil**: Karaburun'un karşısı Sakız Adası. Uçurum: "Gelin Kayası".
 - **Hüsnü'nün evi** — Duvarın içinde kaset saklama bölmesi (4. bölüm).
 
 ## Gerçek (sezon sırrı — izleyiciye söylenmez)
@@ -58,7 +58,7 @@ kasetinde kendi adını duyar; kasetler çoğaldıkça bir köyün 30 yıllık s
 | 4 | Kasetçi | Duvardaki kasetler | Hüsnü'nün evinde duvar bölmesi, 12 kaset. Birinde Hüsnü'nün 2026 sesi: "Bunu dinliyorsan ben ölmüşüm." | Kasetlerden biri Midilli damgalı bir zarfın içinde, tarih 2019. |
 | 5 | Gurbet | Sesli mektuplar | Midilli'den gelen sesli mektuplar: bir kadın her yıl aynı gün konuşuyor. Manyetik'e hırsız girer, kasetler çalınır. | Çalınmayan tek kaset Defne'nin evinde. Üstünde: "Gelin Kayası". |
 | 6 | Gelin Kayası | Uçurum kaydı | Defne uçurum kaydını temizler: boğuşma, düşüş, bir kadının çığlığı. | Son 40 saniye silinmiş, silme izi yeni: 2026. |
-| 7 | Anne | Yurt kaydı | Defne evlat edinme dosyasını açar: "Biyolojik anne: N.Y., 1992, Karaburun." | Kemal, Manyetik'in kapısında: "Bir kasedim sende." |
+| 7 | Anne | Yurt kaydı | Defne evlat edinme dosyasını açar: "Biyolojik anne: N.Y., 1992, Dikili." | Kemal, Manyetik'in kapısında: "Bir kasedim sende." |
 | 8 | Son Kayıt | Canlı telefon | Gerçek ortaya çıkar (yukarıdaki 4–5). Kemal'le yüzleşme. | Telefon çalar, Midilli kodu. Bir kadın sesi: "Defne." |
 
 ## Seslendirme kadrosu (ElevenLabs)

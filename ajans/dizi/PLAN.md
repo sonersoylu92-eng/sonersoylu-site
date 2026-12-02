@@ -52,7 +52,7 @@ sinyal verir.
 | 5 | ElevenLabs Starter üyeliği. Ödeme tuşu sende. Bitince "hazır" de; anahtarı güvenli bir formla isterim, sohbete yapıştırma. | Sen → Ben | sırada |
 | 6 | Sesleri seç (Defne, Nermin, Selma, Ozan, anonsçu), seslendir, Whisper ile geri yazdırıp kontrol et | Ben | |
 | 7 | Ses tasarımı: bant cızırtısı, kaset filtresi, yağmur, telefon, drone müzik | Ben | |
-| 8 | Görseller (1920×1080): kaset, spektrogram, etiketler, harita, gazete, zarf + her sahneden kare kontrolü | Ben | |
+| 8 | Görseller (1920×1080): kaset, spektrogram, etiketler, harita, gazete, zarf + her sahneden kare kontrolü | Ben | 🟡 10 karelik görsel kit hazır (`kayit-disi/gorsel/kit.html`, önizleme `pano.jpg`); hareket ve spektrogram sesten sonra |
 | 9 | Render + .srt altyazı + 1280×720 kapak + bölüm zaman damgaları | Ben | |
 | 10 | Yayın paketi: başlık (≤60 karakter), açıklama, etiketler, oynatma listesi, kurgu/yapay zekâ beyanı | Ben | |
 | 11 | YouTube'a yükle (paket kopyala-yapıştır hazır, Cuma 20.00 prömiyer) | Sen | |
@@ -79,6 +79,11 @@ sinyal verir.
 - `kanal/` — logo (SVG + 800 px PNG), kapak görseli (2560×1440 JPG, kaynağı `banner.html`), `KANAL.md` metin paketi
 - `kayit-disi/BIBLE.md` — karakterler, sezon sırrı, 8 bölüm planı, ses kadrosu
 - `kayit-disi/bolum-01/senaryo.md` — Bölüm 1 senaryosu (zaman, ses, görsel notları)
+- `kayit-disi/gorsel/` — görsel kit (jenerik, kaset, etiketler, harita, baskı izi, gazete, zarf, yağmur, son ekran, stüdyo tabelası)
+
+## Düzeltme notları
+- 2 Ara: 27 Kasım 2026 cuma → senaryoda "son perşembesiydi" yerine "son cumasıydı".
+- 2 Ara: Yelkıran'ın yeri Karaburun değil, Dikili kıyısı (Karaburun'un karşısı Sakız; Midilli Dikili/Ayvalık karşısı).
 
 ## Kaynaklar
 - YouTube 2027 eşik değişikliği: blog.youtube "youtube-partner-program-updates-2027-new-opportunities-earn";

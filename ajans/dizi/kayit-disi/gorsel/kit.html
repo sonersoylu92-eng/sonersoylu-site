@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Kayıt Dışı görsel kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&family=PT+Serif:wght@400;700&family=Playfair+Display:wght@700;800;900&display=block" rel="stylesheet">
+<style>
+:root{--gece:#07090F;--lacivert:#141B29;--amber:#E2B865;--krem:#F1DDAE;--kirmizi:#B3362B;--kagit:#ECE3CC;--murekkep:#22263A}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000}
+.kare{width:1920px;height:1080px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 70% 70% at 50% 45%,#182030 0%,#0B0F18 60%,#05070B 100%);color:var(--krem)}
+.kare::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 80% 80% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.tane{position:absolute;inset:0;opacity:.10;mix-blend-mode:screen;pointer-events:none;z-index:5}
+.orta{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.daktilo{font-family:'Courier Prime',monospace}
+.el{font-family:'Caveat',cursive}
+.kucuk{position:absolute;left:64px;bottom:48px;font:400 24px 'Courier Prime',monospace;color:rgba(241,221,174,.55);letter-spacing:.04em}
+
+/* 1 jenerik */
+#k1{background:#030406}
+#k1 h1{margin:0;font:700 168px/1 'Courier Prime',monospace;letter-spacing:.32em;margin-right:-.32em;color:var(--krem)}
+#k1 .bant{width:980px;height:4px;margin:44px 0 36px;background:linear-gradient(90deg,transparent,#6B4A22 12%,#8A6230 50%,#6B4A22 88%,transparent)}
+#k1 p{margin:0;font:400 46px 'Courier Prime',monospace;color:var(--amber);letter-spacing:.06em}
+#k1 p::after{content:"";display:inline-block;width:.55em;height:1em;background:var(--amber);margin-left:.2em;vertical-align:-.12em}
+
+/* 3 etiketler */
+.etiketler{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:56px}
+.etiket{width:520px;height:150px;background:var(--kagit);border-radius:8px;position:relative;
+  box-shadow:0 18px 40px rgba(0,0,0,.6);padding:22px 28px;color:var(--murekkep)}
+.etiket::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;border-radius:8px 8px 0 0;background:linear-gradient(90deg,#B3362B,#D58A3A)}
+.etiket b{display:block;font:700 52px/1.1 'Caveat',cursive;margin-top:12px}
+.etiket span{font:500 38px 'Caveat',cursive;opacity:.85}
+.etiket:nth-child(1){transform:rotate(-3deg) translateY(30px)}
+.etiket:nth-child(2){transform:rotate(1.5deg) translateY(-24px)}
+.etiket:nth-child(3){transform:rotate(-1deg) translateY(18px)}
+
+/* 6 gazete */
+.gazete{position:absolute;left:50%;top:50%;width:1180px;height:820px;transform:translate(-50%,-50%) rotate(-2deg);
+  background:#E4D8B8;color:#1d1a14;padding:46px 64px;box-shadow:0 30px 80px rgba(0,0,0,.7);
+  clip-path:polygon(0 1%,4% 0,9% 1.2%,15% .2%,22% 1%,30% 0,38% 1.1%,47% .3%,55% 1%,63% 0,71% 1.2%,80% .2%,88% 1%,95% 0,100% 1%,99.4% 20%,100% 42%,99.2% 63%,100% 85%,99.5% 100%,90% 99%,82% 100%,73% 98.8%,64% 100%,55% 99%,46% 100%,37% 98.9%,28% 100%,19% 99%,10% 100%,0 99%,.6% 78%,0 55%,.7% 31%)}
+.gazete::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(ellipse at 20% 30%,rgba(140,110,50,.18),transparent 60%),
+  radial-gradient(ellipse at 85% 80%,rgba(120,90,40,.22),transparent 55%);pointer-events:none}
+.gazete .ust{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double #1d1a14;padding-bottom:10px}
+.gazete .ad{font:900 76px/1 'Playfair Display',serif;letter-spacing:.02em}
+.gazete .tarih{font:400 24px 'PT Serif',serif;text-align:right;line-height:1.35}
+.gazete h2{margin:28px 0 8px;font:800 66px/1.05 'Playfair Display',serif}
+.gazete .spot{font:700 26px 'PT Serif',serif;margin-bottom:22px;color:#3a3326}
+.gazete .govde{display:grid;grid-template-columns:1fr 1fr 380px;gap:30px;font:400 24px/1.42 'PT Serif',serif;text-align:justify;hyphens:auto}
+.gazete .foto{height:300px;background:radial-gradient(circle,#2b261c 38%,transparent 42%) 0 0/9px 9px,
+  linear-gradient(180deg,#9c927a,#5f5847 55%,#3e392e);border:2px solid #1d1a14}
+.gazete .alt{font:italic 400 20px 'PT Serif',serif;margin-top:8px}
+
+/* 7 zarf */
+.zarf{position:absolute;left:50%;top:50%;width:1040px;height:620px;transform:translate(-50%,-50%) rotate(1.5deg);
+  background:linear-gradient(160deg,#C9A878,#B48D5C);border-radius:6px;box-shadow:0 34px 90px rgba(0,0,0,.75)}
+.zarf svg{position:absolute;inset:0}
+.zarf .yazi{position:absolute;left:0;right:0;top:300px;text-align:center;font:700 150px/1 'Caveat',cursive;color:#1E2236;transform:rotate(-3deg)}
+
+/* 8 yağmur */
+#k8{background:linear-gradient(180deg,#0A111C,#05080D)}
+.isik{position:absolute;border-radius:50%;filter:blur(30px)}
+.cam{position:absolute;inset:0;background:repeating-linear-gradient(103deg,transparent 0 46px,rgba(200,215,235,.12) 46px 48px,transparent 48px 97px);filter:blur(.6px)}
+.tarih8{position:absolute;left:96px;bottom:110px}
+.tarih8 b{display:block;font:700 64px 'Courier Prime',monospace;color:var(--krem)}
+.tarih8 span{font:400 34px 'Courier Prime',monospace;color:var(--amber)}
+
+/* 10 tabela */
+#k10{background:radial-gradient(ellipse 45% 55% at 50% 40%,#3A2E1E 0%,#16120C 55%,#070605 100%)}
+.tabela{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:900px;padding:56px 70px;border-radius:10px;
+  background:linear-gradient(135deg,#D8B26A,#9C7434 45%,#C9A05A 70%,#8A652C);color:#241A0C;text-align:center;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.35),0 30px 60px rgba(0,0,0,.7)}
+.tabela .vida{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#EAD49C,#6B5226)}
+.tabela h3{margin:0;font:800 96px/1 'Playfair Display',serif;letter-spacing:.14em}
+.tabela p{margin:18px 0 0;font:700 30px 'Courier Prime',monospace;letter-spacing:.08em}
+
+/* 9 son ekran */
+.son-kutu{position:absolute;border:3px dashed rgba(226,184,101,.35);border-radius:14px}
+.son-etiket{position:absolute;font:700 30px 'Courier Prime',monospace;color:var(--amber);letter-spacing:.08em}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="gren"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/></filter>
+<symbol id="makara" viewBox="-60 -60 120 120"><circle r="50" fill="#E9C77E"/><circle r="33" fill="#0d0c0b"/>
+ <g fill="#E9C77E"><rect x="-6" y="-34" width="12" height="15" rx="2"/><rect x="-6" y="-34" width="12" height="15" rx="2" transform="rotate(60)"/><rect x="-6" y="-34" width="12" height="15" rx="2" transform="rotate(120)"/><rect x="-6" y="-34" width="12" height="15" rx="2" transform="rotate(180)"/><rect x="-6" y="-34" width="12" height="15" rx="2" transform="rotate(240)"/><rect x="-6" y="-34" width="12" height="15" rx="2" transform="rotate(300)"/></g></symbol>
+</svg>
+
+<!-- 1 JENERİK -->
+<section class="kare" id="k1"><div class="orta"><h1>KAYIT DIŞI</h1><div class="bant"></div><p>Bölüm 1 — 14 Ağustos 1996</p></div></section>
+
+<!-- 2 KASET (32. kaset, çizili etiket) -->
+<section class="kare" id="k2"><div class="orta">
+<svg width="1240" height="780" viewBox="0 0 1100 690">
+ <defs><linearGradient id="govde" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2622"/><stop offset="1" stop-color="#151310"/></linearGradient></defs>
+ <rect x="0" y="0" width="1100" height="690" rx="30" fill="url(#govde)" stroke="#47403A" stroke-width="3"/>
+ <rect x="50" y="40" width="1000" height="430" rx="14" fill="#ECE3CC"/>
+ <rect x="50" y="40" width="1000" height="34" rx="14" fill="#B3362B"/><rect x="50" y="60" width="1000" height="14" fill="#B3362B"/>
+ <rect x="50" y="74" width="1000" height="10" fill="#D58A3A"/>
+ <rect x="74" y="104" width="62" height="62" rx="6" fill="none" stroke="#22263A" stroke-width="3"/>
+ <text x="105" y="152" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="44" fill="#22263A">A</text>
+ <text x="160" y="160" font-family="Caveat" font-weight="700" font-size="76" fill="#22263A">Nermin &amp; Kemal</text>
+ <line x1="152" y1="136" x2="622" y2="131" stroke="#B3362B" stroke-width="7" stroke-linecap="round"/>
+ <text x="1018" y="158" text-anchor="end" font-family="Caveat" font-weight="500" font-size="58" fill="#22263A">14.08.1996</text>
+ <rect x="230" y="215" width="640" height="200" rx="100" fill="#0d0c0b" stroke="#3a342c" stroke-width="4"/>
+ <circle cx="390" cy="315" r="88" fill="#2A2016"/><circle cx="390" cy="315" r="70" fill="none" stroke="#4B3A24" stroke-width="3"/>
+ <circle cx="710" cy="315" r="62" fill="#2A2016"/><circle cx="710" cy="315" r="52" fill="none" stroke="#4B3A24" stroke-width="3"/>
+ <use href="#makara" x="342" y="267" width="96" height="96"/><use href="#makara" x="662" y="267" width="96" height="96"/>
+ <rect x="488" y="300" width="124" height="30" fill="#6B4A22" opacity=".9"/>
+ <path d="M250 690 L310 548 H790 L850 690 Z" fill="#100E0C" stroke="#3a342c" stroke-width="3"/>
+ <circle cx="390" cy="640" r="16" fill="#050505"/><circle cx="710" cy="640" r="16" fill="#050505"/><circle cx="550" cy="600" r="10" fill="#050505"/>
+ <g fill="#5E564C"><circle cx="28" cy="28" r="10"/><circle cx="1072" cy="28" r="10"/><circle cx="28" cy="662" r="10"/><circle cx="1072" cy="662" r="10"/></g>
+</svg></div></section>
+
+<!-- 3 ETİKETLER -->
+<section class="kare" id="k3"><div class="etiketler">
+ <div class="etiket"><b>Fatma &amp; Hasan</b><span>02.07.1984</span></div>
+ <div class="etiket"><b>Zehra &amp; Mustafa</b><span>19.08.1989</span></div>
+ <div class="etiket"><b>Gülsüm &amp; Ali</b><span>11.09.1993</span></div>
+</div></section>
+
+<!-- 4 HARİTA (temsili) -->
+<section class="kare" id="k4" style="background:#08101C">
+<svg width="1920" height="1080" viewBox="0 0 1920 1080">
+ <g stroke="#E2B865" stroke-opacity=".07" stroke-width="2">
+  <line x1="0" y1="270" x2="1920" y2="270"/><line x1="0" y1="540" x2="1920" y2="540"/><line x1="0" y1="810" x2="1920" y2="810"/>
+  <line x1="480" y1="0" x2="480" y2="1080"/><line x1="960" y1="0" x2="960" y2="1080"/><line x1="1440" y1="0" x2="1440" y2="1080"/></g>
+ <!-- Midilli -->
+ <path d="M170 90 C300 40 520 70 640 150 C720 205 700 300 610 340 C520 380 470 330 400 370 C320 415 220 380 180 310 C140 240 90 130 170 90 Z" fill="#131B2A" stroke="#E2B865" stroke-width="3" stroke-dasharray="10 8"/>
+ <text x="400" y="230" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="40" letter-spacing="8" fill="#F1DDAE" opacity=".85">MİDİLLİ</text>
+ <!-- Anakara + yarımada -->
+ <path d="M1920 260 C1760 300 1640 360 1560 460 C1500 540 1420 560 1300 590 C1180 620 1080 640 960 650 C900 655 860 690 880 730 C900 770 980 760 1060 760 C1160 760 1240 800 1300 870 C1360 940 1420 1000 1500 1080 L1920 1080 Z" fill="#1C2639" stroke="#E2B865" stroke-width="3"/>
+ <!-- karşı kıyıya kesik çizgi -->
+ <path d="M900 690 C780 600 680 480 600 360" fill="none" stroke="#E2B865" stroke-opacity=".5" stroke-width="3" stroke-dasharray="4 12"/>
+ <circle cx="900" cy="690" r="34" fill="#E2B865" opacity=".18"/><circle cx="900" cy="690" r="12" fill="#E2B865"/>
+ <text x="862" y="770" text-anchor="end" font-family="Courier Prime" font-weight="700" font-size="44" letter-spacing="6" fill="#F1DDAE">YELKIRAN</text>
+ <text x="1640" y="820" font-family="Courier Prime" font-size="32" letter-spacing="4" fill="#E2B865" opacity=".8">İZMİR →</text>
+ <text x="560" y="900" font-family="Courier Prime" font-size="34" letter-spacing="22" fill="#E2B865" opacity=".35">EGE DENİZİ</text>
+ <g transform="translate(1760 140)" fill="none" stroke="#E2B865" stroke-opacity=".7" stroke-width="3"><circle r="46"/><path d="M0 -62 L12 0 L0 62 L-12 0 Z" fill="#E2B865" fill-opacity=".25"/></g>
+ <text x="1760" y="60" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="30" fill="#E2B865">K</text>
+</svg>
+<div class="kucuk">Temsili harita · Yelkıran uydurma bir köydür</div></section>
+
+<!-- 5 BASKI İZİ -->
+<section class="kare" id="k5">
+<svg width="1920" height="1080" viewBox="0 0 1920 1080">
+ <g transform="translate(540 540)">
+  <g fill="none" stroke="#3E3020" stroke-width="14" id="turlar"></g>
+  <circle r="88" fill="#2A2016"/><use href="#makara" x="-58" y="-58" width="116" height="116"/>
+  <path id="silinen" d="" fill="none" stroke="#B3362B" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 22"/>
+  <path id="iz1" d="" fill="none" stroke="#E2B865" stroke-width="14" stroke-linecap="round" opacity=".9"/>
+  <path id="iz2" d="" fill="none" stroke="#E2B865" stroke-width="14" stroke-linecap="round" opacity=".55"/>
+ </g>
+ <g font-family="Courier Prime" font-weight="700" font-size="30" letter-spacing="2">
+  <text x="1010" y="300" fill="#B3362B">— SİLİNEN 4 SANİYE</text>
+  <text x="1010" y="352" fill="#E2B865">— KOMŞU TURDA KALAN İZ</text></g>
+ <text x="1010" y="520" font-family="Playfair Display" font-weight="800" font-size="92" fill="#F1DDAE">Baskı izi</text>
+ <foreignObject x="1010" y="560" width="760" height="300"><div xmlns="http://www.w3.org/1999/xhtml" style="font:400 36px/1.45 'Courier Prime',monospace;color:rgba(241,221,174,.85)">Sarılı bant, her turda komşu tura zayıf bir manyetik kopya bırakır. Ses silinse de iz kalabilir.</div></foreignObject>
+</svg></section>
+
+<!-- 6 GAZETE -->
+<section class="kare" id="k6" style="background:#0A0B0E"><div class="gazete">
+ <div class="ust"><div class="ad">YARIMADA HABER</div><div class="tarih">16 Ağustos 1996 · Cuma<br>Yıl 9 · Sayı 2841</div></div>
+ <h2>Düğün gecesi kaybolan gelin denizde aranıyor</h2>
+ <div class="spot">YELKIRAN — 22 yaşındaki Nermin Yalçın'ın gece yarısı bir tekneyle açıldığı tahmin ediliyor.</div>
+ <div class="govde">
+  <div>Yelkıran köyünde çarşamba akşamı yapılan düğünün ardından kaybolan gelin Nermin Yalçın'dan iki gündür haber alınamıyor. Köylüler, iskelede bağlı duran küçük bir teknenin de sabah saatlerinde yerinde olmadığını fark etti.</div>
+  <div>Jandarma ve Sahil Güvenlik ekiplerinin arama çalışmaları sürüyor. Damat Kemal Ertaş'ın ailesi açıklama yapmadı. Gelinin annesi Ayten Yalçın'ın ise rahatsızlanarak eve kapandığı öğrenildi.</div>
+  <div><div class="foto"></div><div class="alt">Arama çalışmaları sabaha kadar sürdü.</div></div>
+ </div>
+</div><div class="kucuk" style="z-index:6">Uydurma gazete · kurgu</div></section>
+
+<!-- 7 ZARF -->
+<section class="kare" id="k7"><div class="zarf">
+ <svg width="1040" height="620" viewBox="0 0 1040 620"><path d="M0 0 L520 300 L1040 0" fill="none" stroke="#8C6A3E" stroke-width="4"/>
+ <path d="M0 620 L420 330 M1040 620 L620 330" fill="none" stroke="#9E7A49" stroke-width="3" opacity=".7"/></svg>
+ <div class="yazi">Defne'ye</div>
+</div></section>
+
+<!-- 8 YAĞMUR + TARİH -->
+<section class="kare" id="k8">
+ <div class="isik" style="left:1240px;top:180px;width:300px;height:300px;background:rgba(226,170,90,.55)"></div>
+ <div class="isik" style="left:1500px;top:420px;width:160px;height:160px;background:rgba(226,170,90,.35)"></div>
+ <div class="isik" style="left:300px;top:260px;width:220px;height:220px;background:rgba(110,140,190,.25)"></div>
+ <div class="cam"></div><div id="damlalar"></div>
+ <div class="tarih8"><b>27 Kasım 2026 · 19.40</b><span>Alsancak, İzmir</span></div>
+</section>
+
+<!-- 9 SON EKRAN -->
+<section class="kare" id="k9">
+ <div class="son-kutu" style="left:150px;top:300px;width:820px;height:462px"></div>
+ <div class="son-etiket" style="left:150px;top:240px">SIRADAKİ BÖLÜM</div>
+ <div class="son-kutu" style="left:1190px;top:360px;width:340px;height:340px;border-radius:50%"></div>
+ <div class="son-etiket" style="left:1250px;top:300px">ABONE OL</div>
+ <div style="position:absolute;left:150px;top:110px;font:800 72px 'Playfair Display',serif;color:var(--krem)">Bölüm 2 — Gelin Boğulmadı</div>
+ <div style="position:absolute;left:0;right:0;bottom:70px;text-align:center;font:400 28px 'Courier Prime',monospace;color:rgba(241,221,174,.6)">Bu hikâye kurgudur. Seslendirmede yapay zekâ kullanılmıştır.</div>
+</section>
+
+<!-- 10 STÜDYO TABELASI -->
+<section class="kare" id="k10"><div class="tabela">
+ <span class="vida" style="left:22px;top:22px"></span><span class="vida" style="right:22px;top:22px"></span>
+ <span class="vida" style="left:22px;bottom:22px"></span><span class="vida" style="right:22px;bottom:22px"></span>
+ <h3>MANYETİK</h3><p>KASET · MAKARA · PLAK AKTARIMI</p><p style="font-weight:400;margin-top:10px">Bodrum kat ↓</p>
+</div></section>
+
+<script>
+// gren katmanı her kareye
+document.querySelectorAll('.kare').forEach(k=>{k.insertAdjacentHTML('beforeend','<svg class="tane" width="1920" height="1080"><rect width="100%" height="100%" filter="url(#gren)"/></svg>')});
+// baskı izi: bant turları ve yay parçaları
+const g=document.getElementById('turlar');let h='';for(let r=110;r<=362;r+=18)h+=`<circle r="${r}"/>`;g.innerHTML=h;
+const yay=(r,a0,a1)=>{const p=a=>[r*Math.cos(a*Math.PI/180),r*Math.sin(a*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}`};
+document.getElementById('silinen').setAttribute('d',yay(272,-70,-20));
+document.getElementById('iz1').setAttribute('d',yay(290,-70,-20));
+document.getElementById('iz2').setAttribute('d',yay(254,-70,-20));
+// yağmur damlaları (sabit tohum)
+let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;let d='';
+for(let i=0;i<140;i++){const r=2+rnd()*7;d+=`<i style="position:absolute;left:${rnd()*1920}px;top:${rnd()*1080}px;width:${r}px;height:${r*1.4}px;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.55),rgba(160,180,210,.12) 70%);"></i>`}
+document.getElementById('damlalar').innerHTML=d;
+</script>
+</body></html>
