@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rüzgâr Türbinlerinde Buzlanma — Kışın Türbin ve Buz Atma | Soner Soylu</title>
+<meta name="description" content="Rüzgâr türbini kışın nasıl çalışır: kanatta buzlanma neden olur, üretimi ne kadar düşürür, türbin buzu nasıl anlar, buz atma mesafesi nasıl hesaplanır.">
+<link rel="canonical" href="https://sonersoylu.com/buzlanma/">
+<meta property="og:type" content="article"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Kanatta buz: türbin kışın ne yapar, teknisyen neye dikkat eder">
+<meta property="og:description" content="Rüzgâr türbini kışın nasıl çalışır: kanatta buzlanma neden olur, üretimi ne kadar düşürür, türbin buzu nasıl anlar, buz atma mesafesi nasıl hesaplanır.">
+<meta property="og:url" content="https://sonersoylu.com/buzlanma/">
+<meta property="og:image" content="https://sonersoylu.com/assets/og/og-varsayilan.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0e10">
+<meta name='impact-site-verification' value='f53d4fb9-1c7d-4894-a65a-51e08c52ef11'>
+<meta name='impact-site-verification' value='07956752-78f4-4cdd-a74d-134f7bfefaa7'>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/geist-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/geist-latinext.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/fraunces-latinext.woff2">
+<link rel="stylesheet" href="/style.css?v=ace71a53">
+<style>
+
+.g-hero{padding:4rem 0 2rem}
+.g-hero h1{font-size:clamp(2rem,1.5rem + 2.2vw,2.75rem);line-height:1.08;
+ margin-top:1.5rem;max-width:22ch}
+.g-back{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);
+ font-size:.75rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);
+ transition:color .2s}
+.g-back:hover{color:var(--ink)}
+.g-meta{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;
+ font-family:var(--mono);font-size:.6875rem;letter-spacing:.16em;
+ text-transform:uppercase;color:var(--muted)}
+.lede{margin-top:1.75rem}
+
+.toc{border:1px solid var(--line);background:var(--surface);box-shadow:var(--shade);
+ padding:1.5rem 1.6rem;margin-top:2.5rem}
+.toc p{font-family:var(--mono);font-size:.6875rem;letter-spacing:.18em;
+ text-transform:uppercase;color:var(--muted)}
+.toc ol{margin-top:1rem;display:grid;gap:.15rem;counter-reset:t}
+.toc li{counter-increment:t}
+.toc a{display:flex;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line);
+ font-size:.9375rem;transition:color .2s}
+.toc li:last-child a{border-bottom:0}
+.toc a::before{content:counter(t,decimal-leading-zero);font-family:var(--mono);
+ font-size:.6875rem;letter-spacing:.14em;color:var(--muted);padding-top:.28rem}
+.toc a:hover{color:var(--beacon)}
+
+/* kısa cevap: sayfanın ilk on saniyesi. Arayan cevabı burada bulmalı. */
+.kisa{margin-top:2.5rem;border:1px solid var(--line);border-left:3px solid var(--beacon);
+ background:var(--surface);box-shadow:var(--shade);padding:1.5rem 1.6rem}
+.kisa .k{font-family:var(--mono);font-size:.6875rem;letter-spacing:.18em;
+ text-transform:uppercase;color:var(--beacon)}
+.kisa p{margin-top:.85rem;font-size:1rem;line-height:1.75}
+.kisa ol{margin-top:.85rem;padding-left:1.15rem;display:grid;gap:.5rem}
+.kisa li{font-size:.9375rem;line-height:1.7}
+.kisa li::marker{font-family:var(--mono);font-size:.8125rem;color:var(--beacon)}
+
+.gsec{border-top:1px solid var(--line);padding:3.5rem 0}
+.ghead .k{font-family:var(--mono);font-size:.6875rem;letter-spacing:.18em;
+ text-transform:uppercase;color:var(--beacon)}
+.ghead h2{margin-top:.5rem;font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem);letter-spacing:-.035em}
+.prose{margin-top:1.75rem;max-width:68ch}
+.prose p{margin-top:1.1rem;font-size:1rem;line-height:1.8}
+.prose h3{margin-top:2.5rem;font-family:var(--sans);font-weight:500;
+ font-variation-settings:normal;font-size:1.0625rem;letter-spacing:-.01em}
+.prose h4{margin-top:1.75rem;font-family:var(--sans);font-weight:500;font-size:.9375rem}
+.bul{margin-top:1rem;display:grid;gap:.75rem;list-style:none;padding:0}
+.bul li{position:relative;padding-left:1.35rem;font-size:.9375rem;line-height:1.75}
+.bul li::before{content:"";position:absolute;left:0;top:.65em;width:.375rem;height:1px;
+ background:var(--beacon)}
+.bul b{font-weight:500}
+
+.callout{margin-top:1.75rem;border-left:2px solid var(--beacon);background:var(--surface);
+ padding:1.15rem 1.35rem}
+.callout p{font-size:.9375rem;line-height:1.75;color:var(--muted)}
+.callout b{color:var(--ink);font-weight:500}
+
+.steps{margin-top:1.5rem;list-style:none;padding:0;display:grid;gap:0}
+.steps li{border-top:1px solid var(--line);padding:1.5rem 0;display:grid;
+ gap:.6rem 2rem;grid-template-columns:1fr}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+@media (min-width:760px){.steps li{grid-template-columns:15rem 1fr}}
+.steps .n{display:block;font-family:var(--mono);font-size:.625rem;letter-spacing:.18em;
+ text-transform:uppercase;color:var(--muted)}
+.steps h4{margin-top:.4rem;font-family:var(--sans);font-weight:500;font-size:1rem;
+ letter-spacing:-.01em}
+.steps p{font-size:.9375rem;line-height:1.75;color:var(--muted)}
+.steps p+p{margin-top:.75rem}
+
+/* zaman çizgisi: ay ay ne yapılacağı */
+.plan{margin-top:1.75rem;display:grid;gap:1px;background:var(--line);
+ border:1px solid var(--line);box-shadow:var(--shade)}
+.plan>div{background:var(--surface);padding:1.35rem 1.5rem;display:grid;gap:.55rem 1.75rem}
+@media (min-width:760px){.plan>div{grid-template-columns:9rem 1fr;align-items:start}}
+.plan .ay{font-family:var(--mono);font-size:.6875rem;letter-spacing:.16em;
+ text-transform:uppercase;color:var(--beacon)}
+.plan b{display:block;font-weight:500;font-size:.9375rem}
+.plan p{margin-top:.4rem;font-size:.875rem;line-height:1.7;color:var(--muted)}
+
+.cards{margin-top:1.5rem;display:grid;gap:1px;background:var(--line);
+ border:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.cards>div{background:var(--surface);padding:1.35rem 1.45rem}
+.cards dt{font-family:var(--mono);font-size:.6875rem;letter-spacing:.16em;
+ text-transform:uppercase;color:var(--muted)}
+.cards dd{margin-top:.6rem;font-size:.9375rem;line-height:1.7}
+.cards dd b{font-weight:500}
+
+/* karşılaştırma: kötü örnek / iyi örnek */
+.vs{margin-top:1.5rem;display:grid;gap:1px;background:var(--line);
+ border:1px solid var(--line)}
+@media (min-width:760px){.vs{grid-template-columns:1fr 1fr}}
+.vs>div{background:var(--surface);padding:1.35rem 1.45rem}
+.vs .et{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;
+ text-transform:uppercase;color:var(--muted)}
+.vs .kotu .et{color:var(--muted)}
+.vs .iyi .et{color:var(--beacon)}
+.vs p{margin-top:.7rem;font-size:.9375rem;line-height:1.7}
+.vs .kotu p{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+
+.tablo{margin-top:1.5rem;overflow-x:auto;border:1px solid var(--line);box-shadow:var(--shade)}
+.tablo table{width:100%;border-collapse:collapse;background:var(--surface);
+ font-size:.875rem;min-width:34rem}
+.tablo th,.tablo td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid var(--line);
+ vertical-align:top;line-height:1.6}
+.tablo th{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;
+ text-transform:uppercase;color:var(--muted);font-weight:400;white-space:nowrap}
+.tablo tr:last-child td{border-bottom:0}
+.tablo td b{font-weight:500}
+.tablo .sn{font-family:var(--mono);color:var(--muted);white-space:nowrap}
+
+.faq{margin-top:1.5rem;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:1.1rem 0;font-size:.9375rem;font-weight:500;
+ list-style:none;display:flex;justify-content:space-between;gap:1.5rem;
+ transition:color .2s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);color:var(--beacon);flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq summary:hover{color:var(--beacon)}
+.faq .a{padding:0 0 1.35rem;font-size:.9375rem;line-height:1.8;color:var(--muted);
+ max-width:68ch}
+.faq .a a{color:var(--ink)}
+
+/* alt gezinme: üç kariyer sayfası birbirini tutsun */
+.komsu{margin-top:2.5rem;display:grid;gap:1px;background:var(--line);
+ border:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.komsu a{background:var(--surface);padding:1.35rem 1.45rem;text-decoration:none;
+ color:inherit;display:grid;gap:.4rem;transition:background .25s}
+.komsu a:hover{background:var(--raise)}
+.komsu .et{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;
+ text-transform:uppercase;color:var(--beacon)}
+.komsu b{font-family:var(--serif);font-weight:400;font-variation-settings:"opsz" 40;
+ font-size:1.125rem;letter-spacing:-.01em}
+.komsu span{font-size:.8125rem;line-height:1.6;color:var(--muted)}
+
+.dk{width:100%;height:auto;display:block;margin:0 0 .75rem;
+ background:linear-gradient(var(--raise) 0 53.5%,transparent 53.5%)}
+.dk-su{fill:#3d6b86;opacity:.32}
+.dk-taban{fill:var(--muted);opacity:.28}
+.dk-yuzey{stroke:var(--ink);stroke-width:2;opacity:.55}
+.dk-izgara{stroke:var(--ink);stroke-width:1;opacity:.13;stroke-dasharray:3 6}
+.dk-derinlik,.dk-et{fill:var(--muted);font-family:var(--mono);font-size:13px}
+.dk-kule,.dk-nasel,.dk-temel,.dk-duba{fill:var(--ink);opacity:.82}
+.dk-gobek{fill:var(--beacon)}
+.dk-kanat{stroke:var(--ink);stroke-width:4;stroke-linecap:round;opacity:.82}
+.dk-kafes,.dk-zincir{stroke:var(--ink);stroke-width:3;fill:none;opacity:.8}
+.dk-zincir{stroke-width:2;opacity:.55;stroke-dasharray:5 5}
+.dk-capa{fill:var(--beacon)}
+.dk-ad{fill:var(--ink);font-family:var(--serif);font-size:24px;font-weight:600}
+.dk-alt{fill:var(--muted);font-family:var(--mono);font-size:14px}
+.dk-sar{overflow-x:auto}
+.dk-not{font-family:var(--mono);font-size:.78rem;color:var(--muted);line-height:1.8;margin:0}
+.karsi{width:100%;border-collapse:collapse;font-size:.94rem;margin:.5rem 0 0}
+.karsi th,.karsi td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);
+ vertical-align:top}
+.karsi thead th{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;
+ text-transform:uppercase;color:var(--muted);font-weight:400}
+.karsi td:first-child{font-weight:500}
+.karsi tbody tr:last-child td{border-bottom:0}
+.kaynakca{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem;
+ font-size:.86rem;color:var(--muted)}
+.kaynakca a{color:inherit}
+.saha-kut{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);
+ border-radius:8px;overflow:hidden;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+ margin:.5rem 0}
+.saha-kut div{background:var(--surface);padding:.85rem .95rem}
+.saha-kut b{display:block;font-family:var(--serif);font-size:1.1rem;font-weight:600}
+.saha-kut span{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+
+
+.buzhes{margin-top:2rem;border:1px solid var(--line);border-left:3px solid var(--beacon);background:var(--surface);box-shadow:var(--shade);padding:1.4rem 1.5rem}
+.buzhes .k{font-family:var(--mono);font-size:.6875rem;letter-spacing:.18em;text-transform:uppercase;color:var(--beacon)}
+.bh-g{margin-top:1rem;display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr))}
+.bh-g label{display:grid;gap:.4rem;font-size:.8125rem;color:var(--muted)}
+.bh-g input{font:inherit;font-family:var(--mono);font-size:.9375rem;color:var(--ink);background:transparent;border:1px solid var(--line);padding:.55rem .7rem;width:100%}
+.bh-s{margin-top:1.1rem!important;font-size:.9375rem}
+.bh-s b{font-family:var(--mono);color:var(--beacon);font-weight:500}
+.bh-n{margin-top:.5rem!important;font-size:.8125rem;color:var(--muted)}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://sonersoylu.com/buzlanma/#yazi",
+   "headline": "Kanatta buz: türbin kışın ne yapar, teknisyen neye dikkat eder",
+   "description": "Rüzgâr türbini kışın nasıl çalışır: kanatta buzlanma neden olur, üretimi ne kadar düşürür, türbin buzu nasıl anlar, buz atma mesafesi nasıl hesaplanır.",
+   "inLanguage": "tr-TR",
+   "dateModified": "2026-12-17",
+   "author": {
+    "@type": "Person",
+    "name": "Soner Soylu"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sonersoylu.com/buzlanma/#sss",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Rüzgâr türbini kışın çalışır mı?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Evet. Soğuk iklim paketli türbinlerin çoğu yaklaşık −30 °C’ye kadar üretim yapabiliyor. Kışın üretimi asıl düşüren soğuk değil, kanada tutan buz."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Türbin kanadında buz neden olur?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sıcaklığı sıfırın altında olduğu hâlde sıvı kalan su damlaları dönen kanada çarpıp donar. Bulut ya da sis içinde kalan sahalarda ve dondurucu yağmurda daha sık görülür."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Buzlanma üretimi ne kadar düşürür?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Hafif buzda kayıp küçüktür. 2021’de yayımlanan bir ölçümde 30 saatlik ağır bir buzlanmada ortalama kayıp %80’e kadar çıktı. Buzlanmanın sık olduğu sahalarda yıllık kaybın %20’yi aşabildiği belirtiliyor."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Türbinden buz ne kadar uzağa düşebilir?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Kaba üst sınır dönen türbin için 1,5 × (rotor çapı + göbek yüksekliği). 117 m rotorlu, 91 m göbekli bir türbinde bu yaklaşık 312 m. Durmuş türbinde mesafe rüzgâra bağlı; 10 m/s’de aynı türbin için yaklaşık 100 m."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Buzlu türbin neden durdurulur?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Üç sebeple: buz atma riski, buzun bozduğu rotor dengesi yüzünden artan titreşim ve zaten çok düşmüş üretim. Buz eriyince türbin kontrollü şekilde yeniden devreye alınır."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async fetchpriority="low" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2186651222559424"
+     crossorigin="anonymous"></script>
+</head>
+<body id="top">
+<a class="skip" href="#ana">İçeriğe atla</a>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="/">Soner Soylu</a>
+  <nav class="desk"><div class="dd"><button class="ddb" type="button" aria-expanded="false" aria-controls="dd-kaynak">Kaynaklar</button><div class="ddm" id="dd-kaynak"><a href="/lab/">Saha laboratuvarı<span>Sekiz sistem: vaka, eğitim ve araç bir arada</span></a><a href="/rehber/">Rehber<span>Mesleğe giriş, sahada bir gün</span></a><a href="/sozluk/">Sözlük<span>148 terim, Türkçe–İngilizce</span></a><a href="/araclar/">Araçlar<span>Yedi saha hesaplayıcısı</span></a><a href="/ariza/">Arıza ağacı<span>Belirtiden olası nedene</span></a><a href="/teshis/">Teşhis simülatörü<span>Alarmdan kök nedene, adım adım</span></a><a href="/kodlar/">Kod kütüphanesi<span>Durum ve alarm kodlarını okumak</span></a><a href="/sistemler/">Sistemler<span>Pitch, yaw, dişli kutusu, jeneratör</span></a><a href="/saha-notlari/">Saha notları<span>Temsili arıza vakaları, adım adım</span></a><a href="/asistan/">Saha asistanı<span>Soruyu sitenin kendi içeriğinden yanıtlar</span></a></div></div><div class="dd"><button class="ddb" type="button" aria-expanded="false" aria-controls="dd-turbin">Türbinler</button><div class="ddm" id="dd-turbin"><a href="/n90/">N90 montajı<span>Nordex N90/2500 · 7 aşamalı 3B montaj</span></a><a href="/deneyim/">Türbinin içine<span>Sinematik yolculuk · kaydırarak nasele gir</span></a><a href="/n117/">N117 turu<span>Nordex N117 Delta · 15 duraklık saha turu</span></a><a href="/turbinler/">Model rehberi<span>Vestas ve Enercon · teknik özellik, bakım, arıza</span></a></div></div><div class="dd"><button class="ddb" type="button" aria-expanded="false" aria-controls="dd-kariyer">Kariyer</button><div class="ddm" id="dd-kariyer"><a href="/hakkimda/">Hakkımda<span>14 yıl sahada · nasıl çalışırım</span></a><a href="/nasil-olunur/">Nasıl olunur<span>Okul, belge, ilk iş — 12 aylık plan</span></a><a href="/gwo/">GWO sertifikası<span>BST, BTT, tazeleme ve WINDA</span></a><a href="/maas/">Teknisyen maaşı<span>Rakam yerine formül: teklifini oku</span></a><a href="/egitim/">Eğitim<span>Ücretsiz 8 bölüm, katılım belgesi</span></a><a href="/hazirlik-paketi/">Hazırlık paketi<span>Plan, şablon, 40 mülakat sorusu · PDF</span></a><a href="/mentorluk/">Mentorluk<span>Teknisyen adaylarına ücretsiz birebir sohbet</span></a></div></div><a href="/ruzgar/">Rüzgâr</a><a href="/sor/">Sor</a><a href="/#iletisim">İletişim</a></nav>
+  <div class="hd-right">
+   <button id="araBtn" class="ikon" type="button" aria-label="Sitede ara" title="Sitede ara (/)"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg></button>
+   
+   <div class="hd-cta"><a class="plate" href="mailto:sonersoylu@yandex.com">İletişime geç</a></div>
+   <button id="burger" aria-expanded="false" aria-label="Menü" aria-controls="mobmenu"><span></span><span></span></button>
+  </div>
+ </div>
+ <div id="mobmenu"><nav class="wrap"><p class="mgrup">Kaynaklar</p><a href="/lab/">Saha laboratuvarı</a><a href="/rehber/">Rehber</a><a href="/sozluk/">Sözlük</a><a href="/araclar/">Araçlar</a><a href="/ariza/">Arıza ağacı</a><a href="/teshis/">Teşhis simülatörü</a><a href="/kodlar/">Kod kütüphanesi</a><a href="/sistemler/">Sistemler</a><a href="/saha-notlari/">Saha notları</a><a href="/asistan/">Saha asistanı</a><p class="mgrup">Türbinler</p><a href="/n90/">N90 montajı</a><a href="/deneyim/">Türbinin içine</a><a href="/n117/">N117 turu</a><a href="/turbinler/">Model rehberi</a><p class="mgrup">Kariyer</p><a href="/hakkimda/">Hakkımda</a><a href="/nasil-olunur/">Nasıl olunur</a><a href="/gwo/">GWO sertifikası</a><a href="/maas/">Teknisyen maaşı</a><a href="/egitim/">Eğitim</a><a href="/hazirlik-paketi/">Hazırlık paketi</a><a href="/mentorluk/">Mentorluk</a><p class="mgrup">Site</p><a href="/ruzgar/">Rüzgâr</a><a href="/sor/">Sor</a><a href="/#saha">Saha geçmişi</a><a href="/#sahadan">Sahadan</a><a href="/#iletisim">İletişim</a><a href="mailto:sonersoylu@yandex.com">İletişime geç</a></nav></div>
+</header>
+<main id="ana">
+<section class="wrap g-hero">
+<a class="g-back" href="/rehber/"><span aria-hidden="true">&larr;</span> Sahadan rehber</a>
+<p class="mono" style="display:flex;align-items:center;gap:.75rem;margin-top:2rem"><span class="beacon"></span>Kışın türbin</p>
+<h1>Kanatta buz: türbin kışın ne yapar, teknisyen neye dikkat eder</h1>
+<p class="lede">Soğuk tek başına türbini durdurmaz. Asıl mesele kanada tutan buz: üretimi düşürür, rotoru dengesizleştirir ve kanattan kopan parça aşağıdaki insan için tehlike olur.</p>
+<p class="g-meta"><span>Buz atma hesaplayıcısı</span><span>N117 örneği</span><span>Son güncelleme: Aralık 2026</span></p>
+<nav class="toc" aria-label="İçindekiler"><p>İçindekiler</p><ol><li><a href="#nasil">Buz kanada nasıl tutar</a></li><li><a href="#uretim">Üretime ne yapar</a></li><li><a href="#tanima">Türbin buzu nasıl anlar</a></li><li><a href="#mesafe">Buz düşmesi ve buz atma mesafesi</a></li><li><a href="#onlem">Önleme ve çözme yolları</a></li><li><a href="#saha">Kışın sahada teknisyen</a></li><li><a href="#sss">Sık sorulanlar</a></li></ol></nav>
+</section>
+<section class="wrap"><div class="kisa"><p class="k">Kısaca</p>
+<p>Rüzgâr türbinleri soğukta çalışır. Soğuk iklim paketli makineler yaklaşık
+<b>−30 °C</b>’ye kadar üretimde kalabiliyor; nasel içindeki ısıtıcılar dişli kutusunu ve
+rüzgâr sensörünü donmaktan koruyor.</p>
+<p>Sorun buz. Bulut ya da sis içindeki aşırı soğumuş su damlaları kanadın ön kenarına
+çarpıp donar. Kanat profili bozulur, üretim düşer; ağır bir buzlanmada tek bir olayda
+<b>%80’e varan</b> kayıp ölçülmüş.</p>
+<p>Buzlu türbin genelde durdurulur. Ama durmuş türbinden de buz düşer. Bu yüzden kışın
+türbin altına yaklaşmadan önce düşme bölgesini hesaplamak, işin ilk adımıdır.</p></div></section>
+
+<section class="wrap gsec" id="nasil">
+<div class="ghead"><span class="k">01</span><h2>Buz kanada nasıl tutar</h2></div>
+<div class="prose">
+<p>Kanadı buzlatan şey kar yağışından çok, havada sıvı hâlde duran ama sıcaklığı sıfırın
+altında olan su damlalarıdır. Bunlara <b>aşırı soğumuş damla</b> denir. Dönen kanat bu
+damlaların içinden geçerken damlalar çarptığı anda donar. Buz en çok ön kenarda ve uca
+doğru birikir, çünkü kanadın havayı en hızlı kestiği yer orasıdır.</p>
+<p>İki ana yol var:</p>
+<ul class="bul">
+<li><b>Bulut ya da sis içi buzlanma:</b> türbin bulut tabanının içinde kaldığında olur. Yüksek ve dağlık sahalarda daha sık görülür.</li>
+<li><b>Yağış buzlanması:</b> dondurucu yağmur, çisenti ya da ıslak kar kanada yapışarak donar.</li>
+</ul>
+<p>Sektörde üç ayrı terim kullanılır ve karıştırılmaması önemli: <b>meteorolojik
+buzlanma</b> havanın buz yapacak koşulda olduğu süre, <b>aletsel buzlanma</b> yapının ya
+da sensörün üzerinde buz bulunduğu süre, <b>rotor buzlanması</b> ise kanatta buz olduğu
+süredir. Hava koşulu bittikten sonra da buz kanatta saatlerce kalabilir; bu yüzden
+aletsel süre genelde meteorolojik süreden uzundur.</p>
+<p>IEA bu yükü sahalar için <b>1’den 5’e</b> kadar sınıflara ayırıyor. Sınıf 1’de
+meteorolojik buzlanma yılın %0,5’inden azdır; sınıf 5’te yılın %10’unu aşar ve üretim
+kaybı %20’nin üstüne çıkar.</p>
+</div></section>
+
+<section class="wrap gsec" id="uretim">
+<div class="ghead"><span class="k">02</span><h2>Buz üretime ne yapar</h2></div>
+<div class="prose">
+<p>Kanat, kanat profili sayesinde döner. Ön kenara oturan buz bu profili bozar: kaldırma
+düşer, sürüklenme artar. Rüzgâr yeterli olduğu hâlde türbin beklenen gücü veremez.</p>
+<p>Bu konuda en çok atıf alan ölçümlerden biri 2021’de PNAS’ta yayımlandı. 100 m rotorlu,
+1,5 MW’lık bir türbinde 30 saat süren bir buzlanma olayı izlendi:</p>
+<ul class="bul">
+<li>Olay boyunca ortalama güç kaybı <b>%80’e kadar</b> çıktı.</li>
+<li>Göbek yüksekliğinde sıcaklık −7,5 °C ile −2 °C, bağıl nem %75 ile %100 arasındaydı.</li>
+<li>Rüzgâr, devreye girme hızının çok üstündeydi; yani düşük üretimin sebebi rüzgâr değil, kanattaki buzdu.</li>
+<li>Olaydan sonra kanat ucunda ön kenardaki buz kalınlığı <b>0,30 m</b>’ye ulaştı.</li>
+</ul>
+<p>İkinci etki dengesizliktir. Üç kanada eşit buz tutmaz; biri daha ağır kalınca rotor
+balansı bozulur, titreşim artar. Bu yüzden kışın gelen titreşim alarmında buzlanma
+ihtimali ilk bakılacak şeylerden biridir (bkz. <a href="/kodlar/">kod kütüphanesi</a>).</p>
+</div></section>
+
+<section class="wrap gsec" id="tanima">
+<div class="ghead"><span class="k">03</span><h2>Türbin buzu nasıl anlar</h2></div>
+<div class="prose">
+<p>Kanadın ucunu nasel içinden göremezsiniz. Türbin buzu dolaylı yollardan anlar:</p>
+<ul class="bul">
+<li><b>Güç eğrisi sapması:</b> ölçülen rüzgâr hızına göre beklenen güç ile gerçek güç karşılaştırılır. Sıcaklık sıfır civarı ya da altındaysa ve güç belirgin şekilde eğrinin altında kalıyorsa, buz şüphesi doğar.</li>
+<li><b>Sıcaklık ve nem:</b> sıfırın altı sıcaklık ve çok yüksek nem birlikte görüldüğünde risk artar.</li>
+<li><b>Titreşim:</b> kanatlardan birinde fazla buz rotor dengesini bozar ve titreşim sensörüne yansır.</li>
+<li><b>Buz sensörü:</b> naselde ya da kanatta, buzun varlığını doğrudan ölçen sensörler. Bazıları yalnız uyarı verir, bazıları ısıtma sistemini de devreye alır.</li>
+<li><b>Göz ve drone:</b> sahada kanada bakmak, gerekirse drone ile buzun ne kadar olduğunu görmek.</li>
+</ul>
+<p>Buz algılanınca türbin genelde durur ve buz eriyene kadar bekler. Isıtma sistemi olan
+makinelerde ısıtma devreye girer.</p>
+<p class="dk-not">Türbin üreticileri buz algılama ve yeniden devreye alma mantığını
+farklı kurar. Bu sayfa marka bağımsız anlatıyor; markaya özel ayarlar için üreticinin
+belgelerine bakın.</p>
+<div class="callout"><p><b>Sahadan.</b> Sahada buzlanmayı kanatlardaki buz parçalarından ve buz kütlelerinden fark ettim.</p></div>
+</div></section>
+
+<section class="wrap gsec" id="mesafe">
+<div class="ghead"><span class="k">04</span><h2>Buz düşmesi ve buz atma mesafesi</h2></div>
+<div class="prose">
+<p>İki ayrı tehlike var ve ikisinin mesafesi farklı:</p>
+<ul class="bul">
+<li><b>Buz atma:</b> dönen kanattan kopan buz. Daha uzağa gider.</li>
+<li><b>Buz düşmesi:</b> durmuş türbinden düşen buz. Rüzgâr onu sürükler; ne kadar uzağa gideceği rüzgâr hızına bağlıdır.</li>
+</ul>
+<p>Sektörde kullanılan iki kaba formül şunlar (D: rotor çapı, H: göbek yüksekliği, v:
+göbek yüksekliğinde rüzgâr hızı, hepsi metre ve m/s):</p>
+<div class="tablo"><table><thead><tr><th>Durum</th><th>Formül</th><th>Not</th></tr></thead><tbody>
+<tr><td><b>Buz atma</b> (dönen türbin)</td><td class="sn">1,5 × (D + H)</td><td>Gözlenen atışlar bu mesafenin en fazla %68’ine ulaşmış.</td></tr>
+<tr><td><b>Buz düşmesi</b> (durmuş türbin)</td><td class="sn">v × (D/2 + H) / 15</td><td>İhtiyatlı bir hesap; bunun dışına düşme olasılığı düşük.</td></tr>
+</tbody></table></div>
+<h3>N117 ile örnek</h3>
+<p>Sitedeki <a href="/n117/">N117 turunda</a> anlattığım türbin: rotor 116,8 m, göbek 91 m.</p>
+<ul class="bul">
+<li>Buz atma üst sınırı: 1,5 × (116,8 + 91) ≈ <b>312 m</b>.</li>
+<li>Durmuş türbin, 10 m/s rüzgâr: 10 × (58,4 + 91) / 15 ≈ <b>100 m</b>.</li>
+<li>Aynı türbin 120 m göbekle: buz atma ≈ 355 m, 10 m/s’de buz düşmesi ≈ 119 m.</li>
+</ul>
+<div class="buzhes" id="hesap">
+<p class="k">Kendi türbininiz için hesaplayın</p>
+<div class="bh-g">
+<label>Rotor çapı (m)<input type="number" id="bhD" value="116.8" min="10" max="300" step="0.1" inputmode="decimal"></label>
+<label>Göbek yüksekliği (m)<input type="number" id="bhH" value="91" min="10" max="250" step="1" inputmode="decimal"></label>
+<label>Rüzgâr hızı (m/s)<input type="number" id="bhV" value="10" min="0" max="40" step="0.5" inputmode="decimal"></label>
+</div>
+<p class="bh-s" aria-live="polite">Buz atma üst sınırı: <b id="bhAt">312 m</b> · Durmuş türbinden buz düşmesi: <b id="bhDus">100 m</b></p>
+<p class="bh-n">Kaba bir yol göstericidir; saha risk değerlendirmesinin yerine geçmez.</p>
+</div>
+<div class="callout"><p><b>Durmuş türbin güvenli demek değil.</b> Türbin durdurulup rotor kilitlense
+bile kanattan ve naselden buz düşebilir. Aracı düşme bölgesinin dışına bırakmak ve
+kuleye rüzgârın geldiği taraftan yaklaşmak bu yüzden önemlidir; rüzgâr düşen buzu türbinin arkasına sürükler.</p></div>
+</div></section>
+
+<section class="wrap gsec" id="onlem">
+<div class="ghead"><span class="k">05</span><h2>Önleme ve çözme yolları</h2></div>
+<div class="prose">
+<ul class="bul">
+<li><b>Soğuk iklim paketi:</b> nasel ısıtıcıları, ısıtmalı sensörler ve soğuğa dayanıklı çelik. Bu paketle türbinlerin çoğu yaklaşık −30 °C’ye kadar çalışabiliyor.</li>
+<li><b>Kanat ısıtma:</b> kanat içinde sıcak hava dolaştırarak ya da yüzeye yakın ısıtıcı elemanlarla buzun tutmasını engellemek veya eritmek.</li>
+<li><b>Buz tutmayan kaplamalar:</b> enerji harcamadan buzun yüzeye yapışmasını zorlaştırır. Tek başına çoğu zaman yetmez; daha çok ısıtmaya yardımcı olarak düşünülür.</li>
+<li><b>Durdur ve bekle:</b> ısıtması olmayan makinelerde en yaygın yol. Buz eriyene kadar türbin durur, sonra kontrollü devreye alınır.</li>
+<li><b>Saha önlemleri:</b> uyarı levhaları ve ışıkları, gerekirse çit, bakım ekiplerine buz uyarısı ve hava tahmini takibi.</li>
+</ul>
+</div></section>
+
+<section class="wrap gsec" id="saha">
+<div class="ghead"><span class="k">06</span><h2>Kışın sahada teknisyen</h2></div>
+<div class="prose">
+<p>Kışın aynı iş daha uzun sürer. Sahaya çıkmadan önce bakılacaklar:</p>
+<ul class="bul">
+<li>SCADA’da türbinin buz alarmı ya da güç eğrisi sapması var mı.</li>
+<li>Rüzgâr hızı ve yönü: düşme bölgesi buna göre hesaplanır, araç ona göre park edilir.</li>
+<li>Kanatta ve naselde gözle buz kontrolü, kuleye yaklaşmadan önce.</li>
+<li>Kule kapısı, merdiven ve platformlarda buz ya da yoğuşma.</li>
+<li>Kat kat giyinmek, eldiven ve yedek kuru kat: tırmanırken terlenir, tepede rüzgârda hızla soğunur.</li>
+</ul>
+<div class="callout"><p><b>Sahadan.</b> Kışın en çok iki şeye dikkat ediyorum: gizli buzlanma ve geceden arızaya düşmüş türbini hemen çalıştırmamak.</p></div>
+<p class="dk-not">Bu bölüm genel saha düzenine dayanıyor. Her işletmenin kendi soğuk hava ve
+buz prosedürü vardır; sahada o prosedür geçerlidir. GWO eğitimleri için <a href="/gwo/">GWO sayfasına</a> bakın.</p>
+</div></section>
+
+<section class="wrap gsec" id="sss">
+<div class="ghead"><span class="k">07</span><h2>Sık sorulanlar</h2></div>
+<div class="prose"><div class="faq">
+<details><summary>Rüzgâr türbini kışın çalışır mı?</summary><div class="a"><p>Evet. Soğuk iklim paketli türbinlerin çoğu yaklaşık −30 °C’ye kadar üretim yapabiliyor. Kışın üretimi asıl düşüren soğuk değil, kanada tutan buz.</p></div></details>
+<details><summary>Türbin kanadında buz neden olur?</summary><div class="a"><p>Sıcaklığı sıfırın altında olduğu hâlde sıvı kalan su damlaları dönen kanada çarpıp donar. Bulut ya da sis içinde kalan sahalarda ve dondurucu yağmurda daha sık görülür.</p></div></details>
+<details><summary>Buzlanma üretimi ne kadar düşürür?</summary><div class="a"><p>Hafif buzda kayıp küçüktür. 2021’de yayımlanan bir ölçümde 30 saatlik ağır bir buzlanmada ortalama kayıp %80’e kadar çıktı. Buzlanmanın sık olduğu sahalarda yıllık kaybın %20’yi aşabildiği belirtiliyor.</p></div></details>
+<details><summary>Türbinden buz ne kadar uzağa düşebilir?</summary><div class="a"><p>Kaba üst sınır dönen türbin için 1,5 × (rotor çapı + göbek yüksekliği). 117 m rotorlu, 91 m göbekli bir türbinde bu yaklaşık 312 m. Durmuş türbinde mesafe rüzgâra bağlı; 10 m/s’de aynı türbin için yaklaşık 100 m.</p></div></details>
+<details><summary>Buzlu türbin neden durdurulur?</summary><div class="a"><p>Üç sebeple: buz atma riski, buzun bozduğu rotor dengesi yüzünden artan titreşim ve zaten çok düşmüş üretim. Buz eriyince türbin kontrollü şekilde yeniden devreye alınır.</p></div></details>
+</div></div></section>
+
+<section class="wrap gsec" id="kaynak"><div class="ghead"><span class="k">08</span><h2>Bu sayfa neye dayanıyor</h2></div><div class="prose"><p>Sayfadaki sayıların hiçbiri tahmin değil. Kaynaklar:</p><ul class="kaynakca">
+<li>Buzlanma olayı ölçümü, %80 kayıp, sıcaklık, nem ve buz kalınlığı — <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8545448/" target="_blank" rel="noopener">Gao ve Hu, PNAS 2021</a></li>
+<li>Buz atma ve buz düşmesi formülleri, %68 gözlem, IEA buz sınıfları — <a href="https://www.pnnl.gov/sites/default/files/media/file/Small%20Wind%20Icing%20Framework%20-%20PNNL-33214.pdf" target="_blank" rel="noopener">PNNL-33214, Small Wind Icing Framework</a></li>
+<li>Buz atma ve buz düşmesi risk değerlendirmesi önerileri — <a href="https://iea-wind.org/portfolio-item/iea-wind-tcp-task-19-international-recommendations-for-ice-fall-and-ice-throw-risk-assessments/" target="_blank" rel="noopener">IEA Wind Task 19, 2018</a></li>
+<li>Soğuk iklim paketi, −30 °C, nasel ısıtıcıları — <a href="https://midamericanenergy.com/articles/turbines-cold-weather-protection" target="_blank" rel="noopener">MidAmerican Energy</a></li>
+<li>Kaplamalar, sıcak hava ve buz sensörleri — <a href="https://www.rs-online.com/designspark/how-to-prevent-ice-buildup-on-wind-turbines-in-winter" target="_blank" rel="noopener">RS DesignSpark</a></li>
+</ul><p class="dk-not">Bir sayı yanlışsa ya da eskidiyse <a href="/sor/">bana yazın</a>; kaynağıyla birlikte düzeltirim.</p></div></section>
+<section class="wrap" style="padding-bottom:4rem"><div class="komsu"><a href="/kodlar/"><span class="et">Arıza</span><b>Kod kütüphanesi</b><span>Titreşim, sıcaklık ve güç alarmlarında neye bakılır.</span></a><a href="/n117/"><span class="et">Türbin</span><b>N117 turu</b><span>Örnekteki türbinin içi, 15 durakta.</span></a><a href="/gwo/"><span class="et">Sertifika</span><b>GWO sertifikası</b><span>Yükseklikte çalışma ve diğer modüller.</span></a></div></section>
+</main>
+
+<footer class="son">
+ <div class="wrap">
+  <p class="son-koord" aria-hidden="true"><span>38°51′ K · 27°00′ D</span><span>Aliağa · İzmir · Türkiye</span><span>2013 → bugün</span></p>
+  <p class="son-soz">Saha hiç durmaz.<br><em>Öğrenmek de.</em></p>
+  <div class="son-orta">
+   <div class="son-kimlik"><p class="son-ad">Soner Soylu</p><p class="son-unvan">Rüzgâr türbini saha servis teknikeri</p></div>
+   <nav class="son-nav" aria-label="Alt menü"><div><p class="son-bas">Saha</p><ul><li><a href="/deneyim/">Türbinin içine</a></li><li><a href="/ruzgar/">Canlı rüzgâr</a></li><li><a href="/saha-notlari/">Saha notları</a></li><li><a href="/deniz-ustu/">Deniz üstü</a></li><li><a href="/buzlanma/">Kışın buzlanma</a></li></ul></div><div><p class="son-bas">Teknik</p><ul><li><a href="/lab/">Saha laboratuvarı</a></li><li><a href="/sistemler/">Türbin sistemleri</a></li><li><a href="/ariza/">Arıza teşhis ağacı</a></li><li><a href="/teshis/">Teşhis simülatörü</a></li><li><a href="/kodlar/">Kod kütüphanesi</a></li><li><a href="/araclar/">Hesaplayıcılar</a></li><li><a href="/sozluk/">Sözlük</a></li></ul></div><div><p class="son-bas">Kariyer</p><ul><li><a href="/hakkimda/">Hakkımda</a></li><li><a href="/nasil-olunur/">Nasıl olunur</a></li><li><a href="/gwo/">GWO eğitimleri</a></li><li><a href="/maas/">Maaş ve teklif</a></li><li><a href="/egitim/">Ücretsiz eğitim</a></li><li><a href="/rehber/">Sahadan rehber</a></li><li><a href="/hazirlik-paketi/">Hazırlık paketi</a></li><li><a href="/mentorluk/">Mentorluk</a></li></ul></div><div><p class="son-bas">İletişim</p><ul><li><a href="/sor/">Soru sor</a></li><li><a href="mailto:sonersoylu@yandex.com">E-posta</a></li><li><a href="https://www.linkedin.com/in/soner-soylu" target="_blank" rel="noreferrer noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a></li><li><a href="https://www.youtube.com/@TheTurbineTech" target="_blank" rel="noreferrer noopener">YouTube <span aria-hidden="true">&#8599;</span></a></li><li><a href="https://www.instagram.com/soyluubey" target="_blank" rel="noreferrer noopener">Instagram <span aria-hidden="true">&#8599;</span></a></li></ul></div></nav>
+  </div>
+  <div class="son-alt"><p>© 2026 Soner Soylu · Son güncelleme: 22 Eylül 2026</p><p class="son-yasal"><a href="/gelir/">Reklam ve gelir politikası</a><a href="/sponsorluk/">Sponsorluk</a><a href="/iletisim/">İletişim</a><a href="/gizlilik/">Gizlilik politikası</a><a href="/en/" hreflang="en" lang="en">English</a></p></div>
+ </div>
+</footer>
+<div id="araKat" role="dialog" aria-modal="true" aria-label="Sitede ara" hidden>
+ <div class="ara-ic">
+  <div class="ara-ust">
+   <span class="ara-ik"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg></span>
+   <input id="araGiris" type="search" autocomplete="off" spellcheck="false"
+          placeholder="Terim, araç, arıza, durak, kod ara…" aria-label="Arama">
+   <button id="araKapat" type="button" aria-label="Kapat">esc</button>
+  </div>
+  <div id="araSonuc" class="ara-sonuc" role="listbox" aria-label="Sonuçlar"></div>
+  <p class="ara-alt">Yukarı/aşağı ok ile gez, enter ile aç. Her yerde <b>/</b> tuşuyla açılır.</p>
+ </div>
+</div>
+<script src="/assets/site.js?v=c93d04fe" defer></script>
+<script src="/assets/ara.js?v=64c12366" defer></script>
+<script>
+(function(){var b=document.getElementById("burger"),m=document.getElementById("mobmenu");
+if(b&&m)b.addEventListener("click",function(){var a=b.getAttribute("aria-expanded")==="true";
+b.setAttribute("aria-expanded",String(!a));m.classList.toggle("open",!a)});})();
+</script>
+<script src="/assets/cinematic-v5.js?v=490f0a77" defer></script>
+<script>
+(function(){var D=document.getElementById('bhD'),H=document.getElementById('bhH'),V=document.getElementById('bhV'),a=document.getElementById('bhAt'),d=document.getElementById('bhDus');if(!D)return;
+function n(x){var v=parseFloat(String(x.value).replace(',','.'));return isFinite(v)&&v>=0?v:0}
+function f(){var dd=n(D),hh=n(H),vv=n(V);a.textContent=Math.round(1.5*(dd+hh)).toLocaleString('tr-TR')+' m';d.textContent=Math.round(vv*(dd/2+hh)/15).toLocaleString('tr-TR')+' m'}
+[D,H,V].forEach(function(e){e.addEventListener('input',f)});f()})();
+</script>
+</body></html>
