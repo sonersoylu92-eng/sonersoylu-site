@@ -203,4 +203,115 @@
       });
     });
   }
+
+  /* =================== tur 2: baştan akış =================== */
+
+  /* 6) kapak başlığı harf harf doğar (metin ekran okuyucuya bütün olarak kalır) */
+  (function () {
+    var m = document.querySelector('.sw-manset'); if (!m || az || m.dataset.g6h) return; m.dataset.g6h = '1';
+    var metin = m.textContent.trim(), i = 0, gizli = document.createElement('span'), gor = document.createElement('span');
+    gizli.className = 'gizli'; gizli.textContent = metin; gor.setAttribute('aria-hidden', 'true');
+    metin.split(' ').forEach(function (k, ki) {
+      var kel = document.createElement('span'); kel.style.whiteSpace = 'nowrap';
+      k.split('').forEach(function (h) { var d = document.createElement('span'), ic = document.createElement('span'); d.className = 'g6-harf'; ic.textContent = h; ic.style.setProperty('--i', i++); d.appendChild(ic); kel.appendChild(d); });
+      if (ki) gor.appendChild(document.createTextNode(' '));
+      gor.appendChild(kel);
+    });
+    m.textContent = ''; m.appendChild(gizli); m.appendChild(gor);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { m.classList.add('g6-harf-hazir'); }); });
+  })();
+
+  /* 7) giriş manifestosu: kaydırdıkça kelime kelime yanar */
+  function isikla() {
+    var h = document.querySelector('.g6-isikla'); if (!h) return;
+    var k = [].slice.call(h.querySelectorAll('.ev-k')); if (!k.length) return;
+    k.forEach(function (w) { if (w.closest('em')) w.classList.add('g6-vurgu'); });
+    if (az) { k.forEach(function (w) { w.style.setProperty('--g6o', 1); }); return; }
+    var raf = 0, son = -1;
+    function ciz() {
+      raf = 0;
+      var r = h.getBoundingClientRect(), H = innerHeight;
+      var p = Math.min(1, Math.max(0, (H * 0.82 - r.top) / (r.height + H * 0.35)));
+      var n = p * (k.length + 2);
+      if (Math.abs(n - son) < 0.01) return; son = n;
+      for (var i = 0; i < k.length; i++) k[i].style.setProperty('--g6o', Math.min(1, Math.max(0.16, n - i)).toFixed(2));
+    }
+    addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(ciz); }, { passive: true });
+    addEventListener('resize', ciz, { passive: true }); ciz();
+  }
+
+  /* 8) rakamlar ekrana girince sayar */
+  function say() {
+    var dd = [].slice.call(document.querySelectorAll('.ana .rakam.el-olcu > div > dd:not(.el-olcu-a)'));
+    if (az || !dd.length || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; io.unobserve(e.target);
+        var tn = e.target.firstChild; if (!tn || tn.nodeType !== 3) return;
+        var hedef = parseInt(tn.textContent, 10); if (!hedef) return;
+        var t0 = performance.now(), sure = 1600 + Math.min(900, hedef * 3);
+        (function adim(t) { var x = Math.min(1, (t - t0) / sure), e5 = 1 - Math.pow(1 - x, 4); tn.textContent = String(Math.round(hedef * e5)); if (x < 1) requestAnimationFrame(adim); })(t0);
+      });
+    }, { rootMargin: '0px 0px -15% 0px' });
+    dd.forEach(function (d) { var tn = d.firstChild; if (tn && tn.nodeType === 3 && parseInt(tn.textContent, 10)) { d.dataset.g6s = tn.textContent; io.observe(d); } });
+  }
+
+  /* 9) seçilmiş işler: dikey kaydırma yatay akışa dönüşür (masaüstü) */
+  (function () {
+    var b = document.querySelector('.g6-yatay'); if (!b) return;
+    var ray = b.querySelector('.g6-ray'), panolar = [].slice.call(b.querySelectorAll('.g6-pano')), sayac = b.querySelector('.g6-yatay-sayac b');
+    var genis = 0, raf = 0, acik = false;
+    function olc() {
+      acik = !az && innerWidth > 820;
+      if (!acik) { b.style.removeProperty('--g6-uz'); ray.style.transform = ''; return; }
+      genis = Math.max(0, ray.scrollWidth - innerWidth);
+      b.style.setProperty('--g6-uz', (genis + innerHeight * 1.15) + 'px');
+      ciz();
+    }
+    function ciz() {
+      raf = 0; if (!acik) return;
+      var r = b.getBoundingClientRect(), yol = b.offsetHeight - innerHeight;
+      var p = Math.min(1, Math.max(0, -r.top / Math.max(1, yol)));
+      ray.style.transform = 'translate3d(' + (-p * genis).toFixed(1) + 'px,0,0)';
+      var en = 0, enU = 1e9, orta = innerWidth / 2;
+      panolar.forEach(function (pn, i) {
+        var pr = pn.getBoundingClientRect(), c = pr.left + pr.width / 2, u = Math.abs(c - orta);
+        pn.style.setProperty('--g6x', ((c - orta) / innerWidth * -6).toFixed(2) + '%');
+        if (u < enU && i < 4) { enU = u; en = i; }
+      });
+      if (sayac) sayac.textContent = '0' + (en + 1);
+    }
+    addEventListener('scroll', function () { if (acik && !raf) raf = requestAnimationFrame(ciz); }, { passive: true });
+    addEventListener('resize', olc, { passive: true });
+    addEventListener('load', olc); olc();
+  })();
+
+  /* 10) kütüphane: geniş ekranda bütün raflar açık, tek bakışta fihrist */
+  (function () {
+    var mq = matchMedia('(min-width: 1024px)');
+    function ayar() { if (mq.matches) document.querySelectorAll('.g6-fihrist .el-raf').forEach(function (d) { d.open = true; }); }
+    ayar(); if (mq.addEventListener) mq.addEventListener('change', ayar);
+  })();
+
+  /* 11) imleç halkası */
+  if (fare && !az) (function () {
+    var hal = document.createElement('div'); hal.className = 'g6-imlec'; hal.setAttribute('aria-hidden', 'true');
+    var et = document.createElement('b'); hal.appendChild(et); document.body.appendChild(hal);
+    var x = -100, y = -100, hx = -100, hy = -100, raf = 0;
+    function ciz() { raf = 0; x += (hx - x) * 0.2; y += (hy - y) * 0.2; hal.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)'; if (Math.abs(hx - x) + Math.abs(hy - y) > 0.3) raf = requestAnimationFrame(ciz); }
+    addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      hx = e.clientX; hy = e.clientY; hal.classList.add('g6-gor'); if (!raf) raf = requestAnimationFrame(ciz);
+      var t = e.target.closest ? e.target.closest('.g6-pano,.g6-k,.el-kare,a,button,summary,[role=button]') : null;
+      var etiket = t && (t.matches('.g6-pano,.g6-k') ? 'Aç' : t.matches('.el-kare') ? 'Büyüt' : '');
+      hal.classList.toggle('g6-etiketli', !!etiket); hal.classList.toggle('g6-ust', !!t && !etiket);
+      if (etiket) et.textContent = etiket;
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { hal.classList.remove('g6-gor'); });
+    document.addEventListener('pointerdown', function () { hal.style.scale = '.85'; });
+    document.addEventListener('pointerup', function () { hal.style.scale = ''; });
+  })();
+
+  function tur2() { isikla(); say(); }
+  if (document.readyState === 'complete') setTimeout(tur2, 80); else addEventListener('load', function () { setTimeout(tur2, 80); });
 })();
