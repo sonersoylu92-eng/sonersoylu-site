@@ -2,7 +2,7 @@
    Amaç: kule dibinde kapsama alanı yokken sözlük, araçlar, arıza ağacı ve
    rehberin açılabilmesi. Sürüm değişince eski önbellek silinir. */
 
-const SURUM = 'kule-oto-20e4398f';
+const SURUM = 'kule-oto-0c27e30a';
 const KABUK = 'kabuk-' + SURUM;   // sayfa iskeleti ve stil
 const VARLIK = 'varlik-' + SURUM; // görsel, yazı tipi, betik
 
@@ -21,7 +21,7 @@ const ONBELLEGE = [
   '/assets/arama.json?v=7dcb0415',
   '/assets/ara.js?v=917ff448',
   '/assets/kaydirma.js?v=23cd28e6',
-  '/style.css?v=ace71a53',
+  '/style.css?v=1055e89e',
   '/assets/site.js?v=c93d04fe',
   '/favicon.svg',
   '/cevrimdisi.html',
