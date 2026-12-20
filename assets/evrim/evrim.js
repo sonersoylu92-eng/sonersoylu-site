@@ -200,7 +200,7 @@ const POZ = {
   hywind: { az: 0.62, el: 0.04, yak: 1 },
   mw15: { az: -0.45, el: 0.05, yak: 1 },
   mw26: { az: 0.25, el: -0.1, yak: 0.96 },
-  n117: { az: 0.6, el: 0.05, yak: 0.98 },
+  bugun: { az: 0.6, el: 0.05, yak: 0.98 },
 };
 
 const VS = `
@@ -349,7 +349,7 @@ async function sahneKur() {
   } catch (h) { isci = null; }
   let yerelHazirla = null;
   async function yerelUret(ad) {
-    if (!yerelHazirla) yerelHazirla = (await import('./makineler.js?v=9a8aabb4')).hazirla;
+    if (!yerelHazirla) yerelHazirla = (await import('./makineler.js?v=0797fb4d')).hazirla;
     await new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 120 }) : setTimeout(r, 16)));
     veri[ad] = yerelHazirla(ad, N); bekleyen.delete(ad); siradaki(); iste();
   }

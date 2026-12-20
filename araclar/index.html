@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="en" href="https://sonersoylu.com/en/tools/">
 <link rel="alternate" hreflang="x-default" href="https://sonersoylu.com/araclar/">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/geist-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/geist-latinext.woff2">
-<link rel="stylesheet" href="/style.css?v=1055e89e">
+<link rel="stylesheet" href="/style.css?v=c7a0fd0c">
 <style>
 .g-hero{padding:4rem 0 2rem}
 .g-hero h1{font-size:2.25rem;line-height:1.08;margin-top:1.5rem;max-width:20ch}
@@ -201,7 +201,7 @@
       <label for="a1v">Rüzgâr hızı</label>
       <div class="row"><input id="a1v" type="number" value="11" min="0.5" max="30" step="0.1"><span class="u">m/s</span></div>
       <input id="a1vr" type="range" min="1" max="30" step="0.1" value="11" aria-label="Rüzgâr hızı kaydırıcı">
-      <p class="hint">Varsayılan değerler Nordex N90/2500'e ait: 90 m rotor, anma devri 18,1 d/dk.</p>
+      <p class="hint">Varsayılan değerler 90 m rotorlu, 2,5 MW sınıfı bir türbine ait: anma devri 18,1 d/dk.</p>
      </div>
     </div>
    </div>
@@ -386,7 +386,7 @@
      <div class="fi">
       <label for="a5t">Türbin</label>
       <div class="row"><select id="a5t">
-        <option value="n90" selected>Nordex N90/2500 — gerçek güç eğrisi</option>
+        <option value="egri25" selected>2,5 MW · 90 m rotor — üreticinin yayımladığı güç eğrisi</option>
         <option value="genel">Genel model — kübik yaklaşım</option>
       </select></div>
      </div>
@@ -693,13 +693,13 @@ document.getElementById('burger').addEventListener('click', function () {
   on(['a4p', 'a4e', 'a4s', 'a4sh'], t4);
 
   /* 05 AEP */
-  var N90 = [[0,0],[3,0],[4,65],[5,175],[6,340],[7,570],[8,870],[9,1230],[10,1620],
+  var EGRI25 = [[0,0],[3,0],[4,65],[5,175],[6,340],[7,570],[8,870],[9,1230],[10,1620],
              [11,2000],[12,2290],[13,2450],[13.5,2500],[25,2500],[25.01,0],[30,0]];
-  function pN90(v) {
+  function pEgri25(v) {
     if (v < 3 || v > 25) return 0;
-    for (var i = 1; i < N90.length; i++) {
-      if (v <= N90[i][0]) {
-        var a = N90[i - 1], b = N90[i];
+    for (var i = 1; i < EGRI25.length; i++) {
+      if (v <= EGRI25[i][0]) {
+        var a = EGRI25[i - 1], b = EGRI25[i];
         var f = (b[0] - a[0]) === 0 ? 0 : (v - a[0]) / (b[0] - a[0]);
         return a[1] + f * (b[1] - a[1]);
       }
@@ -733,7 +733,7 @@ document.getElementById('burger').addEventListener('click', function () {
     var dv = 0.25, E = 0, bins = {}, tot = 0;
     for (var v = dv / 2; v <= 30; v += dv) {
       var f = (k / c) * Math.pow(v / c, k - 1) * Math.exp(-Math.pow(v / c, k));
-      var P = gen ? pGen(v, Pn, vn) : pN90(v);
+      var P = gen ? pGen(v, Pn, vn) : pEgri25(v);
       var e = f * P * dv * 8760 / 1000;
       E += e;
       var b = Math.min(24, Math.floor(v / 3) * 3);
@@ -930,10 +930,10 @@ document.getElementById('burger').addEventListener('click', function () {
   <p class="ara-alt">Yukarı/aşağı ok ile gez, enter ile aç. Her yerde <b>/</b> tuşuyla açılır.</p>
  </div>
 </div>
-<script src="/assets/ara.js?v=ce987ad8" defer></script>
-<script src="/assets/kaydirma.js?v=23cd28e6" defer></script>
+<script src="/assets/ara.js?v=dd9fbf64" defer></script>
+<script src="/assets/kaydirma.js?v=64cc258d" defer></script>
 <div class="doku" aria-hidden="true"></div>
-<script src="/assets/canli.js?v=8be3b4e9" defer></script>
+<script src="/assets/canli.js?v=1d77e21e" defer></script>
 <script src="/assets/olcum.js?v=37c7cfab" defer></script>
 <script src="/assets/cinematic-v5.js?v=490f0a77" defer></script>
 </body></html>

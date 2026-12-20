@@ -163,7 +163,7 @@
     var ad = {
       saha: 'Saha geçmişi', yazilar: 'Yazılar', rehbertanit: 'Rehber',
       kaynaktanit: 'Kaynaklar', yenikaynak: 'Yeni kaynaklar', yukseklik: 'Yükseklik',
-      n117tanit: 'N117', n90tanit: 'N90', sahadan: 'Sahadan',
+      sahadan: 'Sahadan',
       yetkinlik: 'Yetkinlik', iletisim: 'İletişim',
     };
     var nav = document.createElement('nav');

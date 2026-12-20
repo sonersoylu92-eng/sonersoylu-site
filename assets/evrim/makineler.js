@@ -244,7 +244,7 @@ export const MAKINE = {
     return { Y, eksen: 0, dev: 1.1, olcu: true };
   },
   // bugün, sahada: 3 MW sınıfı, 116,8 m rotor, 120 m göbek; dibinde 1,8 m'lik bir insan (ölçek)
-  n117() {
+  bugun() {
     const Y = yeni(), yog = 0.9;
     zemin(() => sirt(Y, 260, 180, 8, yog * 2.6));
     turbin(Y, [0, 6, 0], 120, 58.4, yog * 2, 0.1, [0.034, 0.022]);

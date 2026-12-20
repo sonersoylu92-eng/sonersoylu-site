@@ -4,18 +4,12 @@
   'use strict';
   var D = '—';
   var M = {
-    n90: { ad: 'Nordex N90/2500', ure: 'Nordex', u: '/n90/', cap: 90, aktarma: 'disli',
-      v: { guc: '2.500 kW', cap: '90 m', alan: '6.362 m²', ozgul: '393 W/m²', gobek: '70 · 75 · 80 · 100 · 120 m', devir: 'maks. 18,1 d/dk',
-        aktarma: 'Dişli kutulu: çok kademeli planet + 1 alın kademesi', jen: 'Çift beslemeli asenkron · 660 V', konv: 'IGBT konvertör, rotor devresinde (çift beslemeli düzen)',
-        pitch: 'Elektrikli, kanat başına bağımsız; enerji depolamalı acil bayrak', yaw: '2 asenkron motor, 4 kademeli planet redüktör · ≈0,5°/s',
-        bakim: 'Dişli kutusu yağ sıcaklığı ve partikül sayımı (sayfada ayrı bakım listesi yok)' },
-      kaynak: 'N90 sayfası (wind-turbine-models.com verileri)' },
-    n117: { ad: 'Nordex N117/3000 Delta', ure: 'Nordex', u: '/n117/', cap: 116.8, aktarma: 'disli',
-      v: { guc: '3.000 kW', cap: '116,8 m', alan: '10.715 m²', ozgul: '280 W/m²', gobek: '91 / 120 m çelik · 141 m hibrit', devir: '7,9 – 14,1 d/dk',
-        aktarma: 'Dişli kutulu: 3 kademe, planet–planet–helisel; üç nokta yataklama', jen: 'Çift beslemeli asenkron · 660 V', konv: 'Kısmi konvertör, rotor devresinde',
-        pitch: 'Kanat başına tahrik, redüktör ve pinyon; UPS yedekli', yaw: 'Redüktörlü motorlar ve fren kaliperleri (motor sayısı sayfada yok)',
-        bakim: 'Yağ analizi ve endoskopi, slip ring kömürleri, pitch yatağı yağlaması, konvertör filtreleri' },
-      kaynak: 'N117 turu (Nordex SE ve wind-turbine-models.com verileri)' },
+    e175: { ad: 'ENERCON E-175 EP5 E2', ure: 'Enercon', u: '/#kapak', cap: 175, aktarma: 'dogrudan',
+      v: { guc: '7.000 kW (6.000 kW varyantı da var)', cap: '175 m', alan: '23.840,5 m²', ozgul: '≈ 294 W/m² (hesap)', gobek: '111,6 / 132,4 / 162,0 / 174,5 m (Türkiye: 112 m çelik)', devir: null,
+        aktarma: 'Dişli kutusuz: rotor jeneratörü doğrudan döndürür', jen: 'Sabit mıknatıslı senkron, dış rotorlu; iki yarım (her biri ≤ 62 t), hava aralığı çapı 9,50 m', konv: 'E-nasel: konvertör ve trafo naselde; kuleden tek orta gerilim kablosu iner',
+        pitch: null, yaw: null,
+        bakim: null },
+      kaynak: 'ENERCON teknik verisi (enercon.de) ve tip sertifikası duyurusu' },
     e82: { ad: 'Enercon E-82 E2', ure: 'Enercon', u: '/turbinler/enercon/e82/', cap: 82, aktarma: 'dogrudan',
       v: { guc: '2,0 / 2,3 MW (E2) · 3,0 MW sınıfı E4 ayrı varyant', cap: '82 m', alan: '≈ 5.281 m² (hesap)', ozgul: '≈ 436 W/m² (2,3 MW, hesap)', gobek: '70 – 138 m', devir: '6 – 19,5 d/dk (E2)',
         aktarma: 'Dişli kutusuz: rotor halka jeneratörü doğrudan döndürür', jen: 'Doğrudan tahrikli, çok kutuplu senkron halka jeneratör', konv: 'Enercon konvertörü; değişken devirli doğrudan tahrikte güç konvertör üzerinden şebekeye verilir',
@@ -33,7 +27,7 @@
     ['aktarma', 'Güç aktarma'], ['jen', 'Jeneratör'], ['konv', 'Konvertör'], ['pitch', 'Pitch'], ['yaw', 'Yaw'], ['bakim', 'Sahada bakım odağı']];
   var $ = function (s) { return document.querySelector(s); };
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-  var A = 'n117', B = 'e82';
+  var A = 'e175', B = 'v126';
   function hucre(x) { return x == null ? '<td class="kr-dog">doğrulanacak<small>Model sayfasında verilmedi; varyanta göre değişir.</small></td>' : '<td>' + esc(x).replace(/\((hesap)\)/, '<em>($1)</em>') + '</td>'; }
   function rotorSvg() {
     var a = M[A], b = M[B], W = 640, H = 300, olcek = (H - 40) / Math.max(a.cap, b.cap);
