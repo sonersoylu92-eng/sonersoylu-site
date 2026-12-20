@@ -32,14 +32,14 @@
     for (var i = 0; i < l.length; i++) d.push(nrm(l[i]));
     return d;
   }
-  var KAT_SIRA = ['Saha notu', 'Sistemler', 'N117 turu', 'Türbin modeli', 'Arıza ağacı', 'Araçlar', 'Kod kütüphanesi', 'Sözlük', 'Eğitim', 'Rehber', 'Sayfa', 'N90 montajı', 'Soru-cevap', 'Asistan'];
-  var KAT_AD = { 'Saha notu': 'Saha notları', 'N117 turu': 'N117', 'Türbin modeli': 'Türbin modelleri', 'Araçlar': 'Hesaplayıcılar', 'Sayfa': 'Sayfalar', 'Soru-cevap': 'Soru-cevap' };
+  var KAT_SIRA = ['Saha notu', 'Sistemler', 'Türbin modeli', 'Arıza ağacı', 'Araçlar', 'Kod kütüphanesi', 'Sözlük', 'Eğitim', 'Rehber', 'Sayfa', 'Soru-cevap', 'Asistan'];
+  var KAT_AD = { 'Saha notu': 'Saha notları', 'Türbin modeli': 'Türbin modelleri', 'Araçlar': 'Hesaplayıcılar', 'Sayfa': 'Sayfalar', 'Soru-cevap': 'Soru-cevap' };
 
   var dizin = null, yukleniyor = null, dizinHata = false;
   function dizinAl() {
     if (dizin) return Promise.resolve(dizin);
     if (yukleniyor) return yukleniyor;
-    yukleniyor = fetch('/assets/arama.json?v=b53e3f68')
+    yukleniyor = fetch('/assets/arama.json?v=97a749ab')
       .then(function (r) { if (!r.ok) throw new Error('Arama dizini'); return r.json(); })
       .then(function (d) {
         if (!d || !Array.isArray(d.e) || !Array.isArray(d.k)) throw new Error('Geçersiz arama dizini');

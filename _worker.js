@@ -33,7 +33,7 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
-    // Aralık 2026: Nordex sayfaları ve eski 3B kapak kaldırıldı; eski adresler kalıcı yönlendirilir (arama motoru ve paylaşılmış bağlantılar için)
+    // Aralık 2026: eski model sayfaları ve eski 3B kapak kaldırıldı; eski adresler kalıcı yönlendirilir (arama motoru ve paylaşılmış bağlantılar için)
     const eskiYol = url.pathname.match(/^\/(n117|n90|deneyim)(\/|$)/);
     if (eskiYol) return Response.redirect(url.origin + (eskiYol[1] === 'deneyim' ? '/#kapak' : '/sistemler/'), 301);
 

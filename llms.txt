@@ -1,6 +1,6 @@
 # Soner Soylu — Rüzgâr Türbini Saha Servis Teknikeri
 
-> sonersoylu.com, 2013'ten beri Enercon, Nordex ve Vestas türbinlerinde mekanik ve elektrik saha servisi yapan Soner Soylu'nun (İzmir; Aliağa ve Bergama RES) Türkçe teknik bilgi sitesidir. İçerik sahadan yazılır; mesleğe yeni başlayan teknisyenler ve rüzgâr enerjisiyle ilgilenenler içindir. İngilizce sürüm /en/ altındadır.
+> sonersoylu.com, 2013'ten beri Enercon, Vestas ve Acciona türbinlerinde mekanik ve elektrik saha servisi yapan Soner Soylu'nun (İzmir; Aliağa ve Bergama RES) Türkçe teknik bilgi sitesidir. İçerik sahadan yazılır; mesleğe yeni başlayan teknisyenler ve rüzgâr enerjisiyle ilgilenenler içindir. İngilizce sürüm /en/ altındadır.
 
 Sitedeki bilgiler servis dokümanının yerine geçmez; türbin üzerinde çalışmadan önce üreticinin prosedürleri ve LOTO kuralları uygulanmalıdır.
 
@@ -21,14 +21,14 @@ Sitedeki bilgiler servis dokümanının yerine geçmez; türbin üzerinde çalı
 - [Hesaplama araçları](https://sonersoylu.com/araclar/): Kanat ucu hızı, rüzgârdaki güç, kapasite faktörü, yıllık üretim, cıvata torku.
 - [Deniz üstü rüzgâr türbini](https://sonersoylu.com/deniz-ustu/): Monopile, jacket ve yüzer temeller; karadan farkları ve GWO Sea Survival.
 - [Rüzgârın evrimi](https://sonersoylu.com/evrim/): 9. yüzyıl Sistan değirmeninden 2025’in 310 m rotorlu 26 MW türbinine 13 makine; kaynaklı ölçüler, ölçekli rotor karşılaştırması, 3B sahne gösterisi.
-- [Türbin karşılaştırma](https://sonersoylu.com/turbinler/karsilastir/): Nordex N90 ve N117, Enercon E-82, Vestas V126 yan yana.
+- [Türbin karşılaştırma](https://sonersoylu.com/turbinler/karsilastir/): Enercon E-175 ve E-82, Vestas V126 yan yana.
 - [Saha laboratuvarı](https://sonersoylu.com/lab/): Türbin sistemleri sekiz başlıkta; her başlıkta sistem sayfası ve gerçek vaka.
 
 ## Etkileşimli araçlar
 - [Saha asistanı](https://sonersoylu.com/asistan/): Soruları bu sitenin kendi saha içeriğinden yanıtlar, cevabın hangi sayfadan geldiğini gösterir.
 - [Arıza teşhis simülatörü](https://sonersoylu.com/teshis/): Gerçek saha vakalarından kurulmuş, alarmdan kök nedene adım adım teşhis eğitimi.
 - [Vaka tekrarı](https://sonersoylu.com/saha-notlari/vaka-tekrari/): Üç saha vakasını belirti, ölçüm, trend, hipotez ve kök neden adımlarıyla yeniden oynatır.
-- [Canlı rüzgâr](https://sonersoylu.com/ruzgar/): Ege ve Marmara'daki yedi bölge için göbek yüksekliğinde rüzgâr ve N90/N117 güç eğrilerinden tahmini türbin çıkışı.
+- [Canlı rüzgâr](https://sonersoylu.com/ruzgar/): Ege ve Marmara'daki yedi bölge için göbek yüksekliğinde rüzgâr ve iki türbinin güç eğrilerinden tahmini türbin çıkışı.
 - [Türbinin içine](https://sonersoylu.com/#kapak): Ana sayfadaki 3B kapak: ENERCON E-175 EP5 E2 üzerinde yedi duraklık kaydırmalı yolculuk (rotor, kule, dişlisiz jeneratör, E-nasel, kanat).
 
 ## Yazar ve soru-cevap

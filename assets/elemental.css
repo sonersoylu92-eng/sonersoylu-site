@@ -132,9 +132,9 @@ html.el-ustte body.ana-body:has(.dny-ana.sw:not(.gecti)) header,:root.el-ustte b
 .el-proje:hover b::after{transform:translate(3px,-3px)}
 .el-proje-a{margin-top:.55rem;max-width:30rem;font-size:.9375rem;line-height:1.6;color:rgba(246,242,234,.66)}
 .el-proje-ikili{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,2.2vw,2.5rem);margin-top:clamp(4rem,10vh,7rem)}
-.el-proje-n90{grid-column:1/span 7}
+.el-proje-a{grid-column:1/span 7}
 .el-proje-lab{grid-column:9/-1;margin-top:clamp(6rem,18vh,14rem)}
-.el-proje-n90 figure{aspect-ratio:5/4}
+.el-proje-a figure{aspect-ratio:5/4}
 .el-proje-lab figure{aspect-ratio:3/4}
 .el-proje-ikili .el-proje-yazi{margin-top:1.4rem}
 /* V31: Rüzgârın evrimi tanıtım kartı — nokta bulutu dizilimi koyu zeminde, görsel kırpılmadan */
@@ -288,8 +288,8 @@ body.ana-body footer.son .son-nav a:hover{color:#f6f2ea}
   .el-proje-ana figure{aspect-ratio:4/5;max-height:none}
   .el-proje-ana .el-proje-yazi{padding-bottom:1.6rem}
   .el-proje-lab{margin-top:4rem}
-  .el-proje-n90 figure{aspect-ratio:4/5}
-  .el-proje-n90{display:block;margin-bottom:0}
+  .el-proje-a figure{aspect-ratio:4/5}
+  .el-proje-a{display:block;margin-bottom:0}
   .el-hikaye-bas .el-not{margin-top:1.2rem}
   .el-kareler{gap:2.2rem .6rem;padding:0 .6rem}
   .el-k-panorama img{aspect-ratio:4/3}

@@ -10,22 +10,20 @@
   var kok = document.documentElement;
   var az = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ---- N117/3000 modellenmiş güç eğrisi (ruzgar sayfasıyla aynı formül) ----
-  var ALAN = Math.PI * 116.8 * 116.8 / 4;     // 10.715 m²
-  var YARICAP = 58.4;                          // m
+  // ---- ENERCON E-175 EP5 E2 modellenmiş güç eğrisi (ruzgar sayfasıyla aynı formül) ----
+  var ALAN = 23840.5;                          // m² (ENERCON teknik verisi)
+  var YARICAP = 87.5;                          // m
   function guc(v, rho) {
-    if (v < 3 || v > 25) return 0;
-    var cp;
-    if (v >= 6.5) cp = 0.452;
-    else { var x = (v - 3) / 3.5; cp = 0.10 + (0.452 - 0.10) * (3 * x * x - 2 * x * x * x); }
+    if (v < 2.5 || v > 25) return 0;
+    var cp = v >= 6.5 ? 0.452 : (function (x) { return 0.10 + (0.452 - 0.10) * (3 * x * x - 2 * x * x * x); })((v - 2.5) / 4);
     var ham = 0.5 * rho * ALAN * v * v * v * cp / 1000;
-    return ham / Math.pow(1 + Math.pow(ham / 3000, 6), 1 / 6);
+    return ham / Math.pow(1 + Math.pow(ham / 7000, 6), 1 / 6);
   }
-  // λ = 8; anma bandı 7,9–14,1 d/dk (üreticinin verdiği aralık)
+  // görsel dönme hızı: uç hız oranı 8 ile tahmin (ekranda sayı olarak yazılmaz)
   function devir(v) {
-    if (v < 3 || v > 25) return 0;
+    if (v < 2.5 || v > 25) return 0;
     var r = (8 * v / YARICAP) * 60 / (2 * Math.PI);
-    return Math.max(7.9, Math.min(14.1, r));
+    return Math.max(4, Math.min(10, r));
   }
 
   // ---- güneş yüksekliği (NOAA yaklaşımı, ±0,5°) ----------------------------
@@ -155,7 +153,7 @@
     var p120 = bas * 100 * Math.exp(-9.80665 * 120 / (287.05 * (sic + 273.15)));
     var rho = p120 / (287.05 * (t120 + 273.15));
 
-    var d117 = devir(v);
+    var dRot = devir(v);
     var kw = guc(v, rho);
 
     sonVeri = { hiz: v, yon: yon, rho: rho, kw: kw };
@@ -164,7 +162,7 @@
     kok.style.setProperty('--rz', Math.max(0, Math.min(1, v / 25)).toFixed(3));
     kok.style.setProperty('--yon', yon.toFixed(0) + 'deg');
     kok.style.setProperty('--yond', yon.toFixed(0));
-    kok.style.setProperty('--devir-sure', d117 > 0 ? (60 / d117).toFixed(2) + 's' : '0s');
+    kok.style.setProperty('--devir-sure', dRot > 0 ? (60 / dRot).toFixed(2) + 's' : '0s');
     kok.setAttribute('data-ruzgar', v < 3 ? 'durgun' : (v > 12 ? 'sert' : 'calisiyor'));
 
     // --- gösterge ---
@@ -172,16 +170,16 @@
     yaz('cHiz', bicim(v, 1));
     yaz('cHamle', bicim(hamle, 1));
     yaz('cYon', YONLER[Math.round(yon / 22.5) % 16] + ' ' + Math.round(yon) + '°');
-    yaz('cDevir', d117 > 0 ? bicim(d117, 1) : '0');
+    yaz('cDevir', dRot > 0 ? bicim(dRot, 1) : '0');
     yaz('cGuc', kw > 0 ? Math.round(kw).toLocaleString('tr-TR') : '0');
     yaz('kYon', YONLER[Math.round(yon / 22.5) % 16] + ' ' + Math.round(yon) + '° · '
         + bicim(v, 1) + ' m/s');
-    yaz('kDevir', d117 > 0 ? bicim(d117, 1) : '0');
+    yaz('kDevir', dRot > 0 ? bicim(dRot, 1) : '0');
     yaz('cYogunluk', bicim(rho, 3));
     var ib = document.getElementById('cIbre');
     if (ib) ib.style.transform = 'rotate(' + yon.toFixed(0) + 'deg)';
     var dr = document.getElementById('cRotor');
-    if (dr && !az && d117 > 0) dr.style.animationDuration = (60 / d117).toFixed(2) + 's';
+    if (dr && !az && dRot > 0) dr.style.animationDuration = (60 / dRot).toFixed(2) + 's';
     kutu.setAttribute('data-hazir', '1');
     return true;
   }

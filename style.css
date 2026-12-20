@@ -182,11 +182,11 @@ footer .wrap{display:flex;flex-direction:column;gap:.5rem;padding-top:2rem;paddi
  .gal{columns:3}
 }
 @media (min-width:1024px){.stats{grid-template-columns:repeat(4,1fr)}}
-/* N90 tanıtım bloğu */
-.n90grid{display:grid;gap:2rem}
-.n90grid .stats{margin:0;grid-template-columns:1fr 1fr}
-@media (min-width:768px){.n90grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:3.5rem}}
-@media (min-width:1024px){.n90grid .stats{grid-template-columns:1fr 1fr}}
+/* model tanıtım bloğu (eski) */
+.mdlgrid{display:grid;gap:2rem}
+.mdlgrid .stats{margin:0;grid-template-columns:1fr 1fr}
+@media (min-width:768px){.mdlgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:3.5rem}}
+@media (min-width:1024px){.mdlgrid .stats{grid-template-columns:1fr 1fr}}
 
 @media (min-width:1180px){nav.desk{gap:2rem}}
 
@@ -580,7 +580,7 @@ section.koyu>*{position:relative;z-index:1}
  font-size:3.5em;line-height:.78;font-variation-settings:"opsz" 144;color:var(--ink)}
 
 /* --- 9. kapaktaki 3B türbin: fotoğrafın yerini gerçek geometri alıyor -----
-   SVG kanat sprite'ı yerine n117.js'teki aynı parametrik N117 modeli kapakta
+   SVG kanat sprite'ı yerine parametrik türbin modeli kapakta
    dönüyor (bkz. assets/hero3d.js). Dönüş hızı hâlâ canli.js'ten geliyor:
    --devir-sure, Aliağa'daki gerçek rüzgârın devri — sahne yalnızca daha
    gerçekçi bir gösterim, fizik aynı. Fotoğraf altta kalıyor; sahne hazır

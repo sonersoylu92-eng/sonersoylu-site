@@ -1,5 +1,5 @@
 /* uretici.js — makine nokta bulutlarını ana iş parçacığını yormadan üretir (modül işçisi). */
-import { hazirla } from './makineler.js?v=9a8aabb4';
+import { hazirla } from './makineler.js?v=0797fb4d';
 
 self.onmessage = (e) => {
   const { ad, N } = e.data;
