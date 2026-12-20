@@ -24,22 +24,12 @@
 <link rel="alternate" hreflang="x-default" href="https://sonersoylu.com/">
 <link rel="alternate" type="text/markdown" title="llms.txt" href="https://sonersoylu.com/llms.txt">
 
-<script>/* LCP: kapak görseli CSS'te geç keşfediliyor, günün saati de gövdenin sonunda yazılıyordu (önce gündüz görseli, sonra
-   batım görseli iniyordu). Güneş yüksekliği burada hesaplanır; doğru görsel (yön + saat) ilk istekler arasında yüksek öncelikle iner. */
-(function(){try{var t=new Date(),r=Math.PI/180,g=(t-Date.UTC(t.getUTCFullYear(),0,0))/864e5,y=2*Math.PI/365*(g-1+(t.getUTCHours()-12)/24),
-es=229.18*(0.000075+0.001868*Math.cos(y)-0.032077*Math.sin(y)-0.014615*Math.cos(2*y)-0.040849*Math.sin(2*y)),
-eg=0.006918-0.399912*Math.cos(y)+0.070257*Math.sin(y)-0.006758*Math.cos(2*y)+0.000907*Math.sin(2*y)-0.002697*Math.cos(3*y)+0.00148*Math.sin(3*y),
-sa=((t.getUTCHours()*60+t.getUTCMinutes()+es+4*27)/4-180)*r,cz=Math.sin(38.85*r)*Math.sin(eg)+Math.cos(38.85*r)*Math.cos(eg)*Math.cos(sa),
-h=90-Math.acos(Math.max(-1,Math.min(1,cz)))/r,v=h<-6?'gece':h<0?'aksam':h<8?'altin':'gunduz',k=document.documentElement;k.setAttribute('data-vardiya',v);
-var l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';
-l.href='/assets/saha/kapak-korfez-'+(v==='altin'||v==='aksam'?'batim-':'')+(matchMedia('(orientation:portrait)').matches?'dikey':'genis')+'-v1.webp';document.head.appendChild(l);}catch(e){}})();</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/geist-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/geist-latinext.woff2">
 <link rel="stylesheet" href="/style.css?v=1055e89e">
 <link rel="stylesheet" href="/ana.css?v=3ef56b72">
-<link rel="stylesheet" href="/assets/deneyim/deneyim.css?v=e7f3db82">
-<script>/* ?hikaye=2: ikinci kapak hikâyesinin stilleri */if(/[?&]hikaye=2\b/.test(location.search)){var l=document.querySelector('link[href*="/assets/deneyim/deneyim.css"]');if(l)l.href="/assets/deneyim/b/deneyim.css?v=08056cb7";}</script>
 <link rel="stylesheet" href="/assets/vitrin.css?v=660a38d0">
 <link rel="stylesheet" href="/assets/elemental.css?v=0aef2f86">
+<link rel="stylesheet" href="/assets/kapak/kapak.css?v=3dafb23f">
 <link rel="stylesheet" href="/assets/katman.css?v=fb65919e">
 
 <script type="application/ld+json">
@@ -74,7 +64,7 @@ setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(f,{tim
   <div class="wrap bar">
     <a class="brand" href="/">Soner Soylu</a>
     <nav class="desk">
-      <div class="dd"><button class="ddb" type="button" aria-expanded="false" aria-controls="dd-kaynak">Kaynaklar</button><div class="ddm" id="dd-kaynak"><a href="/lab/">Saha laboratuvarı<span>Sekiz sistem: vaka, eğitim ve araç bir arada</span></a><a href="/rehber/">Rehber<span>Mesleğe giriş, sahada bir gün</span></a><a href="/sozluk/">Sözlük<span>148 terim, Türkçe–İngilizce</span></a><a href="/araclar/">Araçlar<span>Yedi saha hesaplayıcısı</span></a><a href="/ariza/">Arıza ağacı<span>Belirtiden olası nedene</span></a><a href="/teshis/">Teşhis simülatörü<span>Alarmdan kök nedene, adım adım</span></a><a href="/kodlar/">Kod kütüphanesi<span>Durum ve alarm kodlarını okumak</span></a><a href="/sistemler/">Sistemler<span>Pitch, yaw, dişli kutusu, jeneratör</span></a><a href="/saha-notlari/">Saha notları<span>Temsili arıza vakaları, adım adım</span></a><a href="/asistan/">Saha asistanı<span>Soruyu sitenin kendi içeriğinden yanıtlar</span></a></div></div><div class="dd"><button class="ddb" type="button" aria-expanded="false" aria-controls="dd-turbin">Türbinler</button><div class="ddm" id="dd-turbin"><a href="/n90/">N90 montajı<span>Nordex N90/2500 · 7 aşamalı 3B montaj</span></a><a href="/deneyim/">Türbinin içine<span>Sinematik yolculuk · kaydırarak nasele gir</span></a><a href="/n117/">N117 turu<span>Nordex N117 Delta · 15 duraklık saha turu</span></a><a href="/turbinler/">Model rehberi<span>Vestas ve Enercon · teknik özellik, bakım, arıza</span></a></div></div><div class="dd"><button class="ddb" type="button" aria-expanded="false" aria-controls="dd-kariyer">Kariyer</button><div class="ddm" id="dd-kariyer"><a href="/hakkimda/">Hakkımda<span>14 yıl sahada · nasıl çalışırım</span></a><a href="/nasil-olunur/">Nasıl olunur<span>Okul, belge, ilk iş — 12 aylık plan</span></a><a href="/gwo/">GWO sertifikası<span>BST, BTT, tazeleme ve WINDA</span></a><a href="/maas/">Teknisyen maaşı<span>Rakam yerine formül: teklifini oku</span></a><a href="/egitim/">Eğitim<span>Ücretsiz 8 bölüm, katılım belgesi</span></a><a href="/hazirlik-paketi/">Hazırlık paketi<span>Plan, şablon, 40 mülakat sorusu · PDF</span></a><a href="/mentorluk/">Mentorluk<span>Teknisyen adaylarına ücretsiz birebir sohbet</span></a></div></div><a href="/ruzgar/">Rüzgâr</a><a href="/sor/">Sor</a><a href="/#iletisim">İletişim</a>
+      <div class="dd"><button class="ddb" type="button" aria-expanded="false" aria-controls="dd-kaynak">Kaynaklar</button><div class="ddm" id="dd-kaynak"><a href="/lab/">Saha laboratuvarı<span>Sekiz sistem: vaka, eğitim ve araç bir arada</span></a><a href="/rehber/">Rehber<span>Mesleğe giriş, sahada bir gün</span></a><a href="/sozluk/">Sözlük<span>148 terim, Türkçe–İngilizce</span></a><a href="/araclar/">Araçlar<span>Yedi saha hesaplayıcısı</span></a><a href="/ariza/">Arıza ağacı<span>Belirtiden olası nedene</span></a><a href="/teshis/">Teşhis simülatörü<span>Alarmdan kök nedene, adım adım</span></a><a href="/kodlar/">Kod kütüphanesi<span>Durum ve alarm kodlarını okumak</span></a><a href="/sistemler/">Sistemler<span>Pitch, yaw, dişli kutusu, jeneratör</span></a><a href="/saha-notlari/">Saha notları<span>Temsili arıza vakaları, adım adım</span></a><a href="/asistan/">Saha asistanı<span>Soruyu sitenin kendi içeriğinden yanıtlar</span></a></div></div><div class="dd"><button class="ddb" type="button" aria-expanded="false" aria-controls="dd-turbin">Türbinler</button><div class="ddm" id="dd-turbin"><a href="/#kapak">Türbinin içine<span>Sinematik yolculuk · kaydırarak nasele gir</span></a><a href="/turbinler/">Model rehberi<span>Vestas ve Enercon · teknik özellik, bakım, arıza</span></a></div></div><div class="dd"><button class="ddb" type="button" aria-expanded="false" aria-controls="dd-kariyer">Kariyer</button><div class="ddm" id="dd-kariyer"><a href="/hakkimda/">Hakkımda<span>14 yıl sahada · nasıl çalışırım</span></a><a href="/nasil-olunur/">Nasıl olunur<span>Okul, belge, ilk iş — 12 aylık plan</span></a><a href="/gwo/">GWO sertifikası<span>BST, BTT, tazeleme ve WINDA</span></a><a href="/maas/">Teknisyen maaşı<span>Rakam yerine formül: teklifini oku</span></a><a href="/egitim/">Eğitim<span>Ücretsiz 8 bölüm, katılım belgesi</span></a><a href="/hazirlik-paketi/">Hazırlık paketi<span>Plan, şablon, 40 mülakat sorusu · PDF</span></a><a href="/mentorluk/">Mentorluk<span>Teknisyen adaylarına ücretsiz birebir sohbet</span></a></div></div><a href="/ruzgar/">Rüzgâr</a><a href="/sor/">Sor</a><a href="/#iletisim">İletişim</a>
     </nav>
     <div class="hd-right">
       <button id="araBtn" class="ikon" type="button" aria-label="Sitede ara" title="Sitede ara (/)"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg></button>
@@ -83,72 +73,69 @@ setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(f,{tim
       <button id="burger" aria-expanded="false" aria-label="Menü" aria-controls="mobmenu"><span></span><span></span></button>
     </div>
   </div>
-  <div id="mobmenu"><nav class="wrap"><p class="mgrup">Kaynaklar</p><a href="/lab/">Saha laboratuvarı</a><a href="/rehber/">Rehber</a><a href="/sozluk/">Sözlük</a><a href="/araclar/">Araçlar</a><a href="/ariza/">Arıza ağacı</a><a href="/teshis/">Teşhis simülatörü</a><a href="/kodlar/">Kod kütüphanesi</a><a href="/sistemler/">Sistemler</a><a href="/saha-notlari/">Saha notları</a><a href="/asistan/">Saha asistanı</a><p class="mgrup">Türbinler</p><a href="/n90/">N90 montajı</a><a href="/deneyim/">Türbinin içine</a><a href="/n117/">N117 turu</a><a href="/turbinler/">Model rehberi</a><p class="mgrup">Kariyer</p><a href="/hakkimda/">Hakkımda</a><a href="/nasil-olunur/">Nasıl olunur</a><a href="/gwo/">GWO sertifikası</a><a href="/maas/">Teknisyen maaşı</a><a href="/egitim/">Eğitim</a><a href="/hazirlik-paketi/">Hazırlık paketi</a><a href="/mentorluk/">Mentorluk</a><p class="mgrup">Site</p><a href="/ruzgar/">Rüzgâr</a><a href="/sor/">Sor</a><a href="/#iletisim">İletişim</a><a href="mailto:sonersoylu@yandex.com">İletişime geç</a></nav></div>
+  <div id="mobmenu"><nav class="wrap"><p class="mgrup">Kaynaklar</p><a href="/lab/">Saha laboratuvarı</a><a href="/rehber/">Rehber</a><a href="/sozluk/">Sözlük</a><a href="/araclar/">Araçlar</a><a href="/ariza/">Arıza ağacı</a><a href="/teshis/">Teşhis simülatörü</a><a href="/kodlar/">Kod kütüphanesi</a><a href="/sistemler/">Sistemler</a><a href="/saha-notlari/">Saha notları</a><a href="/asistan/">Saha asistanı</a><p class="mgrup">Türbinler</p><a href="/#kapak">Türbinin içine</a><a href="/turbinler/">Model rehberi</a><p class="mgrup">Kariyer</p><a href="/hakkimda/">Hakkımda</a><a href="/nasil-olunur/">Nasıl olunur</a><a href="/gwo/">GWO sertifikası</a><a href="/maas/">Teknisyen maaşı</a><a href="/egitim/">Eğitim</a><a href="/hazirlik-paketi/">Hazırlık paketi</a><a href="/mentorluk/">Mentorluk</a><p class="mgrup">Site</p><a href="/ruzgar/">Rüzgâr</a><a href="/sor/">Sor</a><a href="/#iletisim">İletişim</a><a href="mailto:sonersoylu@yandex.com">İletişime geç</a></nav></div>
 </header>
 
 <main id="icerik" class="ana">
 
-<section id="deneyim" class="dny dny-bolum dny-ana dny-gun sw" aria-labelledby="kapak-b">
-<script>/* 3B yolunun yüksekliği ilk yerleşimde ayrılır: JS sonradan bölümü 1 ekrandan ~10 ekrana büyütünce, ortadan
-   yenilenen ya da geri dönülen sayfada bütün içerik kayıyordu (gerçek cihaz kaydında CLS 1,0). */
-(function(){try{var b=document.getElementById('deneyim'),c=navigator.connection;if(!b||(c&&c.saveData))return;
-var k=localStorage.getItem('dny-zayif-v7');if(k){var z=JSON.parse(k);if(z&&z.t&&(z.s||1)>=2&&Date.now()-z.t<6048e5)return;}var gz=localStorage.getItem('dny-gpu-zayif');if(gz&&gz!=='zayif-mobil-gpu'&&!/[?&]uc=1\b/.test(location.search))return;
-b.classList.add('dny-hazirlaniyor');}catch(e){}})();</script>
-  <div class="dny-sahne">
-    <div class="dny-poster" aria-hidden="true"></div>
-    <canvas id="dnyTuval" aria-hidden="true"></canvas>
-    <div class="v-izgara" aria-hidden="true"></div>
-    <canvas class="v-ruzgar" id="vRuzgar" aria-hidden="true"></canvas>
-    <div class="v-isik" aria-hidden="true"></div>
-    <div class="dny-kararti" id="dnyKararti" aria-hidden="true"></div>
-    <p class="v-soz" id="vSoz" aria-hidden="true"><span>Sahada geçen yıllar</span> <span>makineye bakışını</span> <span>değiştirir.</span> <em><span>Türbine yalnızca bakmazsın.</span> <span>Nasıl hareket ettiğini</span> <span>öğrenirsin.</span></em></p>
-
-
-    <div class="kule-alt dny-kapak-alt">
-      <div class="v-kimlik">
+<section id="kapak" class="kp" aria-labelledby="kapak-b">
+  <div class="kp-sahne">
+    <canvas class="kp-tuval" aria-hidden="true"></canvas>
+    <span class="kp-etiket" aria-hidden="true"></span>
+    <div class="kp-duraklar">
+      <div class="kp-durak kp-on" data-ad="Giriş">
         <h1 id="kapak-b" class="gizli">Soner Soylu, Rüzgâr Türbini Saha Servis Teknikeri</h1>
-        <p class="sw-manset">Rüzgârın içinde.</p>
+        <p class="kp-ust">ENERCON E-175 EP5 E2 · 7 MW</p>
+        <p class="kp-manset" aria-hidden="true">Rüzgârın içinde.</p>
+        <p class="kp-alt">Soner Soylu · Rüzgâr Türbini Saha Servis Teknikeri</p>
+        <div class="kp-dugmeler"><a class="kp-dugme" href="#kp-b1" data-kp-git="1">Yolculuğa başla <span aria-hidden="true">&#8595;</span></a><a class="kp-dugme kp-ikincil" href="#kt-iletisim">İletişim</a></div>
       </div>
-      <div class="dugmeler">
-        <a class="sw-cta" href="/deneyim/" id="dnySahaya">Keşfet<span class="sw-cta-ok" aria-hidden="true">&#8599;</span></a>
-        <span class="dny-basla" id="dnyBasla" hidden><button type="button" class="sw-cta" id="dnyBaslaBtn">Türbinin içine gir</button></span>
-      </div>
-      <p class="kaydir" aria-hidden="true"><span>Kaydır</span></p>
+      <article class="kp-durak" data-ad="Rotor" data-etiket="Ø 175 m" aria-labelledby="kp-b1">
+        <p class="kp-no">01 · Rotor</p>
+        <h2 id="kp-b1" class="kp-b">175 metre.</h2>
+        <p class="kp-p">Üç kanat 23.840 m²’lik bir alanı süpürür: üç futbol sahasından fazla.</p>
+        <dl class="kp-veri"><div><dt>Rotor çapı</dt><dd>175 m</dd></div><div><dt>Süpürme alanı</dt><dd>23.840,5 m²</dd></div><div><dt>Şaft eğimi</dt><dd>6°</dd></div></dl>
+      </article>
+      <article class="kp-durak" data-ad="Kule" data-etiket="Göbek 112,42 m" aria-labelledby="kp-b2">
+        <p class="kp-no">02 · Kule</p>
+        <h2 id="kp-b2" class="kp-b">112,4 metre.</h2>
+        <p class="kp-p">Türkiye’deki Aydın–Denizli projesinde seçilen çelik boru kule. Kanat ucu en yüksekte 199,9 metreye çıkar.</p>
+        <dl class="kp-veri"><div><dt>Göbek yüksekliği</dt><dd>112,42 m</dd></div><div><dt>Toplam yükseklik</dt><dd>199,9 m</dd></div><div><dt>Diğer seçenekler</dt><dd>132 · 162 · 175 m</dd></div></dl>
+      </article>
+      <article class="kp-durak" data-ad="Jeneratör" data-etiket="Hava aralığı Ø 9,50 m" aria-labelledby="kp-b3">
+        <p class="kp-no">03 · Jeneratör</p>
+        <h2 id="kp-b3" class="kp-b">Dişli kutusu yok.</h2>
+        <p class="kp-p">Rotor, dış rotorlu sabit mıknatıslı senkron jeneratörü doğrudan döndürür. 9,5 metrelik jeneratör taşınmak için iki yarıma ayrılır.</p>
+        <dl class="kp-veri"><div><dt>Tahrik</dt><dd>Doğrudan, dişlisiz</dd></div><div><dt>Hava aralığı çapı</dt><dd>9,50 m</dd></div><div><dt>Yarım başına</dt><dd>en fazla 62 t</dd></div></dl>
+      </article>
+      <article class="kp-durak" data-ad="E-nasel" data-etiket="Çevirici + trafo" aria-labelledby="kp-b4">
+        <p class="kp-no">04 · E-nasel</p>
+        <h2 id="kp-b4" class="kp-b">Güç dönüşümü yukarıda.</h2>
+        <p class="kp-p">İnverter ve trafo nasel içinde. Kuleden aşağı tek bir orta gerilim kablosu iner.</p>
+        <dl class="kp-veri"><div><dt>Çevirici</dt><dd>Tam güç</dd></div><div><dt>Kuleden inen</dt><dd>1 OG kablosu</dd></div><div><dt>Nasel (EP5)</dt><dd>19,85 × 4,99 m</dd></div></dl>
+      </article>
+      <article class="kp-durak" data-ad="Kanat" data-etiket="85,98 m" aria-labelledby="kp-b5">
+        <p class="kp-no">05 · Kanat</p>
+        <h2 id="kp-b5" class="kp-b">85,98 metre.</h2>
+        <p class="kp-p">Cam ve karbon elyaf, balsa ve köpükten tek parça. Arka kenardaki tırtıllar gürültüyü azaltır.</p>
+        <dl class="kp-veri"><div><dt>Kanat sayısı</dt><dd>3</dd></div><div><dt>Malzeme</dt><dd>GFK · CFK</dd></div><div><dt>Pitch</dt><dd>Kanat başına elektrikli</dd></div></dl>
+      </article>
+      <article class="kp-durak" data-ad="Güç" aria-labelledby="kp-b6">
+        <p class="kp-no">06 · Güç</p>
+        <h2 id="kp-b6" class="kp-b">7 megavat.</h2>
+        <p class="kp-p">2026’da TÜV SÜD’den nihai tip sertifikası aldı. Türkiye’de Aydın–Denizli’de 20 türbinle 140 MW’lık bir santral için seçildi.</p>
+        <dl class="kp-veri"><div><dt>Rüzgâr sınıfı</dt><dd>IEC IIA</dd></div><div><dt>Durma hızı</dt><dd>25 m/s</dd></div><div><dt>Tasarım ömrü</dt><dd>25 yıl</dd></div></dl>
+        <div class="kp-dugmeler"><a class="kp-dugme" href="#katman">Devam et <span aria-hidden="true">&#8595;</span></a></div>
+      </article>
     </div>
-
-    <div class="dny-serit" aria-hidden="true">
-      <span class="bolum-ad"><b id="dnyBolum">Dışarıda</b></span>
-      <span class="dny-kot" id="dnyKot">Kot <b>0</b> m</span>
-    </div>
-    <a class="dny-atla" href="#giris">Deneyimi geç ↓</a>
-
-    <p class="dny-alt" id="dnyAlt" aria-hidden="true"></p>
-
-    <div class="dny-hud" id="dnyHud" aria-live="polite">
-      <p class="no"><span><span id="dnyNo">01</span> / 12 · <span id="dnyEn">ROTOR</span></span></p>
-      <h2 id="dnyAd">Rotor</h2>
-      <p class="bilgi" id="dnyBilgi"></p>
-    </div>
-
-    <nav aria-label="Deneyim bölümleri"><ol class="dny-ray" id="dnyRay"></ol></nav>
-
-    <div class="dny-son" id="dnySon">
-      <p class="ust">Teknik çizim · N117/3000 Delta</p>
-      <p class="dny-imza">Burası benim çalıştığım yer.</p>
-      <p class="alt"><b>2013'ten beri sahada.</b> Rüzgâr türbini saha servis teknikeri: kurulum, bakım, arıza ve devreye alma.</p>
-      <ul class="dny-sistem"><li>Mekanik</li><li>Elektrik</li><li>Devreye alma</li><li>Servis</li></ul>
-      <p class="dny-dg"><a class="birincil" href="#giris">Devam et ↓</a><button type="button" id="dnyBasaDon">Başa dön</button></p>
-      <nav class="dny-kapilar" aria-label="Yolculuktan sonra"><span>Sahadan devam</span><a href="/saha-notlari/">Temsili arıza vakaları</a><a href="/ariza/">Arıza ağacı</a><a href="/rehber/">Mesleğe giriş</a></nav>
-    </div>
-
-    <div class="dny-ilerleme" aria-hidden="true"><i id="dnyIlerleme"></i></div>
-    <p class="dny-yuk" aria-hidden="true"><span>Saha sistemi</span><span class="dny-yuk-s">Başlatılıyor<i></i></span></p>
+    <div class="kp-cubuk" aria-hidden="true"><i></i></div>
+    <p class="kp-dipnot">Temsili 3B model. Ana ölçüler ENERCON teknik veri sayfalarından; kule çapı ve kanat biçimi yaklaşıktır. Bu site ENERCON ile bağlantılı değildir.</p>
   </div>
 </section>
 
 <section id="katman" class="kt" aria-label="Sahadan bölümler" data-sira-ad="Bölümler">
   <div class="kt-sahne">
-    <div class="kt-arka" aria-hidden="true"><video muted loop playsinline preload="none" poster="/assets/saha/kapak-nasel-genis-v1.webp" aria-hidden="true" tabindex="-1"><source data-src="/assets/video/kapak-genis-v1.webm" data-dar="/assets/video/kapak-dikey-v1.webm" type="video/webm"><source data-src="/assets/video/kapak-genis-v1.mp4" data-dar="/assets/video/kapak-dikey-v1.mp4" type="video/mp4"></video><img data-src="/assets/saha/hero-gun-batimi.webp" alt="" decoding="async"><img data-src="/assets/saha/nasel-sahadan-v1.webp" alt="" decoding="async"><img data-src="/assets/saha/disli-sinematik-v1.webp" alt="" decoding="async"><img data-src="/assets/saha/kule-ic-sinematik-v1.webp" alt="" decoding="async"><img data-src="/assets/saha/yildizlar.webp" alt="" decoding="async"><img data-src="/assets/saha/hero-rotor.webp" alt="" decoding="async"></div>
+    <div class="kt-arka" aria-hidden="true"><img data-src="/assets/saha/saha-yolu.webp" alt="" decoding="async"><img data-src="/assets/saha/hero-gun-batimi.webp" alt="" decoding="async"><img data-src="/assets/saha/jenerator-sinematik-v1.webp" alt="" decoding="async"><img data-src="/assets/saha/disli-sinematik-v1.webp" alt="" decoding="async"><img data-src="/assets/saha/kule-ic-sinematik-v1.webp" alt="" decoding="async"><img data-src="/assets/saha/yildizlar.webp" alt="" decoding="async"><img data-src="/assets/saha/hero-rotor.webp" alt="" decoding="async"></div>
     <i class="kt-hat sol" aria-hidden="true"></i><i class="kt-hat sag" aria-hidden="true"></i>
     <article class="kt-bolum" data-ad="Açılış" aria-labelledby="kt-b0">
       <div class="kt-icerik"><h2 id="kt-b0" class="kt-b" data-g>Sahada on dört yıl,<br>üç yüzden fazla türbin,<br>tek bir meslek.</h2></div>
@@ -179,9 +166,9 @@ b.classList.add('dny-hazirlaniyor');}catch(e){}})();</script>
     </article><article class="kt-bolum" data-ad="Deneyim" aria-labelledby="kt-b4">
       <div class="kt-icerik">
         <p class="kt-no" data-g style="--d:.15s">03</p>
-        <h2 id="kt-b4" class="kt-b ince" data-g style="--d:.25s">Türbinin<br>içine yolculuk</h2>
-        <p class="kt-p" data-g style="--d:.4s">Kule kapısından kanat ucuna on beş duraklık Nordex N117 turu.</p>
-        <a class="kt-cta" href="/n117/" data-g="alt" style="--d:.5s">Turu başlat <i aria-hidden="true">+</i></a>
+        <h2 id="kt-b4" class="kt-b ince" data-g style="--d:.25s">Saha<br>laboratuvarı</h2>
+        <p class="kt-p" data-g style="--d:.4s">Sekiz sistem, vaka, eğitim ve araç bir arada: sahayı bilgisayarda yaşatan laboratuvar.</p>
+        <a class="kt-cta" href="/lab/" data-g="alt" style="--d:.5s">Laboratuvara gir <i aria-hidden="true">+</i></a>
       </div>
       <div class="kt-alt" data-g="alt" style="--d:.5s"><button type="button" class="kt-yukari" data-git="onceki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg> Geri</button><span></span><button type="button" class="kt-zipla" data-git="sonraki">Sonraki <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
     </article><article class="kt-bolum" data-ad="Eğitim" aria-labelledby="kt-b5">
@@ -238,7 +225,7 @@ b.classList.add('dny-hazirlaniyor');}catch(e){}})();</script>
   </div>
   <div class="son-orta">
    <div class="son-kimlik"><p class="son-ad">Soner Soylu</p><p class="son-unvan">Rüzgâr Türbini Saha Servis Teknikeri</p></div>
-   <nav class="son-nav" aria-label="Alt menü"><div><p class="son-bas">Saha</p><ul><li><a href="/deneyim/">Türbinin içine</a></li><li><a href="/ruzgar/">Canlı rüzgâr</a></li><li><a href="/saha-notlari/">Saha notları</a></li><li><a href="/deniz-ustu/">Deniz üstü</a></li><li><a href="/buzlanma/">Kışın buzlanma</a></li></ul></div><div><p class="son-bas">Teknik</p><ul><li><a href="/lab/">Saha laboratuvarı</a></li><li><a href="/sistemler/">Türbin sistemleri</a></li><li><a href="/ariza/">Arıza teşhis ağacı</a></li><li><a href="/teshis/">Teşhis simülatörü</a></li><li><a href="/kodlar/">Kod kütüphanesi</a></li><li><a href="/araclar/">Hesaplayıcılar</a></li><li><a href="/sozluk/">Sözlük</a></li></ul></div><div><p class="son-bas">Kariyer</p><ul><li><a href="/hakkimda/">Hakkımda</a></li><li><a href="/nasil-olunur/">Nasıl olunur</a></li><li><a href="/gwo/">GWO eğitimleri</a></li><li><a href="/maas/">Maaş ve teklif</a></li><li><a href="/egitim/">Ücretsiz eğitim</a></li><li><a href="/rehber/">Sahadan rehber</a></li><li><a href="/hazirlik-paketi/">Hazırlık paketi</a></li><li><a href="/mentorluk/">Mentorluk</a></li></ul></div><div><p class="son-bas">İletişim</p><ul><li><a href="/sor/">Soru sor</a></li><li><a href="mailto:sonersoylu@yandex.com">E-posta</a></li><li><a href="https://www.linkedin.com/in/soner-soylu" target="_blank" rel="noreferrer noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a></li><li><a href="https://www.youtube.com/@TheTurbineTech" target="_blank" rel="noreferrer noopener">YouTube <span aria-hidden="true">&#8599;</span></a></li><li><a href="https://www.instagram.com/soyluubey" target="_blank" rel="noreferrer noopener">Instagram <span aria-hidden="true">&#8599;</span></a></li></ul></div></nav>
+   <nav class="son-nav" aria-label="Alt menü"><div><p class="son-bas">Saha</p><ul><li><a href="/#kapak">Türbinin içine</a></li><li><a href="/ruzgar/">Canlı rüzgâr</a></li><li><a href="/saha-notlari/">Saha notları</a></li><li><a href="/deniz-ustu/">Deniz üstü</a></li><li><a href="/buzlanma/">Kışın buzlanma</a></li></ul></div><div><p class="son-bas">Teknik</p><ul><li><a href="/lab/">Saha laboratuvarı</a></li><li><a href="/sistemler/">Türbin sistemleri</a></li><li><a href="/ariza/">Arıza teşhis ağacı</a></li><li><a href="/teshis/">Teşhis simülatörü</a></li><li><a href="/kodlar/">Kod kütüphanesi</a></li><li><a href="/araclar/">Hesaplayıcılar</a></li><li><a href="/sozluk/">Sözlük</a></li></ul></div><div><p class="son-bas">Kariyer</p><ul><li><a href="/hakkimda/">Hakkımda</a></li><li><a href="/nasil-olunur/">Nasıl olunur</a></li><li><a href="/gwo/">GWO eğitimleri</a></li><li><a href="/maas/">Maaş ve teklif</a></li><li><a href="/egitim/">Ücretsiz eğitim</a></li><li><a href="/rehber/">Sahadan rehber</a></li><li><a href="/hazirlik-paketi/">Hazırlık paketi</a></li><li><a href="/mentorluk/">Mentorluk</a></li></ul></div><div><p class="son-bas">İletişim</p><ul><li><a href="/sor/">Soru sor</a></li><li><a href="mailto:sonersoylu@yandex.com">E-posta</a></li><li><a href="https://www.linkedin.com/in/soner-soylu" target="_blank" rel="noreferrer noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a></li><li><a href="https://www.youtube.com/@TheTurbineTech" target="_blank" rel="noreferrer noopener">YouTube <span aria-hidden="true">&#8599;</span></a></li><li><a href="https://www.instagram.com/soyluubey" target="_blank" rel="noreferrer noopener">Instagram <span aria-hidden="true">&#8599;</span></a></li></ul></div></nav>
   </div>
   <div class="son-alt"><p>© 2026 Soner Soylu</p><p class="son-yasal"><a href="/gelir/">Reklam ve gelir politikası</a><a href="/sponsorluk/">Sponsorluk</a><a href="/iletisim/">İletişim</a><a href="/gizlilik/">Gizlilik politikası</a><a href="/en/" hreflang="en" lang="en">English</a></p></div>
  </div>
@@ -263,7 +250,7 @@ document.documentElement.classList.add('el-js');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('el-gor');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px'});
 document.querySelectorAll('.el-proje figure,.el-kare').forEach(function(el){io.observe(el);});})();</script>
 <script src="/assets/site.js?v=c93d04fe" defer></script>
-<script src="/assets/ara.js?v=917ff448" defer></script>
+<script src="/assets/ara.js?v=ce987ad8" defer></script>
 <script>
 (function () {
   /* mobil menü */
@@ -490,10 +477,10 @@ document.querySelectorAll('.el-proje figure,.el-kare').forEach(function(el){io.o
   }, 10 * 60 * 1000);
 })();
 </script>
-<script src="/assets/deneyim/arayuz.js?v=7a560781" defer></script>
 <script src="/assets/vitrin.js?v=sahakarari1" defer></script>
 <script src="/assets/cinematic-v5.js?v=490f0a77" defer></script>
 <script src="/assets/son-video.js?v=a9095007" defer></script>
+<script type="module" src="/assets/kapak/kapak.js?v=ef3467f3"></script>
 <script src="/assets/katman.js?v=69824dc3" defer></script>
 <script src="/assets/akis-olcum.js?v=7319ac21" defer></script>
 </body>
