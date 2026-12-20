@@ -61,13 +61,13 @@
     var m = mob.matches;
 
     /* --- A: kanat iner, kanca kalkar --- */
-    var kaldir = 300 * (1 - yum(ar(p, 0, .085))), cik = 330 * yum(ar(p, .09, .14));
+    var kaldir = 300 * (1 - yum(ar(p, 0, .085))), cik = 235 * yum(ar(p, .09, .14));
     kanat.setAttribute('transform', 'translate(0 ' + (-kaldir).toFixed(1) + ')');
     var tY = 404 - kaldir - cik;               // travers çubuğu
     travers.setAttribute('transform', 'translate(0 ' + tY.toFixed(1) + ')');
-    halat.setAttribute('d', 'M1000,90L1000,' + (tY - 34).toFixed(1));
+    var hy = (tY - 58).toFixed(1); halat.setAttribute('d', 'M996,92L996,' + hy + 'M1004,92L1004,' + hy);
     var kY = 596 - kaldir;                       // kanat taban çizgisi (yan koordinat)
-    sapan.setAttribute('d', 'M872,6L' + (880) + ',' + (kY - 66 - tY).toFixed(1) + 'M1128,6L1140,' + (kY - 98 - tY).toFixed(1));
+    sapan.setAttribute('d', 'M872,8L884,' + (kY - 66 - tY).toFixed(1) + 'M1128,8L1144,' + (kY - 98 - tY).toFixed(1));
     sapan.style.opacity = p > .09 ? 1 - ar(p, .09, .11) : 1;
 
     /* --- B/C: tır yola çıkar, vinç geride kalır, gece yükselir --- */
@@ -80,8 +80,8 @@
     var geceH = .46 * yum(ar(p, .17, .25));
     gece.style.height = (geceH * 100).toFixed(2) + '%';
     var zemin = 1 - Math.max(m ? .18 : .2, geceH);   // tekerlerin bastığı yer (ekran oranı)
-    var gen = m ? vw * 1.7 : vw * .9, olcek = gen / 1640;
-    var odak = 900 + 220 * git;                         // yatayda takip edilen nokta (svg birimi)
+    var gen = m ? vw * 1.3 : vw * .9, olcek = gen / 1640;
+    var odak = 760 + 400 * git;                         // yatayda takip edilen nokta (svg birimi)
     var x = m ? vw / 2 - odak * olcek : (vw - gen) / 2 + (.04 - .12 * git) * vw;
     var y = -(1 - zemin) * vh;
     yan.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';

@@ -185,7 +185,7 @@ body.yl-tema footer.son{background:var(--yl-gece);border-top:1px solid rgba(255,
 .yl .yl-dev .sonuk{color:var(--yl-gri)}
 .yl .yl-hizmet .yl-dev .sonuk,.yl-alt.koyu .yl-dev .sonuk{color:#5b5f6b}
 .yl-iz{height:100%}
-@media (max-width:760px){.yl-yan{width:170vw}}
+@media (max-width:760px){.yl-yan{width:130vw}}
 .yl .yl-hud,.yl-sahne[data-ton="acik"] .yl-hud{color:#fff;mix-blend-mode:difference}
 /* genel başlık belirme betiği (vitrin.js) bu bölümlere dokunmasın: kendi zamanlamaları var */
 .yl [data-v],.yl-alt [data-v]{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
