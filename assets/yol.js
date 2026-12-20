@@ -116,6 +116,7 @@
     });
     son.style.opacity = ar(p, .885, .915).toFixed(3);
     son.style.pointerEvents = p > .9 ? 'auto' : 'none';
+    if ((p > .88) !== sahne.hasAttribute('data-son')) sahne.toggleAttribute('data-son', p > .88);
 
     /* göstergeler */
     halka.style.strokeDashoffset = (119.4 * (1 - p)).toFixed(1);
@@ -165,6 +166,14 @@
     }, { rootMargin: '0px 0px -12% 0px' });
     altlar.forEach(function (el) { aio.observe(el); });
   } else altlar.forEach(function (el) { el.classList.add('on'); });
+
+  /* hikâyeyi atla: hikâyenin sonundaki iletişim sahnesinden sonraki bölüme tek adımda iner */
+  var atla = $('.yl-atla');
+  if (atla) atla.addEventListener('click', function (e) {
+    var h = document.getElementById(atla.getAttribute('href').slice(1)); if (!h) return;
+    e.preventDefault(); scrollTo({ top: h.getBoundingClientRect().top + scrollY, behavior: 'instant' });
+    var o = h.querySelector('h2,a'); if (o) { o.setAttribute('tabindex', '-1'); o.focus({ preventScroll: true }); }
+  });
 
   /* üst şerit: aşağı inerken saklanır; hikâye ve sonrasında koyu zemin alır */
   (function () {

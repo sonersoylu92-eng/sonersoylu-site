@@ -61,3 +61,23 @@ html:not(.kp-js) .kp-durak,html.kp-duz .kp-durak{position:relative;left:auto;bot
 html:not(.kp-js) .kp-durak>*,html.kp-duz .kp-durak>*{opacity:1;transform:none;filter:none}
 html:not(.kp-js) .kp-dipnot,html.kp-duz .kp-dipnot{position:relative;right:auto;bottom:auto;padding:2rem 1.25rem 0;text-align:left}
 html:not(.kp-js) .kp-cubuk,html.kp-duz .kp-cubuk{display:none}
+
+/* ---- v6 (Aralık 2026): tasarım sistemi + ince yükleme çizgisi ---- */
+.kp-sahne{background:radial-gradient(90% 60% at 70% 30%,rgba(232,197,151,.35),transparent 60%),linear-gradient(180deg,#3d5876 0%,#8d8a85 52%,#c7a983 68%,#3b3f2b 70%,#1d2418 100%)}
+.kp-yukle{position:absolute;left:0;right:0;top:0;z-index:6;height:2px;pointer-events:none;background:rgba(243,245,247,.08);transition:opacity .5s ease .3s}
+.kp-yukle i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--kp-yuk,.12));background:#B8E986;box-shadow:0 0 10px rgba(184,233,134,.6);transition:transform .6s cubic-bezier(.22,1,.36,1)}
+html:not(.kp-js) .kp-yukle,.kp-hazir .kp-yukle,html.kp-duz .kp-yukle{opacity:0}
+.kp-manset,.kp .kp-b{font-family:var(--serif);font-weight:500;letter-spacing:-.045em}
+.kp-manset{font-size:clamp(2.5rem,6vw,5.5rem);line-height:.95}
+.kp .kp-b{font-size:clamp(2.5rem,5.6vw,5.25rem)}
+.kp-ust,.kp-no{font-family:var(--mono);font-weight:500;letter-spacing:.16em}
+.kp-ust{color:#B8E986}
+.kp-veri dd{font-family:var(--serif);font-weight:500;font-variant-numeric:tabular-nums}
+.kp .kp-dugme{min-height:44px;background:#B8E986;color:#090F16;font-family:var(--mono);font-weight:500;letter-spacing:.14em;transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s}
+.kp .kp-dugme:hover{transform:translateY(-2px);background:#C6F29C}
+.kp .kp-ikincil{background:rgba(9,15,22,.35);color:#F3F5F7;border:1px solid rgba(243,245,247,.35)}
+.kp .kp-ikincil:hover{background:rgba(9,15,22,.55);border-color:#B8E986}
+.kp-etiket{border-left-color:#B8E986;background:rgba(9,15,22,.75)}
+.kp-cubuk i{background:#B8E986}
+.kp-sahne::after{background:linear-gradient(90deg,rgba(9,15,22,.66) 0%,rgba(9,15,22,.24) 38%,transparent 60%),linear-gradient(0deg,rgba(9,15,22,.6),transparent 34%)}
+@media (max-width:820px){.kp-sahne::after{background:linear-gradient(0deg,rgba(9,15,22,.82) 0%,rgba(9,15,22,.38) 45%,transparent 70%)}}

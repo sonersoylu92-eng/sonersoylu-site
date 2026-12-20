@@ -5,7 +5,7 @@
  * 3B türbine, kamera yoluna ve etkileşim koduna dokunmaz. */
 .ana{
   --el-kemik:#f6f2ea;--el-kum:#ece5d7;--el-murekkep:#161b1c;--el-bazalt:#0f1415;--el-bazalt2:#141b1d;
-  --el-tas:#64665e;--el-tas-k:#a3a49a;--el-sinyal:#d0592a;--el-sis:#b4c9c8;
+  --el-tas:#64665e;--el-tas-k:#a3a49a;--el-sinyal:#B8E986;--el-sis:#b4c9c8;
   --el-cizgi:rgba(22,27,28,.14);--el-cizgi-k:rgba(246,242,234,.12);
   --el-gut:clamp(1.25rem,5vw,4rem);--el-max:90rem;--el-ease:cubic-bezier(.2,.75,.15,1);
   --el-mono:var(--mono)}
@@ -103,7 +103,7 @@ html.el-ustte body.ana-body:has(.dny-ana.sw:not(.gecti)) header,:root.el-ustte b
 .ana .el-ralan .ralan-uzun{display:inline}.ana .el-ralan .ralan-kisa{display:none}
 .ana .el-ralan .ralan-not a{color:var(--el-murekkep);border-bottom-color:var(--el-cizgi)}
 .ana .el-ralan .ralan-durum,.ana .el-ralan .ralan-hata{order:6;position:static;flex-basis:100%;max-width:none;margin:0!important;padding:.55rem .75rem;
-  background:rgba(208,89,42,.07);border:1px solid rgba(208,89,42,.3);color:var(--el-murekkep);font-size:.8125rem}
+  background:rgba(184,233,134,.07);border:1px solid rgba(184,233,134,.3);color:var(--el-murekkep);font-size:.8125rem}
 .ana .el-ralan .ralan-durum b{color:#9c3f18}
 .ana .el-ralan .ralan-durum span:last-child{display:inline;color:var(--el-tas);font-size:.75rem}
 .ana .el-ralan .ralan-durum[hidden],.ana .el-ralan .ralan-hata[hidden]{display:none}
@@ -238,7 +238,7 @@ html.el-ustte body.ana-body:has(.dny-ana.sw:not(.gecti)) header,:root.el-ustte b
 body.ana-body footer.son{background:var(--el-bazalt,#0f1415)!important;border-top:0}
 body.ana-body footer.son::before{display:none}
 body.ana-body footer.son .son-orta{padding-top:clamp(3.5rem,8vh,5rem)}
-body.ana-body footer.son .son-bas{font:400 .75rem/1.3 var(--mono);letter-spacing:0;text-transform:none;color:#d0592a}
+body.ana-body footer.son .son-bas{font:400 .75rem/1.3 var(--mono);letter-spacing:0;text-transform:none;color:#B8E986}
 body.ana-body footer.son .son-nav a{font-size:.875rem;color:rgba(246,242,234,.72)}
 body.ana-body footer.son .son-nav a:hover{color:#f6f2ea}
 
@@ -344,16 +344,16 @@ body.ana-body footer.son .wrap{padding-top:clamp(6rem,18vh,11rem)}
 body.ana-body footer.son .son-koord{color:rgba(246,242,234,.52)}
 body.ana-body footer.son .son-koord span+span::before{background:rgba(246,242,234,.25)}
 body.ana-body footer.son .son-soz{color:#f6f2ea;margin-top:1.4rem}
-body.ana-body footer.son .son-soz em{color:#d0592a}
+body.ana-body footer.son .son-soz em{color:#B8E986}
 body.ana-body footer.son .son-ad{color:#f6f2ea}
 body.ana-body footer.son .son-unvan{color:rgba(246,242,234,.55)}
 .son-basa{display:inline-flex;align-items:center;gap:.65rem;margin-top:clamp(1.8rem,4vh,2.6rem);padding:.8rem 1.25rem;border:1px solid rgba(246,242,234,.28);border-radius:999px;
   color:#f6f2ea;font:500 .875rem/1 var(--sans);text-decoration:none;transition:border-color .25s,background-color .25s,color .25s}
 .son-basa i{font-style:normal;transition:transform .35s cubic-bezier(.2,.75,.15,1)}
-.son-basa:hover,.son-basa:focus-visible{border-color:#d0592a;background:rgba(208,89,42,.12)}
+.son-basa:hover,.son-basa:focus-visible{border-color:#B8E986;background:rgba(184,233,134,.12)}
 .son-basa:hover i{transform:translateY(-3px)}
 /* V35 · Okunabilirlik (gerçek görüntüden ölçüldü): koyu kütüphane bölümündeki küçük turuncu raf numaraları ve etiketler
- * #d0592a ile 4,27:1 kalıyordu (en az 4,5:1 gerekir); bu bölümde turuncu bir ton açıldı (5,2:1). Fotoğraf üstündeki küçük
+ * #B8E986 ile 4,27:1 kalıyordu (en az 4,5:1 gerekir); bu bölümde turuncu bir ton açıldı (5,2:1). Fotoğraf üstündeki küçük
  * künye yazısı açık tonlu karelerde 4,3:1'e iniyordu; yazıya hafif gölge ve daha yüksek örtücülük verildi. */
 .el-kutuphane{--el-sinyal:#e06a3a}
 .el-proje figcaption{color:rgba(246,242,234,.88);text-shadow:0 1px 3px rgba(0,0,0,.65)}

@@ -3,7 +3,7 @@
    bölümden bölüme çapraz geçişle değişir; ince, mimari başlıklar; kenarlarda dikey çizgiler;
    altta gezinme çubuğu, sağ altta koordinat. Arka planlar Soner'in sitesindeki kendi görsel ve videoları. */
 
-.kt-tema{--kt-zemin:hsl(210 33% 12%);--kt-koyu:hsl(210 33% 19%);--kt-vurgu:hsl(199 89% 60%);--kt-yazi:#fff;
+.kt-tema{--kt-zemin:#090F16;--kt-koyu:#121C27;--kt-vurgu:#B8E986;--kt-yazi:#F3F5F7;
   --kt-ease:cubic-bezier(.22,1,.36,1);--kt-kenar:clamp(1.25rem,2.6vw,2.5rem);background:var(--kt-zemin)}
 .kt-tema ::selection{background:#fff;color:#000}
 

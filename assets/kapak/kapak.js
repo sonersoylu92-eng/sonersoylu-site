@@ -5,9 +5,11 @@
  * Her şey yalnız kaydırma konumuna bağlıdır. Kapak ekranda değilken çizim durur.
  * WebGL yoksa duraklar düz metin olarak okunur. Ölçüler e175.js'teki kaynaklı OLCU nesnesinden. */
 import * as THREE from '/assets/vendor/three.module.min.js?v=3eb31ec4';
-import { e175Kur, OLCU } from '/assets/kapak/e175.js?v=e43de5c8';
+import { e175Kur, OLCU } from '/assets/kapak/e175.js?v=8ecf498d';
 
 const kok = document.documentElement; kok.classList.add('kp-js');
+const yukle = v => { const s = document.querySelector('#kapak .kp-sahne'); if (s) s.style.setProperty('--kp-yuk', v); };
+yukle(0.55);
 const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobil = matchMedia('(max-width: 820px)').matches || matchMedia('(pointer: coarse)').matches;
 const bolum = document.getElementById('kapak');
@@ -72,9 +74,10 @@ function kur() {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas: tuval, antialias: !mobil, powerPreference: 'high-performance' }); }
   catch (e) { kok.classList.add('kp-duz'); return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobil ? 1.5 : 1.75));
+  const zayif = mobil && (navigator.hardwareConcurrency || 4) <= 4;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobil ? (zayif ? 1.25 : 1.5) : 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.04;
   renderer.shadowMap.enabled = !mobil; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
@@ -96,8 +99,14 @@ function kur() {
         gl_FragColor=vec4(c,1.);}`
   }));
   gok.renderOrder = -10; scene.add(gok);
+  /* v6: metal ve boya yansımaları için gökten ortam ışığı (PMREM, tek sefer). Kule ve kanatlar
+     gün batımı tonunu yansıtır; ışık geçişleri daha sinematik olur. */
+  try {
+    const pm = new THREE.PMREMGenerator(renderer), gs = new THREE.Scene(); gs.add(new THREE.Mesh(gok.geometry, gok.material));
+    scene.environment = pm.fromScene(gs, 0.035, 1, 20000).texture; scene.environmentIntensity = 0.5; pm.dispose();
+  } catch (e) { /* ortam haritası yoksa yalnız ışıklarla devam */ }
 
-  scene.add(new THREE.HemisphereLight(0xcfdcec, 0x6b5a3e, 0.9));
+  scene.add(new THREE.HemisphereLight(0xcfdcec, 0x6b5a3e, 0.72));
   const gunes = new THREE.DirectionalLight(0xffd2a0, 2.6); gunes.position.copy(GUNES).multiplyScalar(600); scene.add(gunes); scene.add(gunes.target);
   if (!mobil) {
     gunes.castShadow = true; gunes.shadow.mapSize.set(2048, 2048);
@@ -240,7 +249,9 @@ function kur() {
   new IntersectionObserver(es => { es[0].isIntersecting && !document.hidden ? baslat() : durdur(); }, { rootMargin: '10% 0px' }).observe(bolum);
   document.addEventListener('visibilitychange', () => { if (document.hidden) durdur(); else { const r = bolum.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) baslat(); } });
 
+  yukle(0.85);
   renderer.compile(scene, kamera);
+  yukle(1);
   requestAnimationFrame(() => sahne.classList.add('kp-hazir'));
   const r0 = bolum.getBoundingClientRect(); if (r0.top < innerHeight && r0.bottom > 0) baslat();
 }

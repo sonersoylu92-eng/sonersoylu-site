@@ -178,7 +178,7 @@
   // başlamaz; ziyaretçi açınca çalar ve sayfalar arasında kaldığı yerden sürer. Betik sayfa çizildikten sonra iner.
   (function () {
     if (!document.querySelector('header .hd-right')) return;
-    function yukle() { var b = document.createElement('script'); b.src = '/assets/muzik.js?v=a90d5be9'; b.async = true; document.head.appendChild(b); }
+    function yukle() { var b = document.createElement('script'); b.src = '/assets/muzik.js?v=8c69a58d'; b.async = true; document.head.appendChild(b); }
     if (document.readyState === 'complete') yukle(); else window.addEventListener('load', yukle);
   })();
 
@@ -200,4 +200,45 @@
     });
     yer.appendChild(d);
   });
+})();
+
+/* Tam ekran mobil menü (Aralık 2026): sayfadaki eski satır içi düğme dinleyicisi düğme kopyalanarak devreden çıkar.
+   Escape kapatır, sayfa kaydırması kilitlenir, odak menü içinde döner ve kapanınca düğmeye geri gelir. */
+(function () {
+  var b = document.getElementById('burger'), m = document.getElementById('mobmenu');
+  if (!b || !m || m.dataset.mm) return;
+  m.dataset.mm = '1';
+  var yeni = b.cloneNode(true); b.parentNode.replaceChild(yeni, b); b = yeni;
+  document.body.appendChild(m);
+  var en = document.documentElement.lang === 'en', kok = document.documentElement, acik = false, zam = 0;
+  b.setAttribute('aria-controls', 'mobmenu'); b.setAttribute('aria-expanded', 'false');
+  b.setAttribute('aria-label', en ? 'Open menu' : 'Menüyü aç');
+  function odaklar() { return [b].concat([].slice.call(m.querySelectorAll('a[href],summary,button')).filter(function (x) { return x.offsetParent !== null; })); }
+  function ac() {
+    if (acik) return; acik = true; clearTimeout(zam);
+    m.hidden = false; m.classList.add('open'); kok.classList.add('mm-kilit');
+    b.setAttribute('aria-expanded', 'true'); b.setAttribute('aria-label', en ? 'Close menu' : 'Menüyü kapat');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { m.classList.add('gor'); }); });
+    setTimeout(function () { var a = m.querySelector('.mm-ana a'); if (a) a.focus({ preventScroll: true }); }, 80);
+  }
+  function kapat(geri) {
+    if (!acik) return; acik = false;
+    m.classList.remove('gor'); kok.classList.remove('mm-kilit');
+    b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', en ? 'Open menu' : 'Menüyü aç');
+    zam = setTimeout(function () { m.classList.remove('open'); m.hidden = true; }, 250);
+    if (geri !== false) b.focus({ preventScroll: true });
+  }
+  b.addEventListener('click', function () { acik ? kapat() : ac(); });
+  m.addEventListener('click', function (e) { if (e.target.closest('a')) kapat(false); });
+  document.addEventListener('keydown', function (e) {
+    if (!acik) return;
+    if (e.key === 'Escape') { e.preventDefault(); kapat(); return; }
+    if (e.key !== 'Tab') return;
+    var o = odaklar(), i = o.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); o[o.length - 1].focus(); }
+    else if (!e.shiftKey && i === o.length - 1) { e.preventDefault(); o[0].focus(); }
+    else if (i < 0) { e.preventDefault(); o[0].focus(); }
+  });
+  var mq = matchMedia('(min-width:768px)');
+  (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(function (e) { if (e.matches) kapat(false); });
 })();

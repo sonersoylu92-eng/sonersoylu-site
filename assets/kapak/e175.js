@@ -35,9 +35,9 @@ export function malzemeler() {
     bakir: new THREE.MeshStandardMaterial({ color: 0xb87333, roughness: 0.35, metalness: 0.85 }),
     beton: new THREE.MeshStandardMaterial({ color: 0xb9b5ab, roughness: 0.95 }),
     ikaz: new THREE.MeshStandardMaterial({ color: 0x5a0d08, emissive: 0xff2410, emissiveIntensity: 0.3, roughness: 0.3 }),
-    cevirici: new THREE.MeshStandardMaterial({ color: 0x8fa3ad, roughness: 0.5, metalness: 0.4, emissive: 0x2a8cff, emissiveIntensity: 0 }),
-    trafo: new THREE.MeshStandardMaterial({ color: 0x6f7b80, roughness: 0.55, metalness: 0.5, emissive: 0x2a8cff, emissiveIntensity: 0 }),
-    kablo: new THREE.MeshBasicMaterial({ color: 0x2a8cff, transparent: true, opacity: 0 }),
+    cevirici: new THREE.MeshStandardMaterial({ color: 0x8fa3ad, roughness: 0.5, metalness: 0.4, emissive: 0xb8e986, emissiveIntensity: 0 }),
+    trafo: new THREE.MeshStandardMaterial({ color: 0x6f7b80, roughness: 0.55, metalness: 0.5, emissive: 0xb8e986, emissiveIntensity: 0 }),
+    kablo: new THREE.MeshBasicMaterial({ color: 0xb8e986, transparent: true, opacity: 0 }),
   };
 }
 
@@ -134,7 +134,7 @@ export function e175Kur({ ayrinti = 1, golge = true, sade = false } = {}) {
   kabukG.translate(0, naselYuk / 2, -naselBoy / 2 + 2.4);
   const kabukMat = M.govde.clone(); kabukMat.transparent = true;
   const kabuk = new THREE.Mesh(kabukG, kabukMat); egik.add(kabuk);
-  const kabukKenar = new THREE.LineSegments(new THREE.EdgesGeometry(kabukG, 30), new THREE.LineBasicMaterial({ color: 0x2a8cff, transparent: true, opacity: 0 }));
+  const kabukKenar = new THREE.LineSegments(new THREE.EdgesGeometry(kabukG, 30), new THREE.LineBasicMaterial({ color: 0xb8e986, transparent: true, opacity: 0 }));
   egik.add(kabukKenar);
   // ikaz ışığı taşıyıcısı ve iki kırmızı lamba
   const tasiyici = new THREE.Mesh(new THREE.BoxGeometry(0.12, OLCU.isaretTasiyici, 0.12), M.koyu); tasiyici.position.set(0, naselYuk + OLCU.isaretTasiyici / 2, -naselBoy + 3.6); egik.add(tasiyici);
@@ -161,7 +161,7 @@ export function e175Kur({ ayrinti = 1, golge = true, sade = false } = {}) {
     // içte stator sargıları (bakır), ayrışınca görünür
     const sargi = new THREE.Mesh(new THREE.CylinderGeometry(jenR - 0.55, jenR - 0.55, jenD * 0.8, 64, 1, true, ust ? Math.PI / 2 : -Math.PI / 2, Math.PI).rotateX(Math.PI / 2), M.bakir);
     const kenarG = new THREE.EdgesGeometry(new THREE.CylinderGeometry(jenR, jenR, jenD, 32, 1, false, ust ? Math.PI / 2 : -Math.PI / 2, Math.PI).rotateX(Math.PI / 2));
-    const kenar = new THREE.LineSegments(kenarG, new THREE.LineBasicMaterial({ color: 0x2a8cff, transparent: true, opacity: 0 }));
+    const kenar = new THREE.LineSegments(kenarG, new THREE.LineBasicMaterial({ color: 0xb8e986, transparent: true, opacity: 0 }));
     g.add(dis, yuz, arka, sargi, kenar); g.userData.kenar = kenar;
     return g;
   };

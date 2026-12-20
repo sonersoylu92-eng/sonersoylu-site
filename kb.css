@@ -140,5 +140,5 @@
 /* ---- V13 ELEMENTAL: bilgi sayfalarında sakin etiketler, mono künye, sinyal turuncusu vurgu (işlev aynı) ---- */
 .kb-crumb,.kb-kicker,.kb-meta,.kb h4,.kb th,.kb-note>p:first-child,.kb-field label,.kb-out .k,.kb-card .n,.kb-rel p.k,.kb-author .role{
   font-family:var(--mono);text-transform:none;letter-spacing:0;font-size:.75rem}
-.kb-kicker{color:var(--sinyal,#d0592a)}
+.kb-kicker{color:var(--sinyal,#B8E986)}
 .kb h1{font-weight:500;letter-spacing:-.05em}

@@ -294,7 +294,7 @@ async function sahneKur() {
   THREE.ColorManagement.enabled = false;
   const renderer = new THREE.WebGLRenderer({ canvas: tuval, antialias: false, alpha: false, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
-  renderer.setClearColor(0x070a0b, 1);
+  renderer.setClearColor(0x090f16, 1);
   let pr = Math.min(devicePixelRatio || 1, mobil ? 1.5 : 1.75);
   renderer.setPixelRatio(pr);
   const sh = new THREE.Scene();
@@ -312,7 +312,7 @@ async function sahneKur() {
     uMix: { value: 0 }, uZaman: { value: 0 }, uAciA: { value: 0 }, uAciB: { value: 0 }, uEksenA: { value: 0 }, uEksenB: { value: 0 },
     uBoyut: { value: mobil ? 2.1 : 2.0 }, uPR: { value: pr }, uPatlama: { value: hareketAz ? 0 : 0.55 }, uGiris: { value: hareketAz ? 1 : 0 },
     uMesafe: { value: 7 }, uFareG: { value: 0 }, uAlfa: { value: Number(prm.get('alfa')) || (mobil ? 0.5 : 0.42) }, uMaske: { value: new THREE.Vector4(1, 0, -2, -1.9) }, uFare: { value: new THREE.Vector2(9, 9) }, uEn: { value: 1 }, uNefes: { value: hareketAz ? 0 : 0.004 },
-    uRenkY: { value: new THREE.Color(0xd2e2e0) }, uRenkR: { value: new THREE.Color(0xff9a62) }, uRenkZ: { value: new THREE.Color(0x5b8287) },
+    uRenkY: { value: new THREE.Color(0xd2e2e0) }, uRenkR: { value: new THREE.Color(0xb8e986) }, uRenkZ: { value: new THREE.Color(0x5f8fa0) },
   };
   const mat = new THREE.ShaderMaterial({ uniforms: U, vertexShader: VS, fragmentShader: FS, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending });
   const bulut = new THREE.Points(geo, mat); bulut.frustumCulled = false; sh.add(bulut);

@@ -3,6 +3,22 @@
    maskeden yükselen başlık harfleri. React Bits'ten uyarlama: imlece yaklaşınca kalınlaşan harfler (değişken
    yazı tipi eksenleri), mıknatıslı düğmeler. Magic UI'dan uyarlama: sayaç ve kayan şerit (CSS). 21st.dev tarzı
    imleci izleyen kart ışığı. Hepsi kendi yazdığım sade JS; hareket azaltılmışsa hiçbiri çalışmaz. */
+/* v6 kariyer zaman çizelgesi: kaydırdıkça yeşil çizgi dolar, ekranın ortasındaki görev öne çıkar (GSAP gerekmez) */
+(function () {
+  var ol = document.querySelector('#kariyer .yl-liste'); if (!ol) return;
+  var li = [].slice.call(ol.children), r = 0;
+  function bak() {
+    r = 0; var b = ol.getBoundingClientRect(), orta = innerHeight * .55;
+    var d = Math.max(0, Math.min(1, (orta - b.top) / Math.max(1, b.height)));
+    ol.style.setProperty('--dolu', d.toFixed(3));
+    var akt = -1;
+    li.forEach(function (x, i) { var t = x.getBoundingClientRect().top + 20; x.classList.toggle('gecti', t < orta); if (t < orta) akt = i; });
+    li.forEach(function (x, i) { x.classList.toggle('aktif', i === akt); });
+  }
+  addEventListener('scroll', function () { if (!r) r = requestAnimationFrame(bak); }, { passive: true });
+  addEventListener('resize', bak); bak();
+})();
+
 (function () {
   'use strict';
   if (!window.gsap || !window.ScrollTrigger || !window.SplitText) return;
@@ -28,14 +44,11 @@
         scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 48%', scrub: true } });
     });
 
-    /* 3 — kareler farklı hızlarda kayar, kırpma maskesinden açılır */
+    /* 3 — kareler kırpma maskesinden açılır (v6: paralaks kaldırıldı; brief "gereksiz paralaks yok") */
     gsap.utils.toArray('.yl-kolaj figure').forEach(function (f) {
-      var h = parseFloat(f.getAttribute('data-hiz')) || 0;
-      gsap.fromTo(f, { yPercent: -h }, { yPercent: h, ease: 'none',
-        scrollTrigger: { trigger: '.yl-sahadan', start: 'top bottom', end: 'bottom top', scrub: true } });
-      gsap.fromTo(f.querySelector('img'), { clipPath: 'inset(18% 10% 18% 10% round 1rem)', scale: 1.18 },
-        { clipPath: 'inset(0% 0% 0% 0% round 1rem)', scale: 1, ease: 'expo.out', duration: 1.4,
-          scrollTrigger: { trigger: f, start: 'top 88%', once: true } });
+      gsap.fromTo(f, { clipPath: 'inset(8% 6% 8% 6% round 12px)' },
+        { clipPath: 'inset(0% 0% 0% 0% round 12px)', ease: 'expo.out', duration: 1.1,
+          scrollTrigger: { trigger: f, start: 'top 90%', once: true } });
     });
 
     if (!masa) return;
@@ -61,7 +74,7 @@
           seviye[i] += (hedef - seviye[i]) * .2;
           if (Math.abs(hedef - seviye[i]) > .002) hareket = true;
           var k = seviye[i];
-          h.style.fontVariationSettings = "'wght' " + Math.round(560 + 340 * k) + ", 'wdth' " + (100 + 25 * k).toFixed(1);
+          h.style.fontVariationSettings = "'wght' " + Math.round(500 + 200 * k);
         });
         if (hareket) raf = requestAnimationFrame(ciz);
       }
@@ -73,7 +86,7 @@
     });
 
     /* 6 — kartlarda imleci izleyen ışık */
-    gsap.utils.toArray('.yl-kaynaklar a').forEach(function (a) {
+    gsap.utils.toArray('.yl-kaynaklar a,.yl-lab-kart').forEach(function (a) {
       function iz(e) { var r = a.getBoundingClientRect(); a.style.setProperty('--mx', (e.clientX - r.left) + 'px'); a.style.setProperty('--my', (e.clientY - r.top) + 'px'); }
       a.addEventListener('pointermove', iz);
       ctx.add(function () { a.removeEventListener('pointermove', iz); });

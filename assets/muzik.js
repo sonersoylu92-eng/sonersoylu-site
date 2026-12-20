@@ -148,7 +148,7 @@
     '.ssm-panel button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:#e9edf0;border-radius:6px}' +
     '.ssm-panel button:focus-visible,.ssm-ipucu button:focus-visible{outline:2px solid #f2b233;outline-offset:2px}' +
     '.ssm-x{width:2.25rem;height:2.25rem;color:#9ea8b0!important;font-size:1.25rem}.ssm-x:hover{color:#e9edf0!important}' +
-    '.ssm-ad{font-family:"Fraunces",Georgia,serif;font-size:1.25rem;line-height:1.2;margin:0}' +
+    '.ssm-ad{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;font-size:1.25rem;line-height:1.2;margin:0}' +
     '.ssm-alt{margin:.15rem 0 0;color:#9ea8b0;font-size:.8125rem}' +
     '.ssm-konum{display:flex;align-items:center;gap:.6rem;margin:.8rem 0 .35rem;font-family:var(--mono,monospace);font-size:.6875rem;color:#9ea8b0}' +
     '.ssm-konum input{flex:1;min-width:0;accent-color:#f2b233;height:1.5rem;cursor:pointer}' +
