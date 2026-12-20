@@ -192,7 +192,7 @@ function kur() {
     // geçişte kamera hafifçe yükselir (düz çizgi yerine kavis)
     kp.y += Math.sin(f * Math.PI) * (i0 !== i1 ? 18 : 0);
     const fk = 1 - Math.exp(-dt * 3); fare.x += (fare.hx - fare.x) * fk; fare.y += (fare.hy - fare.y) * fk;
-    kamera.position.copy(kp); kamera.position.x += fare.x * 4; kamera.position.y -= fare.y * 2.5;
+    kamera.position.copy(kp); kamera.position.x += fare.x * 7; kamera.position.y -= fare.y * 4;
     kamera.fov = THREE.MathUtils.lerp(K[i0].f, K[i1].f, f); kamera.updateProjectionMatrix();
     if (ilk) { bakY.copy(kt); ilk = false; } else bakY.lerp(kt, az ? 1 : 1 - Math.exp(-dt * 6));
     kamera.lookAt(bakY);

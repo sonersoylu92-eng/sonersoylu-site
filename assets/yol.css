@@ -224,3 +224,50 @@ main.ana > section.yl-alt{padding:clamp(5rem,11vw,8rem) clamp(1.25rem,5vw,4.5rem
   .yl-panel .yl-dev{font-size:1.3rem}
   .yl-adim h3,.yl-mob h3{font-size:1.05rem}
 }
+
+/* ---- skill turu (Aralık 2026): Impeccable zemin kuralları + GSAP + bileşen kütüphanesi uyarlamaları ---- */
+html:has(body.yl-tema){scrollbar-color:#3a3f4c #070b1a}
+.yl-hiz b,.yl-not b,.yl-liste time,.yl-adim-no{font-variant-numeric:tabular-nums}
+.yl-alt .yl-alt-p{margin-top:1.1rem;color:#4b4e57;max-width:34rem}
+.yl-satir{padding-bottom:.06em}
+.yl-yakin-hazir div,.yl-yakin-hazir span{font-variation-settings:'wght' 560,'wdth' 100}
+.yl-alt .yl-dev[data-yakin]{font-weight:560;font-stretch:100%}
+.yl-oku{font-size:clamp(1.05rem,1.5vw,1.35rem)!important;line-height:1.5!important;color:#fff!important;max-width:34rem}
+
+/* kayan platform şeridi (Magic UI Marquee uyarlaması, yalnız CSS) */
+.yl-serit{display:flex;overflow:hidden;background:var(--yl-vurgu);color:#fff;font-family:var(--yl-yazi);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.yl-serit-ic{display:flex;align-items:center;gap:2.2rem;flex:none;list-style:none;margin:0;padding:1.15rem 1.1rem;animation:ylSerit 38s linear infinite}
+.yl-serit-ic li{font-weight:800;font-stretch:125%;font-size:clamp(1rem,2vw,1.5rem);text-transform:uppercase;white-space:nowrap;letter-spacing:.01em}
+.yl-serit-ik svg{width:1.3rem;height:1.3rem;display:block;opacity:.75}
+.yl-serit:hover .yl-serit-ic{animation-play-state:paused}
+@keyframes ylSerit{to{transform:translateX(-100%)}}
+
+/* sahadan kolajı: kareler farklı hızlarda */
+.yl-sahadan{overflow:hidden}
+.yl-sahadan-ic{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.yl-sahadan-metin .yl-kucuk{margin-top:1.1rem;color:#4b4e57}
+.yl-kolaj{position:relative;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(5rem,9vw,8.5rem);gap:clamp(.6rem,1.4vw,1.2rem)}
+.yl-kolaj figure{position:relative;margin:0;cursor:zoom-in;will-change:transform}
+.yl-kolaj img{width:100%;height:100%;object-fit:cover;display:block;border-radius:1rem;box-shadow:0 18px 40px -18px rgba(11,15,28,.45)}
+.yl-kolaj figcaption{position:absolute;left:.9rem;right:.9rem;bottom:.75rem;font-size:.75rem;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.65);pointer-events:none}
+.yl-kolaj .k-a{grid-column:1/3;grid-row:1/4}
+.yl-kolaj .k-b{grid-column:3/5;grid-row:2/5}
+.yl-kolaj .k-c{grid-column:5/7;grid-row:1/3}
+.yl-kolaj .k-d{grid-column:5/7;grid-row:3/5}
+.yl-kolaj .k-e{grid-column:1/3;grid-row:4/6}
+.yl-kolaj figure:focus-within img,.yl-kolaj figure:hover img{box-shadow:0 26px 50px -18px rgba(11,15,28,.6)}
+
+/* kartlarda imleci izleyen ışık (21st.dev tarzı) */
+.yl-kaynaklar a{position:relative;overflow:hidden}
+.yl-kaynaklar a::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(47,69,255,.16),transparent 65%)}
+.yl-kaynaklar a:hover::before{opacity:1}
+.yl-kaynaklar a > *{position:relative}
+
+@media (max-width:760px){
+  .yl-sahadan-ic{grid-template-columns:1fr}
+  .yl-kolaj{grid-auto-rows:22vw}
+  .yl-kolaj figcaption{font-size:.6875rem;left:.6rem;bottom:.5rem}
+}
+@media (prefers-reduced-motion:reduce){.yl-serit-ic{animation:none}}
