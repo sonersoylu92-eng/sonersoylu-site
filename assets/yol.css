@@ -198,3 +198,29 @@ main.ana > section.yl-alt{padding:clamp(5rem,11vw,8rem) clamp(1.25rem,5vw,4.5rem
 @media (max-width:760px){.yl-kaynaklar h3{font-size:.875rem}.yl-alt .yl-dev{font-size:clamp(1.9rem,9vw,3rem)}}
 .yl-kaynaklar h3{overflow-wrap:normal;hyphens:manual}
 @media (max-width:760px){.yl-kaynaklar h3{font-stretch:100%;font-size:.9rem}}
+
+/* ---- gerçekçi yol (Aralık 2026 revize): tepeden Ege makiliği, asfalt, banket, şerit çizgileri ---- */
+.yl-ust{background:#9c8f68 url(/assets/yol/arazi.webp) repeat;background-size:calc(var(--S)*.42) auto;background-position:0 var(--kay,0px)}
+.yl-yol{left:44%;width:12%;background:#8f8774 url(/assets/yol/cakil.webp) repeat;background-size:calc(var(--S)*.05) auto;background-position:0 var(--kay,0px);background-image:url(/assets/yol/cakil.webp);
+  box-shadow:0 0 calc(var(--S)*.012) rgba(40,32,10,.45)}
+.yl-asfalt{position:absolute;top:0;bottom:0;left:8%;right:8%;
+  background:linear-gradient(90deg,transparent 20%,rgba(0,0,0,.16) 25%,transparent 33%,transparent 67%,rgba(0,0,0,.16) 75%,transparent 80%),url(/assets/yol/asfalt.webp) repeat;
+  background-size:100% 100%,calc(var(--S)*.07) auto;background-position:0 0,0 var(--kay,0px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.yl-asfalt::before{content:"";position:absolute;top:0;bottom:0;left:4%;right:4%;border-left:3px solid rgba(240,238,228,.92);border-right:3px solid rgba(240,238,228,.92)}
+.yl-asfalt::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;
+  background:repeating-linear-gradient(to bottom,rgba(242,240,230,.95) 0 calc(var(--S)*.03),transparent calc(var(--S)*.03) calc(var(--S)*.065));background-position:0 var(--kay,0px)}
+.yl-panel{background:rgba(240,239,234,.97);box-shadow:0 calc(var(--S)*.01) calc(var(--S)*.03) rgba(30,24,6,.42),0 0 0 1px rgba(255,255,255,.4) inset}
+.yl-panel.sol{left:1%;width:39%}.yl-panel.sag{left:60%;width:39%}
+.yl-panel-ic{width:min(30rem,calc(50vw - var(--S)*.1 - 2rem))}
+.yl-ust-tir{height:24%;filter:drop-shadow(calc(var(--S)*.006) calc(var(--S)*.012) calc(var(--S)*.008) rgba(25,20,5,.55))}
+@media (max-width:760px){.yl-panel-ic{width:calc(50vw - var(--S)*.1 - .25rem);padding:.9rem .7rem}}
+/* telefonda yol sağa kayar, iki sütunun metni soldaki kartlarda alt alta */
+.yl-mob{display:none}
+@media (max-width:760px){
+  .yl-mob{display:flex;flex-direction:column;gap:.35rem;margin-top:1.1rem;padding-top:1rem;border-top:1px solid rgba(11,15,28,.12)}
+  .yl-panel.sag .yl-panel-ic{display:none}
+  .yl-panel.sol{width:42%}
+  .yl-panel.sol .yl-panel-ic{width:calc(76vw - var(--S)*.07 - .5rem);padding:1rem .9rem;gap:.35rem}
+  .yl-panel .yl-dev{font-size:1.3rem}
+  .yl-adim h3,.yl-mob h3{font-size:1.05rem}
+}

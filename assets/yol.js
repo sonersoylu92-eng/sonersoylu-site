@@ -47,7 +47,7 @@
   var SAHNE_AD = [[0, '01 · Yükleme'], [.14, '02 · Hizmetler'], [.42, '03 · Yol'], [.67, '04 · Saha'], [.84, '05 · İletişim']];
   var vw = 0, vh = 0, S = 0, ust0 = 0, uzun = 1;
   function olc() {
-    vw = innerWidth; vh = sahne.clientHeight; S = Math.ceil(Math.max(vw, vh) * 1.5);
+    vw = innerWidth; vh = sahne.clientHeight; S = Math.ceil(Math.hypot(vw, vh) * 1.08);
     yl.style.setProperty('--S', S + 'px');
     ust0 = yl.getBoundingClientRect().top + scrollY; uzun = yl.offsetHeight - vh;
   }
@@ -90,15 +90,16 @@
 
     /* --- D: kamera tepeye döner --- */
     var don = yum(ar(p, .42, .49));
-    yanK.style.opacity = 1 - ar(p, .42, .46);
+    yanK.style.opacity = 1 - ar(p, .418, .44);
     yanK.style.transform = 'scale(' + (1 + .12 * ar(p, .42, .47)).toFixed(3) + ')';
     var acil = 1 - .88 * yum(ar(p, .67, .76));
-    ust.style.opacity = (ar(p, .42, .455) * (1 - ar(p, .72, .765))).toFixed(3);
-    ust.style.transform = 'rotate(' + (90 * (1 - don)).toFixed(2) + 'deg) scale(' + ((1.25 - .25 * don) * acil).toFixed(3) + ')';
+    ust.style.opacity = (ar(p, .432, .455) * (1 - ar(p, .72, .765))).toFixed(3);
+    var kaydir = m ? don * (1 - yum(ar(p, .665, .72))) * 26 : 0;   // telefonda yol sağa kayar, metne yer açılır
+    ust.style.transform = 'translateX(' + kaydir.toFixed(2) + 'vw) rotate(' + (90 * (1 - don)).toFixed(2) + 'deg) scale(' + ((1.25 - .25 * don) * acil).toFixed(3) + ')';
     /* --- E: yol akar, paneller aşağı süzülür --- */
     var adim = S * .4, kay = yum(ar(p, .49, .665)) * 3 * adim;
     iz.style.transform = 'translate3d(0,' + kay.toFixed(1) + 'px,0)';
-    yol.style.setProperty('--serit', (kay + p * 2400).toFixed(1) + 'px');
+    ust.style.setProperty('--kay', kay.toFixed(1) + 'px');
     paneller.forEach(function (pn) {
       var r = pn.getBoundingClientRect(), on = p > .47 && p < .72 && r.top < vh * .78 && r.bottom > vh * .22;
       pn.classList.toggle('on', on);
