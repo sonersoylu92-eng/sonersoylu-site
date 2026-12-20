@@ -257,7 +257,7 @@ async function kur() {
   scene.add(zemin);
 
   /* ---------- rüzgâr izleri ve lazer hatları ---------- */
-  const SN = mobil ? 90 : 240;
+  const SN = mobil ? 60 : 130;
   const gIz = new THREE.BoxGeometry(1, 1, 1);
   const iIz = new THREE.InstancedMesh(gIz, new THREE.MeshBasicMaterial({ color: hdr(ACIK, 2.6), transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }), SN);
   const izler = []; for (let i = 0; i < SN; i++) izler.push({ x: (R() - 0.5) * 1200, y: 6 + R() * 140, z: 200 - R() * 1900, L: 12 + R() * 60, h: 40 + R() * 90 });
@@ -265,7 +265,7 @@ async function kur() {
   function izGuncelle(dt) {
     for (let i = 0; i < SN; i++) {
       const s = izler[i]; s.x += s.h * dt; if (s.x > 600) s.x -= 1200;
-      M.compose(V.set(s.x, s.y, s.z), Q.identity(), S.set(s.L, 0.14, 0.14)); iIz.setMatrixAt(i, M);
+      M.compose(V.set(s.x, s.y, s.z), Q.identity(), S.set(s.L, 0.09, 0.09)); iIz.setMatrixAt(i, M);
     }
     iIz.instanceMatrix.needsUpdate = true;
   }
@@ -275,7 +275,7 @@ async function kur() {
     const l = new THREE.Mesh(new THREE.BoxGeometry(900, 0.35, 0.35), new THREE.MeshBasicMaterial({ color: hdr(TINT, 4), transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
     l.position.set((R() - 0.5) * 200, 20 + R() * 90, -100 - R() * 1500); l.rotation.set(0, (R() - 0.5) * 1.2, (R() - 0.5) * 0.35); lazer.add(l);
   }
-  scene.add(lazer);
+  // müdür kesimi: çapraz lazerler yazının üstünden geçip kalabalık yapıyordu, sahneye eklenmez
 
   /* ---------- toz parçacıkları ---------- */
   const PN = mobil ? 1400 : 4200, pp = new Float32Array(PN * 3);
@@ -508,7 +508,7 @@ async function kur() {
   const mHuzme = new THREE.ShaderMaterial({ uniforms: { uRenk: { value: hdr(TINT, 1.4) } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
     vertexShader: 'varying float vY;void main(){vY=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader: 'uniform vec3 uRenk;varying float vY;void main(){float a=pow(1.-vY,1.6)*.35;gl_FragColor=vec4(uRenk*a,a);}' });
-  kumeler.forEach(([cx, cz], i) => { if (mobil && i % 2) return; const h = new THREE.Mesh(new THREE.CylinderGeometry(9, 0.6, 420, 18, 1, true).translate(0, 210, 0), mHuzme); h.position.set(cx + 20, 0, cz); h.userData.f = R() * 6.28; scene.add(h); huzmeler.push(h); });
+  kumeler.forEach(([cx, cz], i) => { if (i % 3 !== 1) return; const h = new THREE.Mesh(new THREE.CylinderGeometry(9, 0.6, 420, 18, 1, true).translate(0, 210, 0), mHuzme); h.position.set(cx + 20, 0, cz); h.userData.f = R() * 6.28; scene.add(h); huzmeler.push(h); });
 
   /* ---------- son işleme ---------- */
   let composer = null, bloom = null;
@@ -579,15 +579,17 @@ async function kur() {
     uKablo.uZaman.value = zaman;
     huzmeler.forEach(h => { h.rotation.z = Math.sin(zaman * 0.35 + h.userData.f) * 0.12; h.rotation.x = Math.cos(zaman * 0.3 + h.userData.f) * 0.08; });
     gunesDisk.material.uniforms.uGor.value = yumusak(0.78, 0.92, pYumusak); gunesDisk.visible = gunesDisk.material.uniforms.uGor.value > 0.001;
-    lazer.children.forEach((l, i) => l.material.opacity = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(zaman * 1.3 + i * 1.7)));
-    uIsik.uZaman.value = zaman; uToz.uZaman.value = zaman; uZemin.uZaman.value = zaman;
+        uIsik.uZaman.value = zaman; uToz.uZaman.value = zaman; uZemin.uZaman.value = zaman;
 
     const t0 = performance.now();
     if (composer && !dusuk) composer.render(); else renderer.render(scene, kamera);
     // yavaş cihaz: iki saniye boyunca ağırsa çözünürlük ve parlama düşer
     sureler.push(an); if (sureler.length > 120) sureler.shift();
-    if (!dusuk && sureler.length === 120 && (sureler[119] - sureler[0]) / 119 > 30) {
-      dusuk = true; renderer.setPixelRatio(1); boyut(); sureler = [];
+    // önce çözünürlük düşer; yine ağırsa parlama kapanır ve toz azalır
+    if (sureler.length === 120 && (sureler[119] - sureler[0]) / 119 > 30) {
+      if (renderer.getPixelRatio() > 1) { renderer.setPixelRatio(1); boyut(); }
+      else if (!dusuk) { dusuk = true; toz.geometry.setDrawRange(0, Math.floor(PN / 2)); }
+      sureler = [];
     }
     void t0;
     raf = requestAnimationFrame(kare);
