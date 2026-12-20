@@ -33,6 +33,10 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    // Aralık 2026: Nordex sayfaları ve eski 3B kapak kaldırıldı; eski adresler kalıcı yönlendirilir (arama motoru ve paylaşılmış bağlantılar için)
+    const eskiYol = url.pathname.match(/^\/(n117|n90|deneyim)(\/|$)/);
+    if (eskiYol) return Response.redirect(url.origin + (eskiYol[1] === 'deneyim' ? '/#kapak' : '/sistemler/'), 301);
+
     // V6 GÜVENLİK DUVARI — her istek önce buradan geçer; normal ziyaretçi hiçbirini fark etmez.
     const ip = request.headers.get('cf-connecting-ip') || '';
     if (url.protocol === 'http:') { url.protocol = 'https:'; return Response.redirect(url.toString(), 301); }

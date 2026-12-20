@@ -39,7 +39,7 @@
   function dizinAl() {
     if (dizin) return Promise.resolve(dizin);
     if (yukleniyor) return yukleniyor;
-    yukleniyor = fetch('/assets/arama.json?v=7dcb0415')
+    yukleniyor = fetch('/assets/arama.json?v=b53e3f68')
       .then(function (r) { if (!r.ok) throw new Error('Arama dizini'); return r.json(); })
       .then(function (d) {
         if (!d || !Array.isArray(d.e) || !Array.isArray(d.k)) throw new Error('Geçersiz arama dizini');
@@ -127,7 +127,7 @@
     oneri.className = 'ara-oneri';
     oneri.innerHTML = '<p class="ara-gb"><span>Hızlı erişim</span></p><div class="ara-cip">' +
       ONERI.map(function (o) { return '<button type="button">' + kac(o) + '</button>'; }).join('') +
-      '</div><div class="ara-kisa"><a href="/deneyim/">Türbinin içine</a><a href="/saha-notlari/">Saha notları</a><a href="/ariza/">Arıza ağacı</a><a href="/araclar/">Hesaplayıcılar</a><a href="/sozluk/">Sözlük</a></div>';
+      '</div><div class="ara-kisa"><a href="/#kapak">Türbinin içine</a><a href="/saha-notlari/">Saha notları</a><a href="/ariza/">Arıza ağacı</a><a href="/araclar/">Hesaplayıcılar</a><a href="/sozluk/">Sözlük</a></div>';
     cikti.parentNode.insertBefore(oneri, cikti);
     oneri.addEventListener('click', function (e) {
       if (e.target.tagName !== 'BUTTON') return;

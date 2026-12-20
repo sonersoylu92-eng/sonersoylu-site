@@ -12,7 +12,6 @@ const ONBELLEGE = [
   '/sozluk/',
   '/araclar/',
   '/ariza/',
-  '/n117/',
   '/kodlar/',
   '/ruzgar/',
   '/egitim/',
