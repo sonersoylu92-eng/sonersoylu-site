@@ -108,7 +108,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/spacegrotesk-latin.woff2">
 
-<link rel="stylesheet" href="/style.css?v=71ef9093">
+<link rel="stylesheet" href="/style.css?v=c7cced2f">
 <link rel="stylesheet" href="/kb.css?v=46fed9d9">
 <style>
 .vdb{--w:min(74rem,calc(100vw - 3rem));width:var(--w);margin:2.75rem 0 0 calc(50% - var(--w)/2)}
@@ -206,7 +206,7 @@
  <p class="kb-lead">Bunlar sahada sık karşılaşılan arıza örüntülerinden kurulmuş <strong>temsili vakalar</strong>. Her biri tek bir arızayı baştan sona takip ediyor: alarm ne dedi, hangi ölçüm yapıldı, hangi ihtimal elendi, kök neden neydi ve nasıl kapatıldı. Belirli bir santral, türbin ya da tarih anlatılmıyor; sayılar örnektir. Amaç sonucu değil, teşhis sırasını aktarmak.</p>
  <p>Arıza teşhis ağacı belirtiden nedene hızlı bir bakış verir; bu sayfalar ise bir vakanın içinde ne olduğunu gösterir. İkisi birbirini tamamlıyor: önce <a href="/ariza/">ağaçtan</a> daralt, sonra benzer vakayı buradan oku. Aynı vakaları adım adım kendin çözmek istersen <a href="/teshis/">teşhis simülatörünü</a> dene.</p>
  <p><a class="vdb-git" href="/saha-notlari/vaka-tekrari/">Üç vakayı adım adım yeniden oynayın: vaka tekrarı →</a></p>
- <div class="kb-callout"><p><strong>Uyarı:</strong> Bu notlar saha deneyimidir, üretici servis dokümanının yerine geçmez. Her müdahalede kendi türbininizin OEM talimatı, LOTO prosedürü ve iş güvenliği kuralları geçerlidir.</p></div>
+ <div class="kb-callout kb-uyari" role="note"><p><strong>Uyarı:</strong> Bu notlar saha deneyimidir, üretici servis dokümanının yerine geçmez. Her müdahalede kendi türbininizin OEM talimatı, LOTO prosedürü ve iş güvenliği kuralları geçerlidir.</p></div>
 <section class="vdb" aria-labelledby="vdb-b">
  <div class="vdb-ust">
   <div>
@@ -232,15 +232,16 @@
    <div class="vdb-bas">
     <p class="vdb-no">Vaka 01<span>Temsili</span></p>
     <h2 class="vdb-ad"><a href="/saha-notlari/pitch-motor-yuksek-akim/">Pitch motoru yüksek akım</a></h2>
-    <p class="vdb-deger"><b>12 A → 18 A</b><small>Örnek değer · tek eksen</small></p>
    </div>
-   <dl class="vdb-etiket">
+ <div class="vdb-ozet"><p><b>Belirti</b>Tek eksende “pitch motor akımı yüksek” alarmı. Türbin sabah devreye girerken pitch sistemi hazır olmuyor.</p></div>
+ <dl class="vdb-etiket">
     <div><dt>Sistem</dt><dd>Pitch</dd></div>
     <div><dt>Arıza türü</dt><dd>Mekanik</dd></div>
     <div><dt>Nasıl yakalandı</dt><dd>Alarm</dd></div>
     <div><dt>Bileşen</dt><dd>Pitch redüktörü</dd></div>
    </dl>
-   <div class="vdb-ozet"><p><b>Belirti</b>Tek eksende “pitch motor akımı yüksek” alarmı. Türbin sabah devreye girerken pitch sistemi hazır olmuyor.</p><p><b>Kök neden</b>Çıkış mili keçesinden yavaş yağ kaçağı; redüktör aylarca yetersiz yağla çalışıp aşınmış.</p></div>
+ <p class="vdb-deger"><span class="vdb-et">Ölçüm</span><b>12 A → 18 A</b><small>Örnek değer · tek eksen</small></p>
+ <div class="vdb-ozet"><p><b>Kök neden</b>Çıkış mili keçesinden yavaş yağ kaçağı; redüktör aylarca yetersiz yağla çalışıp aşınmış.</p></div>
    <details class="vdb-yol"><summary>Teşhis yolunu göster</summary><ol class="vdb-akis"><li><span class="vdb-ak-e"><b>Belirti</b><small>SYMPTOM</small></span><p>Tek eksende “pitch motor akımı yüksek” alarmı. Türbin sabah devreye girerken pitch sistemi hazır olmuyor.</p></li><li><span class="vdb-ak-e"><b>Ölçüm</b><small>MEASUREMENT</small></span><p>Eksenler servis modunda tek tek denendi: bir eksen zor hareket ediyor. Sargı dengeli, fren tam açılıyor.</p></li><li><span class="vdb-ak-e"><b>Kök neden</b><small>ROOT CAUSE</small></span><p>Çıkış mili keçesinden yavaş yağ kaçağı; redüktör aylarca yetersiz yağla çalışıp aşınmış.</p></li><li><span class="vdb-ak-e"><b>Çözüm</b><small>SOLUTION</small></span><p>Redüktör OEM prosedürüyle değiştirildi; diğer eksenlerin redüktörleri kontrol edildi.</p></li><li><span class="vdb-ak-e"><b>Ders</b><small>LESSON</small></span><p>Eşiğe değil eğime bakın: akım artışı SCADA trendinde aylar önce görünüyordu.</p></li></ol></details>
    <a class="vdb-git" href="/saha-notlari/pitch-motor-yuksek-akim/">Vakanın tamamı <span aria-hidden="true">&#8594;</span></a>
   </article>
@@ -248,15 +249,16 @@
    <div class="vdb-bas">
     <p class="vdb-no">Vaka 02<span>Temsili</span></p>
     <h2 class="vdb-ad"><a href="/saha-notlari/disli-kutusu-sicaklik/">Dişli kutusu sıcaklığı</a></h2>
-    <p class="vdb-deger"><b>60–65 → 78–82 °C</b><small>Örnek · komşular → bu türbin</small></p>
    </div>
-   <dl class="vdb-etiket">
+ <div class="vdb-ozet"><p><b>Belirti</b>Yüksek rüzgârda üç gün boyunca dişli kutusu sıcaklık uyarısı; türbin durmuyor.</p></div>
+ <dl class="vdb-etiket">
     <div><dt>Sistem</dt><dd>Dişli kutusu</dd></div>
     <div><dt>Arıza türü</dt><dd>Mekanik</dd></div>
     <div><dt>Nasıl yakalandı</dt><dd>SCADA uyarısı</dd></div>
     <div><dt>Bileşen</dt><dd>Mil keçesi · yağ seviyesi</dd></div>
    </dl>
-   <div class="vdb-ozet"><p><b>Belirti</b>Yüksek rüzgârda üç gün boyunca dişli kutusu sıcaklık uyarısı; türbin durmuyor.</p><p><b>Kök neden</b>Mil keçesinden sızıntı; seviye düşünce soğutucudan geçen yağ azalmış.</p></div>
+ <p class="vdb-deger"><span class="vdb-et">Ölçüm</span><b>60–65 → 78–82 °C</b><small>Örnek · komşular → bu türbin</small></p>
+ <div class="vdb-ozet"><p><b>Kök neden</b>Mil keçesinden sızıntı; seviye düşünce soğutucudan geçen yağ azalmış.</p></div>
    <details class="vdb-yol"><summary>Teşhis yolunu göster</summary><ol class="vdb-akis"><li><span class="vdb-ak-e"><b>Belirti</b><small>SYMPTOM</small></span><p>Yüksek rüzgârda üç gün boyunca dişli kutusu sıcaklık uyarısı; türbin durmuyor.</p></li><li><span class="vdb-ak-e"><b>Ölçüm</b><small>MEASUREMENT</small></span><p>Sıcaklık–güç grafiğinde komşuların üstünde ayrı bir bant. Yağ seviyesi alt sınırın altında, havalandırma filtresinin çevresinde yağlı toz.</p></li><li><span class="vdb-ak-e"><b>Kök neden</b><small>ROOT CAUSE</small></span><p>Mil keçesinden sızıntı; seviye düşünce soğutucudan geçen yağ azalmış.</p></li><li><span class="vdb-ak-e"><b>Çözüm</b><small>SOLUTION</small></span><p>Yağ OEM tipinde tamamlandı, sızıntı izlendi; keçe değişimi ve yağ analizi planlandı.</p></li><li><span class="vdb-ak-e"><b>Ders</b><small>LESSON</small></span><p>Sıcaklığı zamana göre değil güce göre ve komşularla birlikte okuyun.</p></li></ol></details>
    <a class="vdb-git" href="/saha-notlari/disli-kutusu-sicaklik/">Vakanın tamamı <span aria-hidden="true">&#8594;</span></a>
   </article>
@@ -264,15 +266,16 @@
    <div class="vdb-bas">
     <p class="vdb-no">Vaka 03<span>Temsili</span></p>
     <h2 class="vdb-ad"><a href="/saha-notlari/yaw-salinimi/">Yaw salınımı</a></h2>
-    <p class="vdb-deger"><b>Yaw sayısı ×3</b><small>Örnek · komşulara göre</small></p>
    </div>
-   <dl class="vdb-etiket">
+ <div class="vdb-ozet"><p><b>Belirti</b>Değişken rüzgârda nasel ileri geri dönüyor; ritmik vuruntu sesi, saatlik yaw sayısı çok yüksek.</p></div>
+ <dl class="vdb-etiket">
     <div><dt>Sistem</dt><dd>Yaw</dd></div>
     <div><dt>Arıza türü</dt><dd>Sensör · Mekanik</dd></div>
     <div><dt>Nasıl yakalandı</dt><dd>SCADA uyarısı</dd></div>
     <div><dt>Bileşen</dt><dd>Yön sensörü · yaw freni</dd></div>
    </dl>
-   <div class="vdb-ozet"><p><b>Belirti</b>Değişken rüzgârda nasel ileri geri dönüyor; ritmik vuruntu sesi, saatlik yaw sayısı çok yüksek.</p><p><b>Kök neden</b>Gevşemiş rüzgâr yönü sensörü, düşük fren tutuşu ve gecikmiş yatak yağlaması birlikte.</p></div>
+ <p class="vdb-deger"><span class="vdb-et">Ölçüm</span><b>Yaw sayısı ×3</b><small>Örnek · komşulara göre</small></p>
+ <div class="vdb-ozet"><p><b>Kök neden</b>Gevşemiş rüzgâr yönü sensörü, düşük fren tutuşu ve gecikmiş yatak yağlaması birlikte.</p></div>
    <details class="vdb-yol"><summary>Teşhis yolunu göster</summary><ol class="vdb-akis"><li><span class="vdb-ak-e"><b>Belirti</b><small>SYMPTOM</small></span><p>Değişken rüzgârda nasel ileri geri dönüyor; ritmik vuruntu sesi, saatlik yaw sayısı çok yüksek.</p></li><li><span class="vdb-ak-e"><b>Ölçüm</b><small>MEASUREMENT</small></span><p>Yön sinyali komşulardan kaymış ve gürültülü; yaw fren artık basıncı alt sınırın altında.</p></li><li><span class="vdb-ak-e"><b>Kök neden</b><small>ROOT CAUSE</small></span><p>Gevşemiş rüzgâr yönü sensörü, düşük fren tutuşu ve gecikmiş yatak yağlaması birlikte.</p></li><li><span class="vdb-ak-e"><b>Çözüm</b><small>SOLUTION</small></span><p>Sensör sıkılıp hizalandı, fren sızıntısı giderilip basınç ayarlandı, yatak yağlandı.</p></li><li><span class="vdb-ak-e"><b>Ders</b><small>LESSON</small></span><p>Hunting çoğu zaman tek sebepli değildir; parametreden önce sensör ve mekanik kontrol edilir.</p></li></ol></details>
    <a class="vdb-git" href="/saha-notlari/yaw-salinimi/">Vakanın tamamı <span aria-hidden="true">&#8594;</span></a>
   </article>
@@ -280,15 +283,16 @@
    <div class="vdb-bas">
     <p class="vdb-no">Vaka 04<span>Temsili</span></p>
     <h2 class="vdb-ad"><a href="/saha-notlari/jenerator-sicaklik/">Jeneratör sıcaklık alarmı</a></h2>
-    <p class="vdb-deger"><b>+15–20 °C</b><small>Örnek · tek kanalın sabit kayması</small></p>
    </div>
-   <dl class="vdb-etiket">
+ <div class="vdb-ozet"><p><b>Belirti</b>Yüksek güçte tek sargı kanalı eşiği aşıyor, türbin duruyor; reset sonrası alarm tekrar ediyor.</p></div>
+ <dl class="vdb-etiket">
     <div><dt>Sistem</dt><dd>Jeneratör</dd></div>
     <div><dt>Arıza türü</dt><dd>Sensör</dd></div>
     <div><dt>Nasıl yakalandı</dt><dd>Alarm</dd></div>
     <div><dt>Bileşen</dt><dd>PT100 klemensi</dd></div>
    </dl>
-   <div class="vdb-ozet"><p><b>Belirti</b>Yüksek güçte tek sargı kanalı eşiği aşıyor, türbin duruyor; reset sonrası alarm tekrar ediyor.</p><p><b>Kök neden</b>Klemens bloğunda oksitlenmiş, gevşek bağlantı; ek direnç okumayı yukarı taşıyor.</p></div>
+ <p class="vdb-deger"><span class="vdb-et">Ölçüm</span><b>+15–20 °C</b><small>Örnek · tek kanalın sabit kayması</small></p>
+ <div class="vdb-ozet"><p><b>Kök neden</b>Klemens bloğunda oksitlenmiş, gevşek bağlantı; ek direnç okumayı yukarı taşıyor.</p></div>
    <details class="vdb-yol"><summary>Teşhis yolunu göster</summary><ol class="vdb-akis"><li><span class="vdb-ak-e"><b>Belirti</b><small>SYMPTOM</small></span><p>Yüksek güçte tek sargı kanalı eşiği aşıyor, türbin duruyor; reset sonrası alarm tekrar ediyor.</p></li><li><span class="vdb-ak-e"><b>Ölçüm</b><small>MEASUREMENT</small></span><p>Soğumuş makinede de aynı kanal yüksek. Direnç sensör ucunda doğru, kontrol girişinde birkaç ohm fazla.</p></li><li><span class="vdb-ak-e"><b>Kök neden</b><small>ROOT CAUSE</small></span><p>Klemens bloğunda oksitlenmiş, gevşek bağlantı; ek direnç okumayı yukarı taşıyor.</p></li><li><span class="vdb-ak-e"><b>Çözüm</b><small>SOLUTION</small></span><p>Klemens yenilendi, bağlantı sıkıldı; kanal diğerleriyle aynı banda döndü.</p></li><li><span class="vdb-ak-e"><b>Ders</b><small>LESSON</small></span><p>Alarm eşiğini yükseltmek yok; önce ölçüm zincirini doğrulayın.</p></li></ol></details>
    <a class="vdb-git" href="/saha-notlari/jenerator-sicaklik/">Vakanın tamamı <span aria-hidden="true">&#8594;</span></a>
   </article>
@@ -296,15 +300,16 @@
    <div class="vdb-bas">
     <p class="vdb-no">Vaka 05<span>Temsili</span></p>
     <h2 class="vdb-ad"><a href="/saha-notlari/converter-asiri-akim/">Converter aşırı akım</a></h2>
-    <p class="vdb-deger"><b>17 / 19 olay</b><small>Örnek · nominal güce yakın</small></p>
    </div>
-   <dl class="vdb-etiket">
+ <div class="vdb-ozet"><p><b>Belirti</b>Aralıklı converter aşırı akım hatası; duran türbinde bütün kontroller temiz.</p></div>
+ <dl class="vdb-etiket">
     <div><dt>Sistem</dt><dd>Konvertör</dd></div>
     <div><dt>Arıza türü</dt><dd>Elektrik</dd></div>
     <div><dt>Nasıl yakalandı</dt><dd>Alarm</dd></div>
     <div><dt>Bileşen</dt><dd>DC bara bağlantısı</dd></div>
    </dl>
-   <div class="vdb-ozet"><p><b>Belirti</b>Aralıklı converter aşırı akım hatası; duran türbinde bütün kontroller temiz.</p><p><b>Kök neden</b>Torku düşmüş DC bara bağlantısı; yüksek akımda ısınıp yanındaki modülü zorlamış.</p></div>
+ <p class="vdb-deger"><span class="vdb-et">Ölçüm</span><b>17 / 19 olay</b><small>Örnek · nominal güce yakın</small></p>
+ <div class="vdb-ozet"><p><b>Kök neden</b>Torku düşmüş DC bara bağlantısı; yüksek akımda ısınıp yanındaki modülü zorlamış.</p></div>
    <details class="vdb-yol"><summary>Teşhis yolunu göster</summary><ol class="vdb-akis"><li><span class="vdb-ak-e"><b>Belirti</b><small>SYMPTOM</small></span><p>Aralıklı converter aşırı akım hatası; duran türbinde bütün kontroller temiz.</p></li><li><span class="vdb-ak-e"><b>Ölçüm</b><small>MEASUREMENT</small></span><p>Olaylar yüksek güçle eşleşti. Onaylı yöntemle termal taramada DC barasında sıcak bağlantı.</p></li><li><span class="vdb-ak-e"><b>Kök neden</b><small>ROOT CAUSE</small></span><p>Torku düşmüş DC bara bağlantısı; yüksek akımda ısınıp yanındaki modülü zorlamış.</p></li><li><span class="vdb-ak-e"><b>Çözüm</b><small>SOLUTION</small></span><p>LOTO ve sıfır gerilim doğrulamasından sonra bağlantı yenilenip OEM torkuyla sıkıldı; modül değiştirildi.</p></li><li><span class="vdb-ak-e"><b>Ders</b><small>LESSON</small></span><p>Aralıklı arızada hatayı değil, çıktığı koşulu arayın.</p></li></ol></details>
    <a class="vdb-git" href="/saha-notlari/converter-asiri-akim/">Vakanın tamamı <span aria-hidden="true">&#8594;</span></a>
   </article>
@@ -312,15 +317,16 @@
    <div class="vdb-bas">
     <p class="vdb-no">Vaka 06<span>Temsili</span></p>
     <h2 class="vdb-ad"><a href="/saha-notlari/yaw-yatak-asinmasi/">Yaw yatağı aşınması</a></h2>
-    <p class="vdb-deger"><b>Alarm yok</b><small>Rutin greslemede yakalandı</small></p>
    </div>
-   <dl class="vdb-etiket">
+ <div class="vdb-ozet"><p><b>Belirti</b>Türbin üretiyor. Bazı tahliye noktalarından koyu, metalik gres; belirli konumda sürtünme sesi.</p></div>
+ <dl class="vdb-etiket">
     <div><dt>Sistem</dt><dd>Yaw</dd></div>
     <div><dt>Arıza türü</dt><dd>Mekanik</dd></div>
     <div><dt>Nasıl yakalandı</dt><dd>Saha gözlemi</dd></div>
     <div><dt>Bileşen</dt><dd>Yaw yatağı yağlama hattı</dd></div>
    </dl>
-   <div class="vdb-ozet"><p><b>Belirti</b>Türbin üretiyor. Bazı tahliye noktalarından koyu, metalik gres; belirli konumda sürtünme sesi.</p><p><b>Kök neden</b>Bir sektörü besleyen yağlama hattı tıkalı; sektör gressiz kalıp aşınmış.</p></div>
+ <p class="vdb-deger"><span class="vdb-et">Ölçüm</span><b>Alarm yok</b><small>Rutin greslemede yakalandı</small></p>
+ <div class="vdb-ozet"><p><b>Kök neden</b>Bir sektörü besleyen yağlama hattı tıkalı; sektör gressiz kalıp aşınmış.</p></div>
    <details class="vdb-yol"><summary>Teşhis yolunu göster</summary><ol class="vdb-akis"><li><span class="vdb-ak-e"><b>Belirti</b><small>SYMPTOM</small></span><p>Türbin üretiyor. Bazı tahliye noktalarından koyu, metalik gres; belirli konumda sürtünme sesi.</p></li><li><span class="vdb-ak-e"><b>Ölçüm</b><small>MEASUREMENT</small></span><p>Gres nokta nokta toplandı; metal üç komşu noktada yoğun, mıknatıs testi çelik parçacığı doğruladı.</p></li><li><span class="vdb-ak-e"><b>Kök neden</b><small>ROOT CAUSE</small></span><p>Bir sektörü besleyen yağlama hattı tıkalı; sektör gressiz kalıp aşınmış.</p></li><li><span class="vdb-ak-e"><b>Çözüm</b><small>SOLUTION</small></span><p>Hat açıldı, dağıtıcı yenilendi, sektör greslendi; kısa aralıklı takip.</p></li><li><span class="vdb-ak-e"><b>Ders</b><small>LESSON</small></span><p>Pompanın çalışması gresin her noktaya ulaştığı anlamına gelmez.</p></li></ol></details>
    <a class="vdb-git" href="/saha-notlari/yaw-yatak-asinmasi/">Vakanın tamamı <span aria-hidden="true">&#8594;</span></a>
   </article>
@@ -328,15 +334,16 @@
    <div class="vdb-bas">
     <p class="vdb-no">Vaka 07<span>Temsili</span></p>
     <h2 class="vdb-ad"><a href="/saha-notlari/kanat-titresimi/">Kanat titreşimi</a></h2>
-    <p class="vdb-deger"><b>1P · ~2,5°</b><small>Örnek · açı farkı</small></p>
    </div>
-   <dl class="vdb-etiket">
+ <div class="vdb-ozet"><p><b>Belirti</b>Yalnız belirli bir rüzgâr bandında nasel titreşimi; kanatlarda görünür hasar yok.</p></div>
+ <dl class="vdb-etiket">
     <div><dt>Sistem</dt><dd>Pitch</dd></div>
     <div><dt>Arıza türü</dt><dd>Sensör</dd></div>
     <div><dt>Nasıl yakalandı</dt><dd>Saha gözlemi</dd></div>
     <div><dt>Bileşen</dt><dd>Pitch açı referansı</dd></div>
    </dl>
-   <div class="vdb-ozet"><p><b>Belirti</b>Yalnız belirli bir rüzgâr bandında nasel titreşimi; kanatlarda görünür hasar yok.</p><p><b>Kök neden</b>Enkoder değişiminden sonra açı referansı doğru kalibre edilmemiş.</p></div>
+ <p class="vdb-deger"><span class="vdb-et">Ölçüm</span><b>1P · ~2,5°</b><small>Örnek · açı farkı</small></p>
+ <div class="vdb-ozet"><p><b>Kök neden</b>Enkoder değişiminden sonra açı referansı doğru kalibre edilmemiş.</p></div>
    <details class="vdb-yol"><summary>Teşhis yolunu göster</summary><ol class="vdb-akis"><li><span class="vdb-ak-e"><b>Belirti</b><small>SYMPTOM</small></span><p>Yalnız belirli bir rüzgâr bandında nasel titreşimi; kanatlarda görünür hasar yok.</p></li><li><span class="vdb-ak-e"><b>Ölçüm</b><small>MEASUREMENT</small></span><p>Spektrumda 1P baskın, 3P normal; fiziksel ölçümde bir kanadın açısı farklı.</p></li><li><span class="vdb-ak-e"><b>Kök neden</b><small>ROOT CAUSE</small></span><p>Enkoder değişiminden sonra açı referansı doğru kalibre edilmemiş.</p></li><li><span class="vdb-ak-e"><b>Çözüm</b><small>SOLUTION</small></span><p>Üç kanadın açı referansı OEM yöntemiyle yeniden ayarlandı; 1P düştü.</p></li><li><span class="vdb-ak-e"><b>Ders</b><small>LESSON</small></span><p>Kanat muayenesine karar vermeden önce spektruma bakın.</p></li></ol></details>
    <a class="vdb-git" href="/saha-notlari/kanat-titresimi/">Vakanın tamamı <span aria-hidden="true">&#8594;</span></a>
   </article>
@@ -403,7 +410,7 @@
  ciz(false);
 })();
 </script>
-<script src="/assets/site.js?v=6eacbf8f" defer></script>
+<script src="/assets/site.js?v=4c8a974d" defer></script>
 <script src="/assets/ara.js?v=dd9fbf64" defer></script>
 <script>
 document.getElementById('burger').addEventListener('click', function () {

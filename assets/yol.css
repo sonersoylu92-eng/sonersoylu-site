@@ -473,3 +473,21 @@ html:has(body.yl-tema){scrollbar-color:#253443 #090F16}
 .yl-alt .yl-lab-kart p{margin:0}
 .yl-alt .yl-etiket-ds{margin:0 0 1.25rem}
 @media (max-width:760px){.yl-rakam-ic b{font-size:clamp(2.3rem,11.5vw,3.5rem)}.yl-rakam-ic>div{min-width:0}}
+
+/* v6.1 ölçek: kapak ve sahne başlıkları H1 aralığında (en çok 64 px), bölüm başlıkları H2 aralığında (en çok 40 px) */
+.kp-manset{font-size:clamp(2.125rem,1.35rem + 2.6vw,4rem)}
+.kp .kp-b{font-size:clamp(2.125rem,1.35rem + 2.6vw,4rem)}
+.yl-a-baslik .yl-dev{font-size:clamp(2.25rem,1.4rem + 2.7vw,4rem)}
+.yl .yl-hizmet .yl-dev,.yl .yl-son .yl-dev,.yl .yl-hava-baslik .yl-dev{font-size:clamp(2.125rem,1.35rem + 2.6vw,4rem)}
+.yl .yl-panel .yl-dev{font-size:clamp(1.625rem,1.2rem + 1.4vw,2.5rem)}
+.yl-alt .yl-dev,.yl-alt.koyu .yl-dev,.yl-alt .yl-dev[data-yakin]{font-size:clamp(1.75rem,1.25rem + 1.6vw,2.5rem)!important;line-height:1}
+.yl-alt{padding-top:clamp(64px,8vw,96px);padding-bottom:clamp(64px,8vw,96px)}
+@media (max-width:760px){.yl-a-baslik .yl-dev{font-size:clamp(2.125rem,10vw,2.5rem)}}
+/* v6.1 zamanlama: metin 250–350 ms, görsel 500–700 ms */
+.yl [data-gor],.yl [data-coz]{transition:opacity .3s var(--yl-ease),transform .35s var(--yl-ease),filter .3s var(--yl-ease)}
+.yl-panel .yl-panel-ic > *{transition:opacity .3s var(--yl-ease),transform .35s var(--yl-ease)}
+.yl-alt [data-gor]{transition:opacity .35s var(--yl-ease),transform .35s var(--yl-ease)}
+@media (prefers-reduced-motion:reduce){
+ .yl [data-gor],.yl [data-coz],.yl-panel .yl-panel-ic > *,.yl-alt [data-gor]{transition:none!important;transform:none!important}
+ .yl-kolaj figure{clip-path:none!important}
+}

@@ -178,7 +178,7 @@
   // başlamaz; ziyaretçi açınca çalar ve sayfalar arasında kaldığı yerden sürer. Betik sayfa çizildikten sonra iner.
   (function () {
     if (!document.querySelector('header .hd-right')) return;
-    function yukle() { var b = document.createElement('script'); b.src = '/assets/muzik.js?v=8c69a58d'; b.async = true; document.head.appendChild(b); }
+    function yukle() { var b = document.createElement('script'); b.src = '/assets/muzik.js?v=920e4fe1'; b.async = true; document.head.appendChild(b); }
     if (document.readyState === 'complete') yukle(); else window.addEventListener('load', yukle);
   })();
 

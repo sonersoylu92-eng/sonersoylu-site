@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="en" href="https://sonersoylu.com/en/glossary/">
 <link rel="alternate" hreflang="x-default" href="https://sonersoylu.com/sozluk/">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/spacegrotesk-latin.woff2">
-<link rel="stylesheet" href="/style.css?v=71ef9093">
+<link rel="stylesheet" href="/style.css?v=c7cced2f">
 <style>
 .g-hero{padding:4rem 0 2rem}
 .g-hero h1{font-size:2.25rem;line-height:1.08;margin-top:1.5rem;max-width:20ch}
@@ -1385,7 +1385,7 @@ mark{background:rgba(31,95,214,.14);color:inherit;padding:0 .1em}
    <input id="q" type="search" placeholder="Terim ara — nacelle, pitch, tork, LOTO…" autocomplete="off" aria-label="Terim ara">
    <button type="button" id="clr" hidden>Temizle</button>
   </label>
-  <div class="chips" id="chips"><button class="chip on" data-f="*">Tümü <b>148</b></button><button class="chip" data-f="Bileşen">Bileşen <b>47</b></button><button class="chip" data-f="Aerodinamik">Aerodinamik <b>33</b></button><button class="chip" data-f="Elektrik">Elektrik <b>23</b></button><button class="chip" data-f="Kontrol">Kontrol <b>12</b></button><button class="chip" data-f="Bakım">Bakım <b>20</b></button><button class="chip" data-f="Güvenlik">Güvenlik <b>13</b></button></div>
+  <div class="chips" id="chips"><button type="button" class="chip on" aria-pressed="true" data-f="*">Tümü <b>148</b></button><button type="button" class="chip" aria-pressed="false" data-f="Bileşen">Bileşen <b>47</b></button><button type="button" class="chip" aria-pressed="false" data-f="Aerodinamik">Aerodinamik <b>33</b></button><button type="button" class="chip" aria-pressed="false" data-f="Elektrik">Elektrik <b>23</b></button><button type="button" class="chip" aria-pressed="false" data-f="Kontrol">Kontrol <b>12</b></button><button type="button" class="chip" aria-pressed="false" data-f="Bakım">Bakım <b>20</b></button><button type="button" class="chip" aria-pressed="false" data-f="Güvenlik">Güvenlik <b>13</b></button></div>
   <p class="cnt" id="cnt">148 terim gösteriliyor</p>
   <p id="kurYuvasi" style="margin-top:.75rem"></p>
  </div>
@@ -1673,8 +1673,8 @@ document.getElementById('burger').addEventListener('click', function () {
 
   chips.forEach(function (c) {
     c.addEventListener('click', function () {
-      chips.forEach(function (x) { x.classList.remove('on'); });
-      c.classList.add('on');
+      chips.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      c.classList.add('on'); c.setAttribute('aria-pressed', 'true');
       cat = c.getAttribute('data-f');
       apply();
     });
@@ -1691,7 +1691,7 @@ document.getElementById('burger').addEventListener('click', function () {
   }
 })();
 </script>
-<script src="/assets/site.js?v=6eacbf8f" defer></script>
+<script src="/assets/site.js?v=4c8a974d" defer></script>
 
 <script>
 /* Sözlükte aranıp bulunamayan kelimeleri bildirir. Amaç: sözlükte hangi

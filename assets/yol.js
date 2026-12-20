@@ -27,7 +27,7 @@
     if (!el._asil) el._asil = el.textContent;
     var asil = el._asil;
     if (az) { el.textContent = asil; return; }
-    var t0 = performance.now(), sure = Math.min(900, 300 + asil.length * 22);
+    var t0 = performance.now(), sure = Math.min(350, 220 + asil.length * 6);
     cancelAnimationFrame(el._raf);
     (function adim(t) {
       var k = (t - t0) / sure, s = '';
@@ -190,4 +190,32 @@
     document.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('body>header')) kok.classList.remove('yl-menu-gizli'); });
     bak();
   })();
+})();
+
+/* v6.1: telefonda sağ panel metni sol kartın altına taşınır (eskiden HTML'de iki kopya vardı;
+   ekran okuyucu ve arama motoru aynı adımı iki kez görüyordu). Masaüstüne dönünce yerine geri gider. */
+(function () {
+  var sag = [].slice.call(document.querySelectorAll('#yolculuk .yl-panel.sag > .yl-panel-ic.yl-adim'));
+  if (!sag.length) return;
+  var ciftler = sag.map(function (ic) {
+    var ev = ic.parentNode, sol = ev.previousElementSibling;
+    var hedef = sol && sol.querySelector('.yl-panel-ic');
+    return hedef ? { ic: ic, ev: ev, hedef: hedef, kap: null } : null;
+  }).filter(Boolean);
+  var mq = matchMedia('(max-width:760px)'), durum = null;
+  function uygula() {
+    var mob = mq.matches; if (mob === durum) return; durum = mob;
+    ciftler.forEach(function (c) {
+      if (mob) {
+        c.kap = document.createElement('div'); c.kap.className = 'yl-mob yl-adim';
+        while (c.ic.firstChild) c.kap.appendChild(c.ic.firstChild);
+        c.hedef.appendChild(c.kap);
+      } else if (c.kap) {
+        while (c.kap.firstChild) c.ic.appendChild(c.kap.firstChild);
+        c.kap.remove(); c.kap = null;
+      }
+    });
+  }
+  (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(uygula);
+  uygula();
 })();

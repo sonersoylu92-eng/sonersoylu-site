@@ -1450,3 +1450,78 @@ body.ana-body{--el-sinyal:#B8E986}
  nav.desk{gap:1rem}nav.desk a,nav.desk .ddb{font-size:13px;letter-spacing:0}
  .brand{letter-spacing:.14em;font-size:.75rem}.bar{gap:16px}
 }
+
+/* =====================================================================
+   v6.1 AYAR (Aralık 2026) — tipografi ölçeği
+   Masaüstü: H1 48–64 · H2 32–40 · H3 22–26 · gövde 16–18 / 1.65
+   Telefon:  H1 34–40 · H2 26–30 · H3 20–24 · gövde 16 / 1.6
+   ===================================================================== */
+main h1:not(.gizli){font-size:clamp(2.125rem,1.35rem + 2.6vw,4rem)!important;line-height:1.04}
+main h2:not(.gizli):not(.lt):not(.ders):not(.vdb-ad):not(.yl-dev):not(.kp-b):not(.mini){
+ font-size:clamp(1.625rem,1.2rem + 1.4vw,2.5rem)!important;line-height:1.1}
+main h3:not(.tm-l):not(.gizli){font-size:clamp(1.25rem,1.05rem + .55vw,1.625rem);line-height:1.2}
+main .tm-l{font-size:clamp(1.0625rem,1rem + .25vw,1.25rem)}
+main p,main li{line-height:1.65}
+@media (max-width:640px){main p,main li{line-height:1.6}main .prose p,main .kb p,main .wrap>p:not([class]){font-size:16px}}
+body{font-size:clamp(16px,.95rem + .2vw,18px)}
+/* bölüm aralığı 80–96 px */
+main>section:not(#kapak):not(.yl):not(.yl-alt):not(.g-hero){padding-top:clamp(64px,8vw,96px);padding-bottom:clamp(64px,8vw,96px)}
+/* v6.1 menü: ana bağlantı 52 px, ikincil 48 px */
+.mm-ana a{min-height:52px}
+#mobmenu .mm-ikincil a{min-height:48px}
+/* v6.1 masaüstü açılır menü: Kaynaklar iki sütun, açık durum yeşil çizgiyle belli */
+.dd.acik #dd-kaynak,.dd.acik #dd-res{display:grid;grid-template-columns:1fr 1fr;gap:2px;min-width:min(38rem,80vw)}
+.ddm{background:#121C27;border:1px solid #253443;border-radius:12px;padding:8px}
+nav.desk .ddm a{border-radius:8px;color:#F3F5F7;transition:background .2s}
+nav.desk .ddm a:hover,nav.desk .ddm a:focus-visible{background:#172330}
+.dd.acik>.ddb{color:#F3F5F7;box-shadow:inset 0 -1px 0 #B8E986}
+.ddb:focus-visible{outline:2px solid #B8E986;outline-offset:4px}
+/* v6.1 arama kutusu 52 px, filtre 44 px (sözlük, saha notları ve benzerleri) */
+main .sbox{min-height:52px;border-radius:12px;border-color:#253443;background:#121C27;transition:border-color .2s,box-shadow .2s}
+main .sbox:focus-within{border-color:#B8E986;box-shadow:0 0 0 3px rgba(184,233,134,.18)}
+main .sbox input{min-height:50px;font-size:16px;padding-top:0;padding-bottom:0}
+main .sbox button{min-height:44px}
+main .chip{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border-color:#253443;background:#121C27;color:#A3AFBA;transition:background .2s,border-color .2s,color .2s}
+main .chip:hover{border-color:#3a4d60;color:#F3F5F7}
+main .chip.on,main .chip[aria-pressed=true]{background:#B8E986;border-color:#B8E986;color:#090F16}
+main .chip:focus-visible{outline:2px solid #B8E986;outline-offset:2px}
+/* v6.1 hesaplayıcılar: girdi · sonuç · formül net ayrılır, sonuç değerleri yeşil */
+main .calc{border-radius:12px;overflow:hidden}
+main .calc .pane:first-child::before,main .calc .pane+.pane::before{display:block;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#72808E}
+main .calc .pane:first-child::before{content:"Girdiler";margin-bottom:16px}
+main .calc .pane+.pane::before{content:"Sonuç";padding:16px 20px 12px;background:#0D151E;border-bottom:1px solid #253443}
+html[lang=en] main .calc .pane:first-child::before{content:"Inputs"}
+html[lang=en] main .calc .pane+.pane::before{content:"Result"}
+main .calc .out dd{color:#B8E986;font-variant-numeric:tabular-nums}
+main .calc .out dd small{color:#A3AFBA}
+main .calc .out .verdict dd{color:#F3F5F7}
+main .calc .hint{border-left:2px solid #253443;padding-left:12px;color:#A3AFBA}
+main .calc input[type=number]{min-height:44px;font-size:16px}
+main .tool .formula{position:relative;margin-top:16px;padding:16px 20px;border:1px solid #253443;border-radius:12px;background:#0D151E}
+main .tool .formula::before{content:"Formül ve varsayımlar";display:block;margin-bottom:8px;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#72808E}
+html[lang=en] main .tool .formula::before{content:"Formula and assumptions"}
+/* v6.1 saha notları: belirti → sistem/arıza türü → ölçüm → kök neden → çözüm; ölçüm, örnek değer ve uyarı ayrı görünür */
+main .vdb-deger{margin:0;padding:10px 14px;border:1px solid #253443;border-radius:10px;background:#0D151E;align-items:center}
+main .vdb-deger .vdb-et{font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#72808E}
+main .vdb-deger b{color:#B8E986}
+main .vdb-deger small{color:#A3AFBA}
+main .vdb-kart{border-radius:12px}
+/* v6.1 kutucuklar: güvenlik uyarısı sarı, bilgi/temsili vaka mavi; tablo değerleri ölçüm dili */
+main .kb-callout{border-radius:12px;border:1px solid #253443;background:#0D151E}
+main .kb-callout.kb-bilgi{border-left:3px solid #8CC7D9}
+main .kb-callout.kb-bilgi strong{color:#8CC7D9}
+main .kb-callout.kb-uyari{border-color:rgba(242,178,51,.45);border-left:3px solid #f2b233;background:rgba(242,178,51,.06)}
+main .kb-callout.kb-uyari strong{color:#f2b233}
+main .kb-callout.kb-uyari strong::before{content:"⚠ ";font-weight:400}
+main .kb-table-scroll{border-radius:12px;border:1px solid #253443}
+main .kb-table-scroll td{font-variant-numeric:tabular-nums}
+/* v6.1 hakkımda: kişisel anlatım ile kariyer çizelgesi ayrı yüzeylerde */
+#kariyer.hk-bol{position:relative;margin-top:48px;padding:clamp(24px,4vw,48px)!important;border:1px solid #253443;border-radius:16px;background:#0D151E}
+#kariyer.hk-bol::before{content:"";position:absolute;left:clamp(24px,4vw,48px);top:-1px;width:64px;height:2px;background:#B8E986}
+/* v6.1 dar ekran (≤400 px) taşma onarımları */
+main .vdb-fler{margin-right:0!important;padding-right:0!important}
+@media (max-width:400px){
+ main table.karsi,main table.tbl{display:block;max-width:100%;overflow-x:auto}
+ main details.kod summary{grid-template-columns:minmax(0,1fr)!important}
+ main details.kod .rz{white-space:normal;justify-self:start}
+}

@@ -21,7 +21,7 @@
 <link rel="alternate" hreflang="tr" href="https://sonersoylu.com/sozluk/">
 <link rel="alternate" hreflang="x-default" href="https://sonersoylu.com/sozluk/">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/spacegrotesk-latin.woff2">
-<link rel="stylesheet" href="/style.css?v=71ef9093">
+<link rel="stylesheet" href="/style.css?v=c7cced2f">
 <style>
 .g-hero{padding:4rem 0 2rem}
 .g-hero h1{font-size:2.25rem;line-height:1.08;margin-top:1.5rem;max-width:20ch}
@@ -138,7 +138,7 @@ mark{background:rgba(31,95,214,.14);color:inherit;padding:0 .1em}
    <input id="q" type="search" placeholder="Search a term &mdash; nacelle, pitch, torque, LOTO&hellip;" autocomplete="off" aria-label="Search a term">
    <button type="button" id="clr" hidden>Clear</button>
   </label>
-  <div class="chips" id="chips"><button class="chip on" data-f="*">All <b>148</b></button><button class="chip" data-f="Components">Components <b>47</b></button><button class="chip" data-f="Aerodynamics">Aerodynamics <b>33</b></button><button class="chip" data-f="Electrical">Electrical <b>23</b></button><button class="chip" data-f="Control">Control <b>12</b></button><button class="chip" data-f="Maintenance">Maintenance <b>20</b></button><button class="chip" data-f="Safety">Safety <b>13</b></button></div>
+  <div class="chips" id="chips"><button type="button" class="chip on" aria-pressed="true" data-f="*">All <b>148</b></button><button type="button" class="chip" aria-pressed="false" data-f="Components">Components <b>47</b></button><button type="button" class="chip" aria-pressed="false" data-f="Aerodynamics">Aerodynamics <b>33</b></button><button type="button" class="chip" aria-pressed="false" data-f="Electrical">Electrical <b>23</b></button><button type="button" class="chip" aria-pressed="false" data-f="Control">Control <b>12</b></button><button type="button" class="chip" aria-pressed="false" data-f="Maintenance">Maintenance <b>20</b></button><button type="button" class="chip" aria-pressed="false" data-f="Safety">Safety <b>13</b></button></div>
   <p class="cnt" id="cnt">148 terms shown</p>
  </div>
 </div>
@@ -364,7 +364,7 @@ mark{background:rgba(31,95,214,.14);color:inherit;padding:0 .1em}
  </div>
 </footer>
 
-<script src="/assets/site.js?v=6eacbf8f" defer></script>
+<script src="/assets/site.js?v=4c8a974d" defer></script>
 <script>
 document.getElementById('burger').addEventListener('click', function () {
   var open = this.getAttribute('aria-expanded') === 'true';
@@ -424,8 +424,8 @@ document.getElementById('burger').addEventListener('click', function () {
 
   chips.forEach(function (c) {
     c.addEventListener('click', function () {
-      chips.forEach(function (x) { x.classList.remove('on'); });
-      c.classList.add('on');
+      chips.forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      c.classList.add('on'); c.setAttribute('aria-pressed', 'true');
       cat = c.getAttribute('data-f');
       apply();
     });

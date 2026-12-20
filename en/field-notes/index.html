@@ -126,7 +126,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/spacegrotesk-latin.woff2">
 
-<link rel="stylesheet" href="/style.css?v=71ef9093">
+<link rel="stylesheet" href="/style.css?v=c7cced2f">
 <link rel="stylesheet" href="/kb.css?v=46fed9d9">
 <style>
 .vdb{--w:min(74rem,calc(100vw - 3rem));width:var(--w);margin:2.75rem 0 0 calc(50% - var(--w)/2)}
@@ -225,7 +225,7 @@
   <h1>Field Notes</h1>
   <p class="kb-lead">These are <strong>representative cases</strong> built from fault patterns that are common in the field. Each one follows a single fault from start to finish: what the alarm said, what was measured, which possibilities were ruled out, what the root cause was and how it was closed. No specific wind farm, turbine or date is described; numbers are examples. The aim is the diagnostic sequence, not the result.</p>
  <p>A fault tree gives you a fast route from symptom to cause; these pages show you what it is like inside one case. The two complement each other: narrow it down with the <a href="/ariza/">tree</a> first, then read the closest case here.</p>
- <div class="kb-callout"><p><strong>Note:</strong> these are field experience, not a substitute for the manufacturer's service documentation. Your own turbine's OEM instructions, LOTO procedure and site safety rules govern every intervention.</p></div>
+ <div class="kb-callout kb-bilgi"><p><strong>Note:</strong> these are field experience, not a substitute for the manufacturer's service documentation. Your own turbine's OEM instructions, LOTO procedure and site safety rules govern every intervention.</p></div>
 <section class="vdb" aria-labelledby="vdb-b">
  <div class="vdb-ust">
   <div>
@@ -246,15 +246,16 @@
    <div class="vdb-bas">
     <p class="vdb-no">Case 01<span>Representative</span></p>
     <h2 class="vdb-ad"><a href="/en/field-notes/pitch-motor-high-current/">Pitch motor draws high current</a></h2>
-    <p class="vdb-deger"><b>12 A → 18 A</b><small>Example value · one axis</small></p>
    </div>
-   <dl class="vdb-etiket">
+ <div class="vdb-ozet"><p><b>Symptom</b>A “pitch motor current high” alarm on one axis; the pitch system is not ready at morning start-up.</p></div>
+ <dl class="vdb-etiket">
     <div><dt>System</dt><dd>Pitch</dd></div>
     <div><dt>Fault type</dt><dd>Mechanical</dd></div>
     <div><dt>How it was caught</dt><dd>Alarm</dd></div>
     <div><dt>Component</dt><dd>Pitch gearbox</dd></div>
    </dl>
-   <div class="vdb-ozet"><p><b>Symptom</b>A “pitch motor current high” alarm on one axis; the pitch system is not ready at morning start-up.</p><p><b>Root cause</b>A slow oil leak at the output shaft seal; the gearbox ran short of oil for months and wore.</p></div>
+ <p class="vdb-deger"><span class="vdb-et">Measurement</span><b>12 A → 18 A</b><small>Example value · one axis</small></p>
+ <div class="vdb-ozet"><p><b>Root cause</b>A slow oil leak at the output shaft seal; the gearbox ran short of oil for months and wore.</p></div>
    <details class="vdb-yol"><summary>Show the diagnostic path</summary><ol class="vdb-akis"><li><span class="vdb-ak-e"><b>Symptom</b></span><p>A “pitch motor current high” alarm on one axis; the pitch system is not ready at morning start-up.</p></li><li><span class="vdb-ak-e"><b>Measurement</b></span><p>Axes moved one by one in service mode: one axis is stiff. Winding balanced, motor brake releases fully.</p></li><li><span class="vdb-ak-e"><b>Root cause</b></span><p>A slow oil leak at the output shaft seal; the gearbox ran short of oil for months and wore.</p></li><li><span class="vdb-ak-e"><b>Fix</b></span><p>Gearbox replaced to the OEM procedure; the other two gearboxes checked for level and leaks.</p></li><li><span class="vdb-ak-e"><b>Lesson</b></span><p>Watch the slope, not the threshold: the current rise was visible in the SCADA trend months earlier.</p></li></ol></details>
    <a class="vdb-git" href="/en/field-notes/pitch-motor-high-current/">Full case <span aria-hidden="true">&#8594;</span></a>
   </article>
@@ -262,15 +263,16 @@
    <div class="vdb-bas">
     <p class="vdb-no">Case 02<span>Representative</span></p>
     <h2 class="vdb-ad"><a href="/en/field-notes/gearbox-temperature/">Gearbox temperature rises with wind</a></h2>
-    <p class="vdb-deger"><b>60–65 → 78–82 °C</b><small>Example · neighbours → this turbine</small></p>
    </div>
-   <dl class="vdb-etiket">
+ <div class="vdb-ozet"><p><b>Symptom</b>Gearbox temperature warning for three windy days; the turbine keeps running.</p></div>
+ <dl class="vdb-etiket">
     <div><dt>System</dt><dd>Gearbox</dd></div>
     <div><dt>Fault type</dt><dd>Mechanical</dd></div>
     <div><dt>How it was caught</dt><dd>SCADA warning</dd></div>
     <div><dt>Component</dt><dd>Shaft seal · oil level</dd></div>
    </dl>
-   <div class="vdb-ozet"><p><b>Symptom</b>Gearbox temperature warning for three windy days; the turbine keeps running.</p><p><b>Root cause</b>A leaking shaft seal; with the level low, less oil passed through the cooler.</p></div>
+ <p class="vdb-deger"><span class="vdb-et">Measurement</span><b>60–65 → 78–82 °C</b><small>Example · neighbours → this turbine</small></p>
+ <div class="vdb-ozet"><p><b>Root cause</b>A leaking shaft seal; with the level low, less oil passed through the cooler.</p></div>
    <details class="vdb-yol"><summary>Show the diagnostic path</summary><ol class="vdb-akis"><li><span class="vdb-ak-e"><b>Symptom</b></span><p>Gearbox temperature warning for three windy days; the turbine keeps running.</p></li><li><span class="vdb-ak-e"><b>Measurement</b></span><p>On a temperature-versus-power plot the turbine sits in its own band above its neighbours. Oil level below minimum, oily dust around the breather.</p></li><li><span class="vdb-ak-e"><b>Root cause</b></span><p>A leaking shaft seal; with the level low, less oil passed through the cooler.</p></li><li><span class="vdb-ak-e"><b>Fix</b></span><p>Oil topped up with the OEM-approved type, leak monitored; seal replacement and oil analysis scheduled.</p></li><li><span class="vdb-ak-e"><b>Lesson</b></span><p>Read temperature against power, and next to the neighbours — not against time.</p></li></ol></details>
    <a class="vdb-git" href="/en/field-notes/gearbox-temperature/">Full case <span aria-hidden="true">&#8594;</span></a>
   </article>
@@ -278,15 +280,16 @@
    <div class="vdb-bas">
     <p class="vdb-no">Case 03<span>Representative</span></p>
     <h2 class="vdb-ad"><a href="/en/field-notes/yaw-hunting/">Yaw hunting: the nacelle swings back and forth</a></h2>
-    <p class="vdb-deger"><b>Yaw count ×3</b><small>Example · versus neighbours</small></p>
    </div>
-   <dl class="vdb-etiket">
+ <div class="vdb-ozet"><p><b>Symptom</b>In gusty wind the nacelle keeps reversing; rhythmic knocking, hourly yaw count far above neighbours.</p></div>
+ <dl class="vdb-etiket">
     <div><dt>System</dt><dd>Yaw</dd></div>
     <div><dt>Fault type</dt><dd>Sensor · Mechanical</dd></div>
     <div><dt>How it was caught</dt><dd>SCADA warning</dd></div>
     <div><dt>Component</dt><dd>Wind vane · yaw brake</dd></div>
    </dl>
-   <div class="vdb-ozet"><p><b>Symptom</b>In gusty wind the nacelle keeps reversing; rhythmic knocking, hourly yaw count far above neighbours.</p><p><b>Root cause</b>A loose wind vane, weak brake holding and late bearing lubrication — together.</p></div>
+ <p class="vdb-deger"><span class="vdb-et">Measurement</span><b>Yaw count ×3</b><small>Example · versus neighbours</small></p>
+ <div class="vdb-ozet"><p><b>Root cause</b>A loose wind vane, weak brake holding and late bearing lubrication — together.</p></div>
    <details class="vdb-yol"><summary>Show the diagnostic path</summary><ol class="vdb-akis"><li><span class="vdb-ak-e"><b>Symptom</b></span><p>In gusty wind the nacelle keeps reversing; rhythmic knocking, hourly yaw count far above neighbours.</p></li><li><span class="vdb-ak-e"><b>Measurement</b></span><p>Wind direction signal offset and noisy compared with neighbours; yaw brake residual pressure below its lower limit.</p></li><li><span class="vdb-ak-e"><b>Root cause</b></span><p>A loose wind vane, weak brake holding and late bearing lubrication — together.</p></li><li><span class="vdb-ak-e"><b>Fix</b></span><p>Vane tightened and realigned, brake leak fixed and pressure set, bearing lubricated.</p></li><li><span class="vdb-ak-e"><b>Lesson</b></span><p>Hunting rarely has a single cause; check sensors and mechanics before suspecting parameters.</p></li></ol></details>
    <a class="vdb-git" href="/en/field-notes/yaw-hunting/">Full case <span aria-hidden="true">&#8594;</span></a>
   </article>
@@ -294,15 +297,16 @@
    <div class="vdb-bas">
     <p class="vdb-no">Case 04<span>Representative</span></p>
     <h2 class="vdb-ad"><a href="/en/field-notes/generator-temperature/">Generator temperature alarm: sensor or real heat?</a></h2>
-    <p class="vdb-deger"><b>+15–20 °C</b><small>Example · one channel, constant offset</small></p>
    </div>
-   <dl class="vdb-etiket">
+ <div class="vdb-ozet"><p><b>Symptom</b>At high power one winding channel crosses the threshold and the turbine stops; after reset the alarm returns.</p></div>
+ <dl class="vdb-etiket">
     <div><dt>System</dt><dd>Generator</dd></div>
     <div><dt>Fault type</dt><dd>Sensor</dd></div>
     <div><dt>How it was caught</dt><dd>Alarm</dd></div>
     <div><dt>Component</dt><dd>PT100 terminal</dd></div>
    </dl>
-   <div class="vdb-ozet"><p><b>Symptom</b>At high power one winding channel crosses the threshold and the turbine stops; after reset the alarm returns.</p><p><b>Root cause</b>An oxidised, loose terminal connection adding resistance and pushing the reading up.</p></div>
+ <p class="vdb-deger"><span class="vdb-et">Measurement</span><b>+15–20 °C</b><small>Example · one channel, constant offset</small></p>
+ <div class="vdb-ozet"><p><b>Root cause</b>An oxidised, loose terminal connection adding resistance and pushing the reading up.</p></div>
    <details class="vdb-yol"><summary>Show the diagnostic path</summary><ol class="vdb-akis"><li><span class="vdb-ak-e"><b>Symptom</b></span><p>At high power one winding channel crosses the threshold and the turbine stops; after reset the alarm returns.</p></li><li><span class="vdb-ak-e"><b>Measurement</b></span><p>The same channel still reads high on a cooled machine. Resistance correct at the sensor, a few ohms higher at the controller input.</p></li><li><span class="vdb-ak-e"><b>Root cause</b></span><p>An oxidised, loose terminal connection adding resistance and pushing the reading up.</p></li><li><span class="vdb-ak-e"><b>Fix</b></span><p>Terminal renewed and tightened; the channel returned to the band of the others. The alarm limit was not changed.</p></li><li><span class="vdb-ak-e"><b>Lesson</b></span><p>Never raise the alarm limit or bypass a channel; verify the measuring chain first.</p></li></ol></details>
    <a class="vdb-git" href="/en/field-notes/generator-temperature/">Full case <span aria-hidden="true">&#8594;</span></a>
   </article>
@@ -310,15 +314,16 @@
    <div class="vdb-bas">
     <p class="vdb-no">Case 05<span>Representative</span></p>
     <h2 class="vdb-ad"><a href="/en/field-notes/converter-overcurrent/">Converter overcurrent only at high power</a></h2>
-    <p class="vdb-deger"><b>17 / 19 events</b><small>Example · near rated power</small></p>
    </div>
-   <dl class="vdb-etiket">
+ <div class="vdb-ozet"><p><b>Symptom</b>Intermittent converter overcurrent trips; every check on the stopped turbine is clean.</p></div>
+ <dl class="vdb-etiket">
     <div><dt>System</dt><dd>Converter</dd></div>
     <div><dt>Fault type</dt><dd>Electrical</dd></div>
     <div><dt>How it was caught</dt><dd>Alarm</dd></div>
     <div><dt>Component</dt><dd>DC busbar joint</dd></div>
    </dl>
-   <div class="vdb-ozet"><p><b>Symptom</b>Intermittent converter overcurrent trips; every check on the stopped turbine is clean.</p><p><b>Root cause</b>A DC busbar joint that had lost its torque, heating at high current and stressing the neighbouring module.</p></div>
+ <p class="vdb-deger"><span class="vdb-et">Measurement</span><b>17 / 19 events</b><small>Example · near rated power</small></p>
+ <div class="vdb-ozet"><p><b>Root cause</b>A DC busbar joint that had lost its torque, heating at high current and stressing the neighbouring module.</p></div>
    <details class="vdb-yol"><summary>Show the diagnostic path</summary><ol class="vdb-akis"><li><span class="vdb-ak-e"><b>Symptom</b></span><p>Intermittent converter overcurrent trips; every check on the stopped turbine is clean.</p></li><li><span class="vdb-ak-e"><b>Measurement</b></span><p>Events matched high power. A thermal scan done with an OEM-approved method showed a hot DC busbar joint.</p></li><li><span class="vdb-ak-e"><b>Root cause</b></span><p>A DC busbar joint that had lost its torque, heating at high current and stressing the neighbouring module.</p></li><li><span class="vdb-ak-e"><b>Fix</b></span><p>After LOTO, discharge and a verified zero-voltage test, the joint was renewed and torqued to OEM value; the stressed module was replaced.</p></li><li><span class="vdb-ak-e"><b>Lesson</b></span><p>With intermittent faults, look for the condition that triggers them — not the fault message.</p></li></ol></details>
    <a class="vdb-git" href="/en/field-notes/converter-overcurrent/">Full case <span aria-hidden="true">&#8594;</span></a>
   </article>
@@ -326,15 +331,16 @@
    <div class="vdb-bas">
     <p class="vdb-no">Case 06<span>Representative</span></p>
     <h2 class="vdb-ad"><a href="/en/field-notes/yaw-bearing-wear/">Yaw bearing wear: metal in the purged grease</a></h2>
-    <p class="vdb-deger"><b>No alarm</b><small>Caught during routine greasing</small></p>
    </div>
-   <dl class="vdb-etiket">
+ <div class="vdb-ozet"><p><b>Symptom</b>The turbine is producing. Dark, metallic grease from some purge points; a rubbing noise at one nacelle position.</p></div>
+ <dl class="vdb-etiket">
     <div><dt>System</dt><dd>Yaw</dd></div>
     <div><dt>Fault type</dt><dd>Mechanical</dd></div>
     <div><dt>How it was caught</dt><dd>Field observation</dd></div>
     <div><dt>Component</dt><dd>Yaw lubrication line</dd></div>
    </dl>
-   <div class="vdb-ozet"><p><b>Symptom</b>The turbine is producing. Dark, metallic grease from some purge points; a rubbing noise at one nacelle position.</p><p><b>Root cause</b>A blocked lubrication line left one sector of the bearing without grease.</p></div>
+ <p class="vdb-deger"><span class="vdb-et">Measurement</span><b>No alarm</b><small>Caught during routine greasing</small></p>
+ <div class="vdb-ozet"><p><b>Root cause</b>A blocked lubrication line left one sector of the bearing without grease.</p></div>
    <details class="vdb-yol"><summary>Show the diagnostic path</summary><ol class="vdb-akis"><li><span class="vdb-ak-e"><b>Symptom</b></span><p>The turbine is producing. Dark, metallic grease from some purge points; a rubbing noise at one nacelle position.</p></li><li><span class="vdb-ak-e"><b>Measurement</b></span><p>Grease collected point by point; metal concentrated at three neighbouring points, a magnet test confirmed steel particles.</p></li><li><span class="vdb-ak-e"><b>Root cause</b></span><p>A blocked lubrication line left one sector of the bearing without grease.</p></li><li><span class="vdb-ak-e"><b>Fix</b></span><p>Line cleared, distributor replaced, sector greased; close follow-up at short intervals.</p></li><li><span class="vdb-ak-e"><b>Lesson</b></span><p>A running pump does not mean grease reaches every point.</p></li></ol></details>
    <a class="vdb-git" href="/en/field-notes/yaw-bearing-wear/">Full case <span aria-hidden="true">&#8594;</span></a>
   </article>
@@ -342,15 +348,16 @@
    <div class="vdb-bas">
     <p class="vdb-no">Case 07<span>Representative</span></p>
     <h2 class="vdb-ad"><a href="/en/field-notes/blade-vibration/">Blade vibration: 1P or 3P?</a></h2>
-    <p class="vdb-deger"><b>1P · ~2.5°</b><small>Example · angle difference</small></p>
    </div>
-   <dl class="vdb-etiket">
+ <div class="vdb-ozet"><p><b>Symptom</b>Nacelle vibration only in one wind band; no visible blade damage.</p></div>
+ <dl class="vdb-etiket">
     <div><dt>System</dt><dd>Pitch</dd></div>
     <div><dt>Fault type</dt><dd>Sensor</dd></div>
     <div><dt>How it was caught</dt><dd>Field observation</dd></div>
     <div><dt>Component</dt><dd>Pitch angle reference</dd></div>
    </dl>
-   <div class="vdb-ozet"><p><b>Symptom</b>Nacelle vibration only in one wind band; no visible blade damage.</p><p><b>Root cause</b>After an earlier encoder replacement the blade angle reference had not been calibrated correctly.</p></div>
+ <p class="vdb-deger"><span class="vdb-et">Measurement</span><b>1P · ~2.5°</b><small>Example · angle difference</small></p>
+ <div class="vdb-ozet"><p><b>Root cause</b>After an earlier encoder replacement the blade angle reference had not been calibrated correctly.</p></div>
    <details class="vdb-yol"><summary>Show the diagnostic path</summary><ol class="vdb-akis"><li><span class="vdb-ak-e"><b>Symptom</b></span><p>Nacelle vibration only in one wind band; no visible blade damage.</p></li><li><span class="vdb-ak-e"><b>Measurement</b></span><p>Spectrum dominated by 1P with normal 3P; a physical measurement found one blade at a different angle.</p></li><li><span class="vdb-ak-e"><b>Root cause</b></span><p>After an earlier encoder replacement the blade angle reference had not been calibrated correctly.</p></li><li><span class="vdb-ak-e"><b>Fix</b></span><p>All three blade angle references reset to the physical marks with the OEM method; 1P dropped.</p></li><li><span class="vdb-ak-e"><b>Lesson</b></span><p>Look at the spectrum before calling a blade inspection.</p></li></ol></details>
    <a class="vdb-git" href="/en/field-notes/blade-vibration/">Full case <span aria-hidden="true">&#8594;</span></a>
   </article>
@@ -408,7 +415,7 @@
  ciz(false);
 })();
 </script>
-<script src="/assets/site.js?v=6eacbf8f" defer></script>
+<script src="/assets/site.js?v=4c8a974d" defer></script>
 <script src="/assets/ara.js?v=dd9fbf64" defer></script>
 <script>
 document.getElementById('burger').addEventListener('click', function () {
