@@ -35,11 +35,11 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter-latin.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/spacegrotesk-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter4-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter4-latinext.woff2">
 
-<link rel="stylesheet" href="/style.css?v=c7cced2f">
-<link rel="stylesheet" href="/kb.css?v=46fed9d9">
+<link rel="stylesheet" href="/style.css?v=5282e70d">
+<link rel="stylesheet" href="/kb.css?v=6094d201">
 <style>
 .as-kutu{margin:2rem 0 0;padding:1.5rem;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shade)}
 .as-form{display:grid;gap:.8rem}
@@ -53,8 +53,8 @@
   transition:background .18s,border-color .18s}
 .as-gonder:hover:not(:disabled){background:var(--beacon);border-color:var(--beacon)}
 .as-gonder:disabled{opacity:.5;cursor:not-allowed}
-.as-sayac{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--muted)}
+.as-sayac{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+  text-transform:none;color:var(--muted);font-weight:600}
 .as-ornekler{margin:1.25rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem}
 .as-ornekler button{font-family:var(--mono);font-size:.6875rem;letter-spacing:.06em;
   padding:.45rem .75rem;cursor:pointer;color:var(--muted);background:var(--raise);
@@ -62,15 +62,15 @@
 .as-ornekler button:hover{color:var(--ink);border-color:var(--beacon)}
 .as-cevap{margin:1.5rem 0 0;padding:1.3rem 1.4rem;background:var(--raise);border:1px solid var(--line);display:none}
 .as-cevap.acik{display:block}
-.as-cevap .k{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--muted);margin:0}
+.as-cevap .k{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+  text-transform:none;color:var(--muted);margin:0;font-weight:600}
 .as-cevap .metin{margin:.75rem 0 0;line-height:1.75;white-space:pre-wrap}
 .as-cevap .metin{white-space:normal}
 .as-duz{margin:0;white-space:pre-wrap;line-height:1.75}
 .as-yapi{margin:.4rem 0 0;display:grid;gap:0}
 .as-yapi dt{margin-top:.9rem}
 .as-yapi dt:first-child{margin-top:0}
-.as-yapi dt{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;color:var(--beacon)}
+.as-yapi dt{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--beacon);font-weight:600}
 .as-yapi dd{margin:.25rem 0 0;padding-left:.9rem;border-left:1px solid var(--line)}
 .as-yapi dd p{margin:0 0 .2rem;line-height:1.65;color:var(--ink)}
 .as-guv{margin:1.2rem 0 0;padding:.8rem 1rem;border-left:2px solid var(--uyari);background:rgba(242,178,51,.07)}
@@ -180,7 +180,7 @@
  </div>
 </footer>
 
-<script src="/assets/site.js?v=4c8a974d" defer></script>
+<script src="/assets/site.js?v=01648942" defer></script>
 <script src="/assets/ara.js?v=dd9fbf64" defer></script>
 <script>
 document.getElementById('burger').addEventListener('click', function () {

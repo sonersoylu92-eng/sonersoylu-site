@@ -16,18 +16,18 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/spacegrotesk-latin.woff2">
-<link rel="stylesheet" href="/style.css?v=c7cced2f">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter4-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter4-latinext.woff2">
+<link rel="stylesheet" href="/style.css?v=5282e70d">
 <style>
 
 .g-hero{padding:4rem 0 2rem}
 .g-hero h1{font-size:2.25rem;line-height:1.06;margin-top:1.5rem;max-width:15ch}
-.g-back{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);transition:color .2s}
+.g-back{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--sans);font-size:.8125rem;text-transform:none;letter-spacing:-.01em;color:var(--muted);transition:color .2s;font-weight:600}
 .g-back:hover{color:var(--ink)}
 .lede{margin-top:1.75rem}
 .gsec{border-top:1px solid var(--line);padding:4rem 0}
 .ghead{display:flex;flex-direction:column;gap:.5rem;margin-bottom:2rem}
-.ghead .k{font-family:var(--mono);font-size:.6875rem;letter-spacing:.18em;text-transform:uppercase;color:var(--beacon)}
+.ghead .k{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--beacon);font-weight:600}
 .ghead p.ac{margin-top:.75rem;max-width:66ch;font-size:.9375rem;line-height:1.75;color:var(--muted)}
 .inl{border-bottom:1px solid var(--beacon);transition:color .2s}
 .inl:hover{color:var(--beacon)}
@@ -40,13 +40,13 @@
 .iec{margin-top:2rem;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
 .iec>div{background:var(--surface);padding:1.4rem 1.4rem 1.5rem}
 .iec h3{font-size:1.0625rem;font-weight:500;letter-spacing:-.02em}
-.iec h3 em{font-style:normal;font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-top:.25rem}
-.iec .alt{margin-top:1.1rem;font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;color:var(--beacon)}
+.iec h3 em{font-style:normal;font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--muted);display:block;margin-top:.25rem;font-weight:600}
+.iec .alt{margin-top:1.1rem;font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--beacon);font-weight:600}
 .iec ul{margin-top:.7rem;display:grid;gap:.8rem}
 .iec li{padding-left:1.1rem;position:relative;font-size:.875rem;line-height:1.6;color:var(--muted)}
 .iec li::before{content:"";position:absolute;left:0;top:.55em;width:.32rem;height:.32rem;background:var(--line)}
 .iec li b{color:var(--ink);font-weight:500;display:block;font-size:.9375rem}
-.iec li b span{font-family:var(--mono);font-size:.625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-left:.4rem}
+.iec li b span{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--muted);font-weight:400;margin-left:.4rem}
 
 /* filtre */
 .suz{position:sticky;top:72px;z-index:14;background:var(--ground);padding:1rem 0 .9rem;border-bottom:1px solid var(--line);margin-bottom:1.75rem}
@@ -54,16 +54,16 @@
 .suz-ara input{flex:1;min-width:0;border:0;background:none;outline:none;font-family:var(--sans);font-size:.9375rem;color:var(--ink)}
 .cip{margin-top:.75rem;display:flex;flex-wrap:wrap;gap:.4rem}
 .cip button{border:1px solid var(--line);background:var(--surface);cursor:pointer;padding:.4rem .75rem;
- font-family:var(--mono);font-size:.625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:.18s}
+ font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--muted);transition:.18s;font-weight:600}
 .cip button:hover{color:var(--ink);border-color:var(--muted)}
 .cip button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
-.sayac{margin-top:.6rem;font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sayac{margin-top:.6rem;font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--muted);font-weight:600}
 
 /* grup başlığı */
 .gbas{margin:2.75rem 0 1.25rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
 .gbas:first-of-type{margin-top:0}
 .gbas h3{font-size:1.25rem;font-weight:500;letter-spacing:-.025em;display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
-.gbas h3 em{font-style:normal;font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.gbas h3 em{font-style:normal;font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--muted);font-weight:600}
 .gbas p{margin-top:.6rem;max-width:68ch;font-size:.875rem;line-height:1.7;color:var(--muted)}
 .gbas[hidden]{display:none}
 
@@ -74,17 +74,17 @@
 .kod>summary::-webkit-details-marker{display:none}
 .kod>summary:hover{background:var(--raise)}
 .kod .ad{display:block;font-size:1rem;line-height:1.35;color:var(--ink)}
-.kod .ing{display:block;margin-top:.3rem;font-family:var(--mono);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.rz{font-family:var(--mono);font-size:.5625rem;letter-spacing:.12em;text-transform:uppercase;
- border:1px solid var(--line);padding:.3rem .5rem;white-space:nowrap;color:var(--muted);align-self:center}
+.kod .ing{display:block;margin-top:.3rem;font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--muted);font-weight:600}
+.rz{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;
+ border:1px solid var(--line);padding:.3rem .5rem;white-space:nowrap;color:var(--muted);align-self:center;font-weight:600}
 .rz.uzak{color:var(--muted)}
 .rz.saha{color:var(--ink);border-color:var(--muted)}
 .rz.yok{color:var(--beacon);border-color:var(--beacon)}
 .kod-ic{padding:0 1.2rem 1.4rem;border-top:1px solid var(--line)}
 .kod-ic .der{margin-top:1.1rem;max-width:66ch;font-size:.9375rem;line-height:1.75}
 .kod-ic .iki{margin-top:1.4rem;display:grid;gap:1.4rem}
-.et{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;color:var(--beacon)}
-.et2{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.et{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--beacon);font-weight:600}
+.et2{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--muted);font-weight:600}
 .kod-ic ul{margin-top:.7rem;display:grid;gap:.5rem}
 .kod-ic ul li{position:relative;padding-left:1.15rem;font-size:.875rem;line-height:1.65;color:var(--ink)}
 .kod-ic ul li::before{content:"";position:absolute;left:0;top:.6em;width:.3rem;height:.3rem;background:var(--muted)}
@@ -308,7 +308,7 @@
   <p class="ara-alt">Yukarı/aşağı ok ile gez, enter ile aç. Her yerde <b>/</b> tuşuyla açılır.</p>
  </div>
 </div>
-<script src="/assets/site.js?v=4c8a974d" defer></script>
+<script src="/assets/site.js?v=01648942" defer></script>
 <script src="/assets/ara.js?v=dd9fbf64" defer></script>
 <script>
 (function(){var b=document.getElementById("burger"),m=document.getElementById("mobmenu");

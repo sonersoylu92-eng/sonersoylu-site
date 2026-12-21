@@ -19,20 +19,20 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter-latin.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/spacegrotesk-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter4-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter4-latinext.woff2">
 
-<link rel="stylesheet" href="/style.css?v=c7cced2f">
-<link rel="stylesheet" href="/kb.css?v=46fed9d9">
+<link rel="stylesheet" href="/style.css?v=5282e70d">
+<link rel="stylesheet" href="/kb.css?v=6094d201">
 <style>
 .vt{--w:min(64rem,calc(100vw - 3rem));width:var(--w);margin:2.25rem 0 0 calc(50% - var(--w)/2)}
 .vt-secim{display:flex;flex-wrap:wrap;gap:.5rem}
 .vt-vaka{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;min-height:3.25rem;padding:.6rem .9rem;background:var(--surface);border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer;text-align:left}
-.vt-vaka small{font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.vt-vaka small{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--muted);font-weight:600}
 .vt-vaka[aria-pressed="true"]{border-color:var(--beacon);box-shadow:inset 0 0 0 1px var(--beacon)}
 .vt-sahne{margin-top:1.25rem;border:1px solid var(--line);background:var(--surface)}
 .vt-ust{padding:1.1rem 1.25rem .9rem;border-bottom:1px solid var(--line)}
-.vt-no{margin:0;font-family:var(--mono);font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--beacon)}
+.vt-no{margin:0;font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--beacon);font-weight:600}
 .kb .vt-ad{margin:.35rem 0 0;font-size:clamp(1.3rem,2.6vw,1.75rem);line-height:1.15;letter-spacing:-.025em;border:0;padding:0}
 .vt-ilerleme{height:3px;background:var(--line);margin-top:.9rem}
 .vt-ilerleme i{display:block;height:100%;background:var(--beacon);transition:width .3s ease}
@@ -42,15 +42,15 @@
 .vt-adimlar button span{font-family:var(--mono);font-size:.6875rem}
 .vt-adimlar button[aria-current="step"]{color:var(--ink);border-color:var(--line);background:var(--raise)}
 .vt-govde{padding:1.25rem}
-.kb .vt-baslik{margin:0 0 .9rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border:0;padding:0}
+.kb .vt-baslik{margin:0 0 .9rem;font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--muted);border:0;padding:0;font-weight:600}
 .vt-baslik:focus{outline:none}
 .vt-buyuk{font-size:1.0625rem;line-height:1.7;color:var(--ink);max-width:46rem}
 .vt-kunye{display:flex;flex-wrap:wrap;gap:1.5rem;margin:1rem 0 0}
-.vt-kunye dt{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.vt-kunye dt{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--muted);font-weight:600}
 .vt-kunye dd{margin:.2rem 0 0;color:var(--ink)}
 .vt-olcum{width:100%;border-collapse:collapse;font-size:.875rem}
 .vt-olcum th,.vt-olcum td{padding:.6rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.vt-olcum thead th{font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.vt-olcum thead th{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--muted);font-weight:400}
 .vt-olcum tbody th{font-weight:500;color:var(--ink)}
 .vt-olcum td:nth-child(2){font-family:var(--mono);color:var(--ink);white-space:nowrap}
 .vt-olcum td:nth-child(3){color:var(--muted)}
@@ -83,12 +83,12 @@
 @media(min-width:44rem){.vt-hipotez{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .vt-hipotez li{padding:.8rem .9rem;background:var(--surface)}
 .vt-hipotez b{color:var(--ink)}
-.vt-hipotez span{margin-left:.5rem;font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;padding:.15rem .4rem;border:1px solid var(--line);color:var(--muted)}
+.vt-hipotez span{margin-left:.5rem;font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;padding:.15rem .4rem;border:1px solid var(--line);color:var(--muted);font-weight:600}
 .vt-h-guclu span{border-color:var(--beacon);color:var(--beacon)}
 .vt-h-elendi b{text-decoration:line-through;text-decoration-color:var(--muted);color:var(--muted)}
 .vt-hipotez p{margin:.35rem 0 0;font-size:.8125rem;color:var(--muted)}
 .vt-ders{margin:0;padding-left:1.25rem;display:grid;gap:.6rem;font-size:1rem;line-height:1.6;color:var(--ink)}
-.vt-tam{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.vt-tam{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;font-weight:600}
 .vt-alt{display:flex;justify-content:space-between;gap:.75rem;padding:1rem 1.25rem;border-top:1px solid var(--line)}
 .vt-alt button{min-height:2.75rem;padding:0 1rem;font:inherit;font-size:.875rem;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
 .vt-alt #vtIleri{background:var(--beacon);border-color:var(--beacon);color:var(--on-beacon,#0b0e11)}
@@ -155,7 +155,7 @@
  </div>
 </footer>
 <script src="/assets/vaka-tekrari.js?v=2fdd68ec" defer></script>
-<script src="/assets/site.js?v=4c8a974d" defer></script>
+<script src="/assets/site.js?v=01648942" defer></script>
 <script src="/assets/ara.js?v=dd9fbf64" defer></script>
 <script>
 document.getElementById('burger').addEventListener('click', function () {

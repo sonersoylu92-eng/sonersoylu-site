@@ -129,7 +129,7 @@
       var a = +el.getAttribute('data-a'), z = +(el.getAttribute('data-z') || 2), on = p >= a && p < z;
       if (on !== el.classList.contains('on')) {
         el.classList.toggle('on', on);
-        if (on && el.hasAttribute('data-coz')) el.querySelectorAll('[data-harf]').forEach(coz);
+        /* v7: harf karıştırma efekti kapalı (Apple dili) */
       }
     });
   }

@@ -22,15 +22,15 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" as="image" href="/assets/saha/sahada-720.webp" fetchpriority="high">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter-latin.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/spacegrotesk-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter4-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter4-latinext.woff2">
 
-<link rel="stylesheet" href="/style.css?v=c7cced2f">
-<link rel="stylesheet" href="/kb.css?v=46fed9d9">
+<link rel="stylesheet" href="/style.css?v=5282e70d">
+<link rel="stylesheet" href="/kb.css?v=6094d201">
 
 <style>
 .hk{--w:min(74rem,calc(100vw - 3rem));max-width:var(--w);margin:0 auto;padding:calc(73px + 1.5rem) 0 4rem}
-.hk-kic{margin:0;font-family:var(--mono);font-size:.6875rem;letter-spacing:.2em;text-transform:uppercase;color:var(--beacon)}
+.hk-kic{margin:0;font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--beacon);font-weight:600}
 .hk-kapak{display:grid;gap:2.5rem;align-items:end;margin-top:1.4rem}
 @media(min-width:56rem){.hk-kapak{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
 .hk h1{margin:.8rem 0 0;font-family:var(--sans);font-weight:600;font-size:clamp(2.6rem,6.4vw,5.4rem);line-height:.95;letter-spacing:-.05em}
@@ -38,15 +38,15 @@
 .hk-lead{margin:1.4rem 0 0;max-width:58ch;font-size:1.0625rem;line-height:1.75;color:var(--muted)}
 .hk-lead b{color:var(--ink);font-weight:500}
 .hk-roller{margin:1.8rem 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
-.hk-roller li{padding:.9rem .9rem 0 0;font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);line-height:1.5}
+.hk-roller li{padding:.9rem .9rem 0 0;font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--ink);line-height:1.5;font-weight:600}
 .hk-roller li small{display:block;margin-top:.3rem;font-family:var(--sans);font-size:.8125rem;letter-spacing:0;text-transform:none;color:var(--muted)}
 .hk-foto{position:relative;margin:0;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
 .hk-foto img{width:100%;height:100%;object-fit:cover}
 .hk-foto::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(180deg,transparent,rgba(8,11,13,.82));pointer-events:none}
-.hk-foto figcaption{position:absolute;left:1rem;right:1rem;bottom:.9rem;z-index:1;display:flex;justify-content:space-between;gap:1rem;font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;color:#e3e8eb}
+.hk-foto figcaption{position:absolute;left:1rem;right:1rem;bottom:.9rem;z-index:1;display:flex;justify-content:space-between;gap:1rem;font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:#e3e8eb;font-weight:600}
 .hk-sayi{margin:3rem 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .hk-sayi div{padding:1.1rem 1.2rem;background:var(--surface)}
-.hk-sayi dt{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hk-sayi dt{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--muted);font-weight:600}
 .hk-sayi dd{margin:.35rem 0 0;font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--ink)}
 .hk-sayi dd small{font-size:.9375rem;color:var(--beacon);letter-spacing:0;margin-left:.15rem}
 .hk .hk-bol{margin-top:5rem;padding:0;border:0}
@@ -58,7 +58,7 @@
 .hk-yol li::before{content:counter(y,decimal-leading-zero);font-family:var(--mono);font-size:.6875rem;color:var(--beacon);letter-spacing:.14em}
 .hk-yol h3{margin:0;font-size:1.375rem;letter-spacing:-.02em;font-weight:600}
 .hk-yol blockquote{margin:0;font-size:.9375rem;line-height:1.65;color:var(--ink)}
-.hk-yol a{margin-top:auto;font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);align-self:flex-start;padding-bottom:.15rem}
+.hk-yol a{margin-top:auto;font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);align-self:flex-start;padding-bottom:.15rem;font-weight:600}
 .hk-yol a:hover{color:var(--beacon);border-color:var(--beacon)}
 .hk-zaman{margin:2rem 0 0;padding:0;list-style:none;position:relative}
 .hk-zaman::before{content:"";position:absolute;left:6.5rem;top:.4rem;bottom:.4rem;width:1px;background:var(--line)}
@@ -75,7 +75,7 @@
 .hk-matris{position:relative;margin:2rem 0 0;overflow-x:auto;border:1px solid var(--line)}
 .hk-matris table{width:100%;border-collapse:collapse;min-width:52rem;font-size:.8125rem}
 .hk-matris th,.hk-matris td{padding:.65rem .7rem;border-bottom:1px solid var(--line);text-align:center}
-.hk-matris thead th{font-family:var(--mono);font-size:.5625rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);vertical-align:bottom;line-height:1.4}
+.hk-matris thead th{font-family:var(--sans);font-size:.8125rem;font-weight:400;letter-spacing:-.01em;text-transform:none;color:var(--muted);vertical-align:bottom;line-height:1.4}
 .hk-matris thead th span{display:block;color:var(--ink);font-size:.625rem}
 .hk-matris tbody th{text-align:left;font-weight:500;color:var(--ink);white-space:nowrap;position:sticky;left:0;background:var(--surface)}
 .hk-matris tbody tr:last-child>*{border-bottom:0}
@@ -87,7 +87,7 @@
 .hk-ucl{margin:2rem 0 0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
 @media(min-width:48rem){.hk-ucl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .hk-ucl>div{padding:1.3rem 1.4rem;background:var(--surface)}
-.hk-ucl h3{margin:0 0 .8rem;font-family:var(--mono);font-size:.6875rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hk-ucl h3{margin:0 0 .8rem;font-family:var(--sans);font-size:.8125rem;font-weight:400;letter-spacing:-.01em;text-transform:none;color:var(--muted)}
 .hk-ucl ul{margin:0;padding:0;list-style:none;display:grid;gap:.55rem}
 .hk-ucl li{font-size:.9375rem;color:var(--ink);line-height:1.45}
 .hk-ucl li span{display:block;font-size:.8125rem;color:var(--muted)}
@@ -181,7 +181,7 @@
  </div>
 </footer>
 
-<script src="/assets/site.js?v=4c8a974d" defer></script>
+<script src="/assets/site.js?v=01648942" defer></script>
 <script src="/assets/ara.js?v=dd9fbf64" defer></script>
 <script>
 document.getElementById('burger').addEventListener('click', function () {

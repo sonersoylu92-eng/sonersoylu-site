@@ -344,7 +344,7 @@ html:has(body.yl-tema){scrollbar-color:#253443 #090F16}
 /* hikâyeyi atla: telefonda uzun sabit kaydırmada sıkışılmasın */
 .yl-atla{position:absolute;z-index:6;right:clamp(1.25rem,3vw,2.5rem);bottom:clamp(1.25rem,4vh,2.25rem);display:inline-flex;align-items:center;gap:.5rem;
   min-height:44px;padding:0 1rem;border-radius:999px;background:rgba(9,15,22,.72);color:#F3F5F7;box-shadow:inset 0 0 0 1px #253443;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 .6875rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 .8125rem/1 var(--sans);letter-spacing:-.01em;text-transform:none;
   transition:background .2s,box-shadow .2s,opacity .3s}
 .yl-atla:hover{box-shadow:inset 0 0 0 1px #B8E986;color:#C6F29C}
 .yl-sahne[data-son] .yl-atla{opacity:0;pointer-events:none}
@@ -354,7 +354,7 @@ html:has(body.yl-tema){scrollbar-color:#253443 #090F16}
 .yl-alt.koyu{background:#090F16;color:#F3F5F7}
 .yl-alt .yl-alt-p,.yl-sahadan-metin .yl-kucuk{color:#A3AFBA}
 .yl-oku{color:#F3F5F7!important;font-family:var(--sans)}
-.yl-etiket-ds{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.25rem;font:500 .75rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#A3AFBA}
+.yl-etiket-ds{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.25rem;font:600 .8125rem/1 var(--sans);letter-spacing:-.01em;text-transform:none;color:#A3AFBA}
 .yl-etiket-ds::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:#B8E986;box-shadow:0 0 0 4px rgba(184,233,134,.12)}
 
 /* platform şeridi: koyu bant, yeşil yalnız ayraçta */
@@ -368,7 +368,7 @@ html:has(body.yl-tema){scrollbar-color:#253443 #090F16}
 .yl-rakam-ic>div:last-child{border-right:0;margin-right:0}
 .yl-rakam-ic b{display:block;font:600 clamp(3.25rem,7.4vw,6.5rem)/.9 var(--serif);letter-spacing:-.045em;color:#F3F5F7;font-variant-numeric:tabular-nums}
 .yl-rakam-ic b small{font-size:.32em;letter-spacing:0;margin-left:.15em;color:#B8E986;font-weight:500}
-.yl-rakam-ic span{display:block;margin-top:1rem;font:500 .75rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#A3AFBA}
+.yl-rakam-ic span{display:block;margin-top:1rem;font:600 .8125rem/1.4 var(--sans);letter-spacing:-.01em;text-transform:none;color:#A3AFBA}
 .yl-rakam-ic p{margin-top:.5rem;font:400 .875rem/1.5 var(--sans);color:#72808E;max-width:22ch}
 .yl-kaynak-not{margin-top:2rem;font:400 .8125rem/1.5 var(--sans);color:#72808E}
 .yl-kaynak-not a{color:#A3AFBA;border-bottom:1px solid #3a4d60}
@@ -391,7 +391,7 @@ html:has(body.yl-tema){scrollbar-color:#253443 #090F16}
 .yl-lab-kart b{font:600 clamp(1.25rem,1.1rem + .4vw,1.5rem)/1.15 var(--serif);letter-spacing:-.02em;color:#F3F5F7}
 .yl-lab-kart p{grid-column:1/-1;font:400 .9375rem/1.5 var(--sans);color:#A3AFBA}
 .yl-lab-kart i{font-style:normal;font:500 .6875rem/1 var(--mono);letter-spacing:.12em;color:#8593A0;align-self:start;padding-top:.35rem;white-space:nowrap}
-.yl-lab-kart .git{grid-column:1/-1;font:500 .6875rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8CC7D9;margin-top:.25rem}
+.yl-lab-kart .git{grid-column:1/-1;font:600 .8125rem/1 var(--sans);letter-spacing:-.01em;text-transform:none;color:#8CC7D9;margin-top:.25rem}
 .yl-lab-kart:hover .git{color:#C6F29C}
 
 /* galeri: asimetrik editoryal ızgara */
@@ -491,3 +491,100 @@ html:has(body.yl-tema){scrollbar-color:#253443 #090F16}
  .yl [data-gor],.yl [data-coz],.yl-panel .yl-panel-ic > *,.yl-alt [data-gor]{transition:none!important;transform:none!important}
  .yl-kolaj figure{clip-path:none!important}
 }
+
+/* =====================================================================
+   v7 APPLE LANSMAN DİLİ — ana sayfa. Her bölüm bir "karo": ortalanmış kısa üst başlık (yeşil),
+   büyük başlık (600, sıkı aralık), tek cümle, hap düğme + "›" bağlantı. Büyük harf, harf karıştırma,
+   arka plan dev yazı, ışıma ve kenarlık yok; bölümler yüzey tonu değişimiyle ayrılır.
+   ===================================================================== */
+.yl-tema{--yl-yazi:var(--sans);--yl-ease:cubic-bezier(.28,.11,.32,1)}
+.yl *,.yl-alt *{text-transform:none!important}
+.yl .yl-dev,.yl-alt .yl-dev{font-family:var(--sans)!important;font-weight:600!important;font-stretch:100%!important;letter-spacing:-.025em!important;line-height:1.07!important}
+.yl .yl-dev .sonuk,.yl-alt .yl-dev .sonuk{color:#72808E}
+.yl-dev-arka{display:none}
+/* sahne başlıkları 56 → 40 → 34 */
+.yl-a-baslik .yl-dev,.yl .yl-hizmet .yl-dev,.yl .yl-son .yl-dev,.yl .yl-hava-baslik .yl-dev{font-size:56px!important}
+.yl .yl-panel .yl-dev{font-size:40px!important}
+.yl-alt .yl-dev,.yl-alt.koyu .yl-dev,.yl-alt .yl-dev[data-yakin]{font-size:48px!important;line-height:1.08!important}
+@media (max-width:1068px){.yl-a-baslik .yl-dev,.yl .yl-hizmet .yl-dev,.yl .yl-son .yl-dev,.yl .yl-hava-baslik .yl-dev{font-size:40px!important}.yl-alt .yl-dev,.yl-alt.koyu .yl-dev,.yl-alt .yl-dev[data-yakin]{font-size:40px!important}.yl .yl-panel .yl-dev{font-size:32px!important}}
+@media (max-width:640px){.yl-a-baslik .yl-dev,.yl .yl-hizmet .yl-dev,.yl .yl-son .yl-dev,.yl .yl-hava-baslik .yl-dev,.yl-alt .yl-dev,.yl-alt.koyu .yl-dev,.yl-alt .yl-dev[data-yakin]{font-size:34px!important}.yl .yl-panel .yl-dev{font-size:28px!important}}
+@media (max-width:419px){.yl-a-baslik .yl-dev,.yl .yl-son .yl-dev,.yl-alt .yl-dev,.yl-alt.koyu .yl-dev{font-size:30px!important}}
+.yl .yl-kucuk,.yl-alt .yl-kucuk,.yl-alt .yl-alt-p{font-family:var(--sans);font-size:21px!important;line-height:1.38;letter-spacing:-.012em;color:#A3AFBA}
+@media (max-width:640px){.yl .yl-kucuk,.yl-alt .yl-kucuk,.yl-alt .yl-alt-p{font-size:19px!important}}
+/* üst başlık (Apple'ın ürün adı satırı) */
+.yl-etiket-ds,.yl-alt .yl-etiket-ds{font:600 19px/1.2 var(--sans)!important;letter-spacing:-.012em!important;color:#B8E986;margin:0 0 10px!important}
+.yl-etiket-ds::before{display:none}
+.yl .yl-etiket,.yl-alt .yl-etiket{font:600 17px/1.2 var(--sans)!important;letter-spacing:-.011em!important;color:#B8E986}
+/* düğmeler: yeşil dolu hap + çerçeveli hap */
+.yl .yl-dugme.dolu,.yl-alt .yl-dugme.dolu,.yl .yl-dugme.mavi,.yl-alt .yl-dugme.mavi,.kp .kp-dugme:not(.kp-ikincil){background:#B8E986!important;color:#090F16!important;border:0!important}
+.yl .yl-dugme.dolu:hover,.yl-alt .yl-dugme.dolu:hover,.yl .yl-dugme.mavi:hover,.yl-alt .yl-dugme.mavi:hover,.kp .kp-dugme:not(.kp-ikincil):hover{background:#C6F29C!important;transform:none}
+.yl .yl-dugme.cizgi,.yl-alt .yl-dugme.cizgi,.kp .kp-ikincil{background:transparent!important;color:#B8E986!important;border:1px solid #B8E986!important}
+/* metin bağlantıları: yeşil, "›" ile */
+.yl-h a,.yl-adim a,.yl-son-baglar a,.yl-son .yl-posta a{font-family:var(--sans)!important;font-size:17px!important;font-weight:400!important;letter-spacing:-.011em!important;color:#B8E986!important;border-bottom:0!important}
+.yl-h a:hover,.yl-adim a:hover,.yl-son-baglar a:hover{text-decoration:underline;text-underline-offset:.18em}
+.yl-h h3,.yl-adim h3,.yl-kaynaklar h3{font-family:var(--sans)!important;font-weight:600!important;font-stretch:100%!important;font-size:21px!important;letter-spacing:-.012em!important;line-height:1.19}
+.yl-h p,.yl-adim p{font-size:17px;line-height:1.47;color:#A3AFBA}
+.yl-adim-no{font:600 14px/1 var(--sans)!important;letter-spacing:-.006em!important;color:#B8E986}
+.yl-panel{border-radius:18px!important;box-shadow:none!important;background:rgba(18,28,39,.92)!important;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.yl-not span{font:600 14px/1.2 var(--sans)!important;letter-spacing:-.006em!important}
+.yl-not b{font-family:var(--sans)!important;font-weight:600!important;letter-spacing:-.03em}
+.yl .yl-hud,.yl-hiz,.yl-halka{font-family:var(--sans)!important;font-size:12px!important;font-weight:600!important;letter-spacing:0!important}
+.yl-sekme{font:600 13px/1 var(--sans)!important;letter-spacing:0!important;border-radius:var(--ap-pill) 0 0 var(--ap-pill)!important}
+.yl-atla{font:400 14px/1 var(--sans)!important;letter-spacing:-.006em!important;box-shadow:none!important;border:1px solid rgba(255,255,255,.14)}
+.yl-son::before{display:none}
+.yl-son{background:#090F16!important}
+.yl-gece{box-shadow:none!important}
+.yl-yan-svg{filter:drop-shadow(3px 5px 30px rgba(0,0,0,.22))}
+
+/* karolar: tam genişlik, köşesiz, kenarlıksız; ayrım ton değişimi */
+.yl-alt{padding-top:120px!important;padding-bottom:120px!important}
+@media (max-width:734px){.yl-alt{padding-top:72px!important;padding-bottom:72px!important}}
+.yl-alt-ic{max-width:980px}
+.yl-rakam .yl-alt-ic,.yl-alt.koyu .yl-alt-ic{text-align:center}
+.yl-alt .yl-alt-ic > .yl-etiket-ds,.yl-alt .yl-alt-ic > h2{text-align:center;margin-left:auto;margin-right:auto}
+/* platform şeridi: kayan bant değil, sakin bir satır */
+.yl-serit{background:#0D151E!important;border:0!important;padding:28px 0!important;overflow:hidden}
+.yl-serit-ic{animation:none!important;transform:none!important;justify-content:center;flex-wrap:wrap;width:auto!important;gap:8px 28px!important}
+.yl-serit-ic[aria-hidden="true"],.yl-serit-ic li[aria-hidden="true"]{display:none!important}
+.yl-serit-ic li{font:600 21px/1.2 var(--sans)!important;letter-spacing:-.012em!important;color:#A3AFBA!important}
+.yl-serit-ik{display:none!important}
+/* rakamlar: Apple teknik özellik karosu */
+.yl-rakam-ic{border-top:0!important;gap:48px 24px!important;margin-top:56px!important}
+.yl-rakam-ic>div{border:0!important;margin:0!important;padding:0!important;text-align:center}
+.yl-rakam-ic b{font:600 clamp(48px,6.4vw,80px)/1 var(--sans)!important;letter-spacing:-.035em!important}
+.yl-rakam-ic b small{font-size:.34em;font-weight:600;color:#B8E986;margin-left:.08em}
+.yl-rakam-ic span{font:600 17px/1.3 var(--sans)!important;letter-spacing:-.011em!important;color:#F3F5F7!important;margin-top:12px!important}
+.yl-alt .yl-rakam-ic p{font-size:14px!important;color:#A3AFBA!important;margin:6px auto 0!important;max-width:24ch}
+.yl-kaynak-not{text-align:center;font-size:12px!important;color:#72808E}
+.yl-kaynak-not a{border:0!important;color:#B8E986!important}
+@media (max-width:760px){.yl-rakam-ic>div:nth-child(n+3){border-top:0!important;padding-top:0!important;margin-top:0!important}}
+/* laboratuvar: Apple bento kartları */
+.yl-lab-bas{flex-direction:column;align-items:center;text-align:center;gap:16px}
+.yl-lab-bas .yl-alt-p{max-width:40ch;margin:0 auto}
+.yl-lab{gap:20px!important;margin-top:56px!important}
+.yl-lab-kat>h3{font:600 21px/1.2 var(--sans)!important;letter-spacing:-.012em!important;color:#F3F5F7!important;border:0!important;padding:0 4px 4px!important}
+.yl-lab-kat>h3 small{font-size:14px!important;font-weight:400;color:#72808E}
+.yl-lab-kart{border-radius:18px!important;background:#121C27!important;box-shadow:none!important;padding:28px!important;transition:transform .2s var(--ap-ease),background-color .2s!important}
+.yl-lab-kart::before{display:none!important}
+.yl-lab-kart:hover,.yl-lab-kart:focus-visible{transform:none!important;background:#172330!important;box-shadow:none!important}
+.yl-lab-kart:active{transform:scale(.98)!important}
+.yl-lab-kart b{font:600 21px/1.19 var(--sans)!important;letter-spacing:-.012em!important}
+.yl-lab-kart p{font-size:17px!important;line-height:1.47!important;color:#A3AFBA!important}
+.yl-lab-kart .git{font:400 17px/1.2 var(--sans)!important;letter-spacing:-.011em!important;color:#B8E986!important}
+/* galeri: düz köşeli değil, 18 px; yazı resmin altında, gradyansız */
+.yl-kolaj figure{border-radius:18px!important;overflow:visible!important;background:transparent!important}
+.yl-kolaj figure::after{display:none!important}
+.yl-kolaj picture,.yl-kolaj img{border-radius:18px}
+.yl-kolaj figcaption{font:400 14px/1.4 var(--sans)!important;letter-spacing:-.006em!important;color:#F3F5F7!important;text-shadow:0 1px 12px rgba(0,0,0,.55)!important}
+.yl-sahadan-metin{flex-direction:column;align-items:center;text-align:center}
+/* kariyer: sakin zaman çizelgesi */
+.yl-liste::after{box-shadow:none!important}
+.yl-liste li.aktif::before{box-shadow:none!important}
+.yl-liste time{font:400 17px/1.4 var(--sans)!important;font-variant-numeric:tabular-nums}
+.yl-liste b{font:600 21px/1.2 var(--sans)!important;letter-spacing:-.012em!important}
+.yl-liste span{font-size:17px!important}
+#kariyer .yl-alt-ic{text-align:left}
+#kariyer .yl-etiket-ds,#kariyer h2{text-align:left!important;margin-left:0!important}
+.yl .yl-hizmet .yl-dev{font-size:40px!important}
+@media (max-width:1068px){.yl .yl-hizmet .yl-dev{font-size:32px!important}}
+@media (max-width:640px){.yl .yl-hizmet .yl-dev{font-size:28px!important}}

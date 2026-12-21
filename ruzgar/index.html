@@ -16,18 +16,18 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/spacegrotesk-latin.woff2">
-<link rel="stylesheet" href="/style.css?v=c7cced2f">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter4-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter4-latinext.woff2">
+<link rel="stylesheet" href="/style.css?v=5282e70d">
 <style>
 
 .g-hero{padding:4rem 0 2rem}
 .g-hero h1{font-size:2.25rem;line-height:1.06;margin-top:1.5rem;max-width:15ch}
-.g-back{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);transition:color .2s}
+.g-back{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--sans);font-size:.8125rem;text-transform:none;letter-spacing:-.01em;color:var(--muted);transition:color .2s;font-weight:600}
 .g-back:hover{color:var(--ink)}
 .lede{margin-top:1.75rem}
 .gsec{border-top:1px solid var(--line);padding:4rem 0}
 .ghead{display:flex;flex-direction:column;gap:.5rem;margin-bottom:2rem}
-.ghead .k{font-family:var(--mono);font-size:.6875rem;letter-spacing:.18em;text-transform:uppercase;color:var(--beacon)}
+.ghead .k{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--beacon);font-weight:600}
 .ghead p.ac{margin-top:.75rem;max-width:66ch;font-size:.9375rem;line-height:1.75;color:var(--muted)}
 
 .harita{margin:2rem 0 0;border:1px solid var(--line);background:var(--surface);position:relative}
@@ -54,19 +54,19 @@
  font-family:var(--sans);font-size:.875rem;color:var(--muted);transition:.18s}
 .sahalar button:hover{color:var(--ink);border-color:var(--muted)}
 .sahalar button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
-.sahalar button small{display:block;margin-top:.15rem;font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sahalar button small{display:block;margin-top:.15rem;font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--muted);font-weight:600}
 .sahalar button[aria-pressed=true] small{color:inherit;opacity:.75}
 
 .simdi{margin-top:2rem;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shade)}
 .simdi-ust{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:space-between;align-items:baseline;
- padding:.9rem 1.1rem;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.625rem;
- letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+ padding:.9rem 1.1rem;border-bottom:1px solid var(--line);font-family:var(--sans);font-size:.8125rem;
+ letter-spacing:-.01em;text-transform:none;color:var(--muted);font-weight:600}
 .simdi-ust b{color:var(--ink);font-weight:400}
 .simdi-gov{display:grid;gap:1px;background:var(--line)}
 .hucre{background:var(--surface);padding:1.4rem 1.2rem}
 .hucre .v{font-family:var(--mono);font-size:1.75rem;letter-spacing:-.03em;color:var(--ink);line-height:1}
 .hucre .v small{font-size:.875rem;color:var(--muted);letter-spacing:0}
-.hucre .n{margin-top:.5rem;font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hucre .n{margin-top:.5rem;font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--muted);font-weight:600}
 .hucre .x{margin-top:.55rem;font-size:.8125rem;line-height:1.5;color:var(--muted)}
 .pusula{display:flex;align-items:center;gap:1rem}
 .pusula svg{flex:none}
@@ -78,20 +78,20 @@
 .tkart{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:1.5rem}
 .tkart>div{background:var(--surface);padding:1.5rem 1.4rem}
 .tkart h2{font-size:1.125rem;font-weight:500;letter-spacing:-.02em;display:flex;align-items:baseline;gap:.6rem}
-.tkart h2 span{font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tkart h2 span{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--muted);font-weight:600}
 .tkart .guc{margin-top:1.1rem;font-family:var(--mono);font-size:2.25rem;letter-spacing:-.04em;line-height:1;color:var(--ink)}
 .tkart .guc small{font-size:.9375rem;color:var(--muted);letter-spacing:0}
 .cubuk{margin-top:1rem;height:6px;background:var(--raise);position:relative;overflow:hidden}
 .cubuk i{position:absolute;inset:0 auto 0 0;background:var(--beacon);width:0;transition:width .6s cubic-bezier(.16,1,.3,1)}
-.tkart .dr{margin-top:.9rem;display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.625rem;
- letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tkart .dr{margin-top:.9rem;display:inline-flex;align-items:center;gap:.5rem;font-family:var(--sans);font-size:.8125rem;
+ letter-spacing:-.01em;text-transform:none;color:var(--muted);font-weight:600}
 .tkart .dr i{width:.4rem;height:.4rem;background:var(--muted);flex:none;font-style:normal}
 .tkart .dr.uretim i{background:var(--beacon)}
 .tkart .not{margin-top:1rem;font-size:.8125rem;line-height:1.6;color:var(--muted)}
 
 .grafik{margin-top:1.5rem;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shade)}
 .grafik-ust{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;align-items:center;padding:.8rem 1rem;border-bottom:1px solid var(--line)}
-.gk{display:flex;gap:1rem;font-family:var(--mono);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.gk{display:flex;gap:1rem;font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--muted);font-weight:600}
 .gk span{display:inline-flex;align-items:center;gap:.4rem}
 .gk i{width:.75rem;height:2px;flex:none}
 .grafik-gov{padding:1rem .6rem .4rem;overflow-x:auto}
@@ -107,7 +107,7 @@
 .ozet{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:1.5rem}
 .ozet>div{background:var(--surface);padding:1.15rem 1.2rem}
 .ozet .v{font-family:var(--mono);font-size:1.25rem;color:var(--ink)}
-.ozet .n{margin-top:.4rem;font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ozet .n{margin-top:.4rem;font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;color:var(--muted);font-weight:600}
 
 .uyari{border-left:2px solid var(--uyari);padding:.1rem 0 .1rem 1.1rem;margin-top:2rem}
 .uyari p{max-width:66ch;font-size:.9375rem;line-height:1.75;color:var(--muted)}
@@ -395,7 +395,7 @@ table.egri thead th{font-size:.625rem;letter-spacing:.12em;text-transform:upperc
   }).catch(function(){}); }, i*120); });
 })();
 </script>
-<script src="/assets/site.js?v=4c8a974d" defer></script>
+<script src="/assets/site.js?v=01648942" defer></script>
 <script src="/assets/ara.js?v=dd9fbf64" defer></script>
 <script>
 (function(){var b=document.getElementById("burger"),m=document.getElementById("mobmenu");

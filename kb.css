@@ -11,8 +11,8 @@
 
 /* ---- üst gezinme ---- */
 .kb-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;
-  padding:2rem 0 0;font-family:var(--mono);font-size:.6875rem;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  padding:2rem 0 0;font-family:var(--sans);font-size:.8125rem;
+  letter-spacing:-.01em;text-transform:none;color:var(--muted);font-weight:600}
 .kb-crumb a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
 .kb-crumb a:hover{color:var(--ink);border-bottom-color:var(--line)}
 .kb-crumb span[aria-current]{color:var(--ink)}
@@ -21,20 +21,20 @@
 /* ---- başlık bloğu ---- */
 .kb h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3rem);line-height:1.08;
   letter-spacing:-.02em;margin:1.75rem 0 0;max-width:20ch}
-.kb-kicker{font-family:var(--mono);font-size:.6875rem;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--beacon);margin:2rem 0 0}
+.kb-kicker{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+  text-transform:none;color:var(--beacon);margin:2rem 0 0;font-weight:600}
 .kb-lead{font-size:1.0625rem;line-height:1.75;color:var(--muted);
   margin:1.5rem 0 0;max-width:64ch}
 .kb-meta{margin:1.75rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;
-  font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--muted)}
+  font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+  text-transform:none;color:var(--muted);font-weight:600}
 
 /* ---- gövde tipografisi ---- */
 .kb h2{font-family:var(--serif);font-size:1.625rem;line-height:1.2;letter-spacing:-.015em;
   margin:3.5rem 0 0;padding-top:2rem;border-top:1px solid var(--line)}
 .kb h3{font-size:1.125rem;line-height:1.35;margin:2.25rem 0 0;letter-spacing:-.01em}
-.kb h4{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);margin:1.75rem 0 0}
+.kb h4{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;text-transform:none;
+  color:var(--muted);margin:1.75rem 0 0;font-weight:600}
 .kb p{margin:1rem 0 0;line-height:1.75;max-width:68ch}
 .kb ul,.kb ol{margin:1rem 0 0;padding-left:1.25rem;max-width:68ch}
 .kb li{margin:.5rem 0;line-height:1.7}
@@ -51,16 +51,16 @@
   background:var(--surface);border:1px solid var(--line)}
 .kb th,.kb td{border:1px solid var(--line);padding:.7rem .85rem;text-align:left;
   vertical-align:top;line-height:1.55}
-.kb th{background:var(--raise);font-family:var(--mono);font-size:.6875rem;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;white-space:nowrap}
+.kb th{background:var(--raise);font-family:var(--sans);font-size:.8125rem;
+  letter-spacing:-.01em;text-transform:none;color:var(--muted);font-weight:500;white-space:nowrap}
 .kb tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--raise) 35%,transparent)}
 .kb td strong{color:var(--ink)}
 
 /* ---- saha notu / uyarı kutusu ---- */
 .kb-note{margin:2.5rem 0 0;padding:1.4rem 1.5rem;background:var(--surface);
   border:1px solid var(--line);border-left:3px solid var(--beacon);box-shadow:var(--shade)}
-.kb-note>p:first-child{margin-top:0;font-family:var(--mono);font-size:.6875rem;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--beacon)}
+.kb-note>p:first-child{margin-top:0;font-family:var(--sans);font-size:.8125rem;
+  letter-spacing:-.01em;text-transform:none;color:var(--beacon);font-weight:600}
 .kb-note h3{margin-top:0}
 
 .kb-callout{margin:2rem 0 0;padding:1.2rem 1.4rem;background:var(--raise);
@@ -79,16 +79,16 @@
 .kb-calc{margin:2rem 0 0;padding:1.6rem;background:var(--surface);
   border:1px solid var(--line);box-shadow:var(--shade)}
 .kb-field{display:grid;gap:.4rem;margin:0 0 1.1rem}
-.kb-field label{font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--muted)}
+.kb-field label{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+  text-transform:none;color:var(--muted);font-weight:600}
 .kb-field input,.kb-field select{width:100%;padding:.7rem .8rem;font-family:var(--sans);
   font-size:1rem;color:var(--ink);background:var(--ground);
   border:1px solid var(--line);border-radius:3px}
 .kb-field input:focus,.kb-field select:focus{outline:2px solid var(--beacon);outline-offset:1px}
 .kb-field small{display:block;font-size:.75rem;color:var(--muted)}
 .kb-out{margin:1.4rem 0 0;padding:1.2rem 1.3rem;background:var(--raise);border:1px solid var(--line)}
-.kb-out .k{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--muted)}
+.kb-out .k{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+  text-transform:none;color:var(--muted);font-weight:600}
 .kb-out .v{font-family:var(--mono);font-size:1.75rem;letter-spacing:-.02em;
   color:var(--ink);margin:.3rem 0 0;line-height:1.1}
 .kb-out .sub{font-size:.8125rem;color:var(--muted);margin:.6rem 0 0;line-height:1.6}
@@ -101,15 +101,15 @@
 .kb-card{display:block;background:var(--surface);padding:1.3rem 1.4rem;
   text-decoration:none;border:0;transition:background .18s;cursor:pointer}
 .kb-card:hover{background:var(--raise);border:0}
-.kb-card .n{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--beacon)}
+.kb-card .n{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+  text-transform:none;color:var(--beacon);font-weight:600}
 .kb-card .t{display:block;font-size:1.0625rem;line-height:1.3;color:var(--ink);margin:.45rem 0 0;letter-spacing:-.01em}
 .kb-card .d{display:block;font-size:.875rem;line-height:1.65;color:var(--muted);margin:.5rem 0 0}
 
 /* ---- ilgili bağlantılar ---- */
 .kb-rel{margin:4rem 0 0;padding-top:2rem;border-top:1px solid var(--line)}
-.kb-rel p.k{font-family:var(--mono);font-size:.6875rem;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--muted);margin:0}
+.kb-rel p.k{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+  text-transform:none;color:var(--muted);margin:0;font-weight:600}
 .kb-rel ul{list-style:none;padding:0;margin:1rem 0 0}
 .kb-rel li{margin:0;border-bottom:1px solid var(--line)}
 .kb-rel li a{display:block;padding:.8rem 0;border:0;font-size:.9375rem;transition:padding-left .18s,color .18s}
@@ -118,8 +118,8 @@
 /* ---- yazar künyesi ---- */
 .kb-author{margin:3rem 0 0;padding:1.3rem 1.4rem;background:var(--raise);border:1px solid var(--line)}
 .kb-author .who{display:block;font-size:.9375rem;color:var(--ink)}
-.kb-author .role{display:block;font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--muted);margin:.3rem 0 0}
+.kb-author .role{display:block;font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+  text-transform:none;color:var(--muted);margin:.3rem 0 0;font-weight:600}
 
 /* ---- erişilebilirlik ---- */
 .kb :focus-visible{outline:2px solid var(--beacon);outline-offset:2px}

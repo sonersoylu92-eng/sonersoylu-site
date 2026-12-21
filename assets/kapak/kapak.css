@@ -16,7 +16,7 @@
 .kp-durak.kp-on>:nth-child(2){transition-delay:.06s}.kp-durak.kp-on>:nth-child(3){transition-delay:.12s}
 .kp-durak.kp-on>:nth-child(4){transition-delay:.18s}.kp-durak.kp-on>:nth-child(5){transition-delay:.24s}
 
-.kp-ust,.kp-no{margin:0;display:flex;align-items:center;gap:.7rem;font:500 .72rem/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.86)}
+.kp-ust,.kp-no{margin:0;display:flex;align-items:center;gap:.7rem;font:600 .8125rem/1 var(--sans);letter-spacing:-.01em;text-transform:none;color:rgba(255,255,255,.86)}
 .kp-no::before{content:"";width:1.6rem;height:1px;background:currentColor}
 .kp-manset{margin:0;font:300 clamp(3rem,8.4vw,7.6rem)/.92 var(--sans);letter-spacing:-.065em;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.25)}
 .kp .kp-b{margin:0;font:300 clamp(2.6rem,6.6vw,6rem)/.95 var(--sans);letter-spacing:-.06em;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.25)}
@@ -24,7 +24,7 @@
 .kp-p{margin:0;max-width:34ch;font:400 clamp(.98rem,1.3vw,1.12rem)/1.6 var(--sans);color:rgba(255,255,255,.9);text-shadow:0 1px 14px rgba(0,0,0,.35)}
 .kp-veri{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.9rem 1.6rem;margin:.4rem 0 0;padding:1rem 0 0;border-top:1px solid rgba(255,255,255,.3)}
 .kp-veri div{display:flex;flex-direction:column-reverse;gap:.3rem}
-.kp-veri dt{font:500 .62rem/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.kp-veri dt{font:600 .8125rem/1.3 var(--sans);letter-spacing:-.01em;text-transform:none;color:rgba(255,255,255,.7)}
 .kp-veri dd{margin:0;font:400 1.05rem/1.2 var(--sans);letter-spacing:-.01em;color:#fff}
 .kp-dugmeler{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.4rem}
 .kp .kp-dugme{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.5rem;border-radius:999px;background:#fff;color:#14202a;
@@ -85,3 +85,16 @@ html:not(.kp-js) .kp-yukle,.kp-hazir .kp-yukle,html.kp-duz .kp-yukle{opacity:0}
 .kp .kp-dugmeler{gap:12px}
 .kp .kp-dugme:not(.kp-ikincil){padding-inline:1.5rem;box-shadow:0 10px 30px -12px rgba(184,233,134,.55)}
 .ana #kapak.kp{padding:0}
+
+/* v7 Apple lansman kapağı: yeşil ürün adı, 56 px başlık, 21 px açıklama, hap düğmeler */
+.kp-ust{font:600 19px/1.2 var(--sans)!important;letter-spacing:-.012em!important;text-transform:none!important;color:#B8E986!important}
+.kp-manset,.kp .kp-b{font-family:var(--sans)!important;font-weight:600!important;letter-spacing:-.03em!important;font-size:56px!important;line-height:1.05!important}
+@media (max-width:1068px){.kp-manset,.kp .kp-b{font-size:44px!important}}
+@media (max-width:640px){.kp-manset,.kp .kp-b{font-size:36px!important}}
+.kp-alt{font:600 17px/1.3 var(--sans)!important;letter-spacing:-.011em!important;text-transform:none!important}
+.kp-ozet{font:400 21px/1.38 var(--sans)!important;letter-spacing:-.012em;max-width:30ch}
+@media (max-width:640px){.kp-ozet{font-size:17px!important}}
+.kp-no,.kp-veri dt{font-family:var(--sans)!important;letter-spacing:0!important;text-transform:none!important;font-size:13px!important;font-weight:600!important}
+.kp-veri dd{font-family:var(--sans)!important;font-weight:600!important;letter-spacing:-.02em!important}
+.kp-etiket{font-family:var(--sans)!important;letter-spacing:0!important;text-transform:none!important;border-radius:var(--ap-r-sm);border-left:0!important;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.kp .kp-dugme{transform:none}

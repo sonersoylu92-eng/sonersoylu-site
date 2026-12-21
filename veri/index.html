@@ -17,8 +17,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/spacegrotesk-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter-latinext.woff2">
-<link rel="stylesheet" href="/style.css?v=c7cced2f">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter4-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter4-latinext.woff2"><link rel="stylesheet" href="/style.css?v=5282e70d">
 <style>
 
 .veri-kilit{max-width:26rem}
@@ -28,8 +27,8 @@
 .veri-kilit input:focus-visible{outline:2px solid var(--beacon);outline-offset:2px}
 .veri-arac{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:2.5rem}
 .veri-arac button{padding:.5rem .9rem;border:1px solid var(--line);background:transparent;
- color:var(--muted);font-family:var(--mono);font-size:.6875rem;letter-spacing:.16em;
- text-transform:uppercase;cursor:pointer;transition:color .2s,border-color .2s}
+ color:var(--muted);font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+ text-transform:none;cursor:pointer;transition:color .2s,border-color .2s;font-weight:600}
 .veri-arac button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
 .kutular{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);
  grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));margin-bottom:3rem}
@@ -37,8 +36,8 @@
 .kutular b{display:block;font-family:var(--serif);font-weight:400;
  font-variation-settings:"opsz" 60;font-size:clamp(1.75rem,1.3rem + 1.6vw,2.75rem);
  line-height:1;letter-spacing:-.02em}
-.kutular span{display:block;margin-top:.5rem;font-family:var(--mono);font-size:.625rem;
- letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.kutular span{display:block;margin-top:.5rem;font-family:var(--sans);font-size:.8125rem;
+ letter-spacing:-.01em;text-transform:none;color:var(--muted);font-weight:600}
 .veri-blok{margin-bottom:3rem}
 .veri-blok h2{font-family:var(--sans);font-weight:500;font-variation-settings:normal;
  font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
@@ -53,8 +52,8 @@
 .gunluk{display:flex;align-items:flex-end;gap:2px;height:5rem;border-bottom:1px solid var(--line)}
 .gunluk i{flex:1;background:var(--beacon);opacity:.65;min-height:1px}
 .gunluk i:hover{opacity:1}
-.veri-not{font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;
- text-transform:uppercase;color:var(--muted)}
+.veri-not{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+ text-transform:none;color:var(--muted);font-weight:600}
 
 </style>
 
@@ -131,7 +130,7 @@
   <p class="ara-alt">Yukarı/aşağı ok ile gez, enter ile aç. Her yerde <b>/</b> tuşuyla açılır.</p>
  </div>
 </div>
-<script src="/assets/site.js?v=4c8a974d" defer></script>
+<script src="/assets/site.js?v=01648942" defer></script>
 <script src="/assets/ara.js?v=dd9fbf64" defer></script>
 <script>
 (function(){var b=document.getElementById("burger"),m=document.getElementById("mobmenu");

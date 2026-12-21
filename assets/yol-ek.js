@@ -29,68 +29,25 @@
     var az = ctx.conditions.az, masa = ctx.conditions.masa;
     if (az) return;
 
-    /* 1 — başlık harfleri maskeden yükselir (sayfa sırasıyla, yukarıdan aşağı) */
+    /* v7 Apple dili: başlık bütün olarak yumuşakça yükselir (harf harf animasyon yok) */
     gsap.utils.toArray('[data-yazi]').forEach(function (el) {
-      var s = SplitText.create(el, { type: 'lines, words, chars', mask: 'lines', linesClass: 'yl-satir' });
-      el._split = s;
-      gsap.from(s.chars, { yPercent: 110, duration: .9, ease: 'expo.out', stagger: .018,
-        scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
+      gsap.from(el, { y: 24, opacity: 0, duration: .8, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
     });
 
-    /* 2 — kaydır, yazı belirsin: paragraf kelime kelime aydınlanır (kaydırmaya bağlı) */
+    /* kaydırdıkça paragraf griden beyaza aydınlanır (Apple ürün sayfalarındaki okuma efekti) */
     gsap.utils.toArray('[data-oku]').forEach(function (el) {
       var s = SplitText.create(el, { type: 'words' });
-      gsap.fromTo(s.words, { opacity: .14 }, { opacity: 1, ease: 'none', stagger: .1,
-        scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 48%', scrub: true } });
+      gsap.fromTo(s.words, { opacity: .22 }, { opacity: 1, ease: 'none', stagger: .1,
+        scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 50%', scrub: true } });
     });
 
-    /* 3 — kareler kırpma maskesinden açılır (v6: paralaks kaldırıldı; brief "gereksiz paralaks yok") */
-    gsap.utils.toArray('.yl-kolaj figure').forEach(function (f) {
-      gsap.fromTo(f, { clipPath: 'inset(8% 6% 8% 6% round 12px)' },
-        { clipPath: 'inset(0% 0% 0% 0% round 12px)', ease: 'expo.out', duration: 1.1,
-          scrollTrigger: { trigger: f, start: 'top 90%', once: true } });
+    /* görseller hafif büyükten yerine oturur */
+    gsap.utils.toArray('.yl-kolaj figure img').forEach(function (f) {
+      gsap.fromTo(f, { scale: 1.06, opacity: .4 }, { scale: 1, opacity: 1, ease: 'power2.out', duration: .7,
+        scrollTrigger: { trigger: f, start: 'top 92%', once: true } });
     });
-
-    if (!masa) return;
-
-    /* 4 — mıknatıslı düğmeler (gsap.quickTo: sık güncellenen değerler için tek tween) */
-    gsap.utils.toArray('[data-miknatis]').forEach(function (b) {
-      var xTo = gsap.quickTo(b, 'x', { duration: .5, ease: 'power3' }), yTo = gsap.quickTo(b, 'y', { duration: .5, ease: 'power3' });
-      function git(e) { var r = b.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .32); yTo((e.clientY - r.top - r.height / 2) * .4); }
-      function don() { xTo(0); yTo(0); }
-      b.addEventListener('pointermove', git); b.addEventListener('pointerleave', don);
-      ctx.add(function () { b.removeEventListener('pointermove', git); b.removeEventListener('pointerleave', don); gsap.set(b, { x: 0, y: 0 }); });
-    });
-
-    /* 5 — imlece yaklaşan harfler kalınlaşır ve genişler (Archivo'nun ağırlık ve genişlik eksenleri) */
-    gsap.utils.toArray('[data-yakin]').forEach(function (el) {
-      var harfler = el._split ? el._split.chars : SplitText.create(el, { type: 'chars' }).chars;
-      var R = 170, imlec = { x: -9999, y: -9999 }, seviye = harfler.map(function () { return 0; }), raf = 0;
-      function ciz() {
-        raf = 0; var hareket = false;
-        harfler.forEach(function (h, i) {
-          var r = h.getBoundingClientRect(), dx = imlec.x - (r.left + r.width / 2), dy = imlec.y - (r.top + r.height / 2);
-          var d = Math.sqrt(dx * dx + dy * dy), hedef = d >= R ? 0 : 1 - d / R;
-          seviye[i] += (hedef - seviye[i]) * .2;
-          if (Math.abs(hedef - seviye[i]) > .002) hareket = true;
-          var k = seviye[i];
-          h.style.fontVariationSettings = "'wght' " + Math.round(500 + 200 * k);
-        });
-        if (hareket) raf = requestAnimationFrame(ciz);
-      }
-      function iz(e) { imlec.x = e.clientX; imlec.y = e.clientY; if (!raf) raf = requestAnimationFrame(ciz); }
-      function birak() { imlec.x = imlec.y = -9999; if (!raf) raf = requestAnimationFrame(ciz); }
-      el.classList.add('yl-yakin-hazir');
-      addEventListener('pointermove', iz, { passive: true }); el.addEventListener('pointerleave', birak);
-      ctx.add(function () { removeEventListener('pointermove', iz); el.removeEventListener('pointerleave', birak); });
-    });
-
-    /* 6 — kartlarda imleci izleyen ışık */
-    gsap.utils.toArray('.yl-kaynaklar a,.yl-lab-kart').forEach(function (a) {
-      function iz(e) { var r = a.getBoundingClientRect(); a.style.setProperty('--mx', (e.clientX - r.left) + 'px'); a.style.setProperty('--my', (e.clientY - r.top) + 'px'); }
-      a.addEventListener('pointermove', iz);
-      ctx.add(function () { a.removeEventListener('pointermove', iz); });
-    });
+    /* v7: mıknatıslı düğme, harf yakınlık efekti ve imleç ışığı kaldırıldı (Apple sade etkileşim: basınca .95 küçülme) */
   });
 
   /* havadan sahnedeki rakamlar görünür olunca sıfırdan sayar (Magic UI NumberTicker uyarlaması) */

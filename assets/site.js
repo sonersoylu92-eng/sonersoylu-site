@@ -50,9 +50,9 @@
     serit.setAttribute('role', 'status');
     serit.style.cssText =
       'position:fixed;left:0;right:0;bottom:0;z-index:80;display:none;' +
-      'background:#16191c;color:#f6f4f0;padding:.7rem 1rem;text-align:center;' +
-      'font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.6875rem;' +
-      'letter-spacing:.16em;text-transform:uppercase';
+      'background:rgba(18,28,39,.92);color:#F3F5F7;padding:.8rem 1rem;text-align:center;' +
+      '-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);' +
+      'font-family:var(--sans);font-size:14px;letter-spacing:-.006em';
     serit.textContent = 'Çevrimdışısınız — kayıtlı sayfalar açılmaya devam eder';
     document.body.appendChild(serit);
     return serit;

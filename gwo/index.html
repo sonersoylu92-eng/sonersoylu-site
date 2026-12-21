@@ -19,26 +19,25 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/spacegrotesk-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter-latinext.woff2">
-<link rel="stylesheet" href="/style.css?v=c7cced2f">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter4-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/font/inter4-latinext.woff2"><link rel="stylesheet" href="/style.css?v=5282e70d">
 <style>
 
 .g-hero{padding:4rem 0 2rem}
 .g-hero h1{font-size:clamp(2rem,1.5rem + 2.2vw,2.75rem);line-height:1.08;
  margin-top:1.5rem;max-width:22ch}
-.g-back{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);
- font-size:.75rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);
- transition:color .2s}
+.g-back{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--sans);
+ font-size:.8125rem;text-transform:none;letter-spacing:-.01em;color:var(--muted);
+ transition:color .2s;font-weight:600}
 .g-back:hover{color:var(--ink)}
 .g-meta{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;
- font-family:var(--mono);font-size:.6875rem;letter-spacing:.16em;
- text-transform:uppercase;color:var(--muted)}
+ font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+ text-transform:none;color:var(--muted);font-weight:600}
 .lede{margin-top:1.75rem}
 
 .toc{border:1px solid var(--line);background:var(--surface);box-shadow:var(--shade);
  padding:1.5rem 1.6rem;margin-top:2.5rem}
-.toc p{font-family:var(--mono);font-size:.6875rem;letter-spacing:.18em;
- text-transform:uppercase;color:var(--muted)}
+.toc p{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+ text-transform:none;color:var(--muted);font-weight:600}
 .toc ol{margin-top:1rem;display:grid;gap:.15rem;counter-reset:t}
 .toc li{counter-increment:t}
 .toc a{display:flex;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line);
@@ -51,16 +50,16 @@
 /* kısa cevap: sayfanın ilk on saniyesi. Arayan cevabı burada bulmalı. */
 .kisa{margin-top:2.5rem;border:1px solid var(--line);border-left:3px solid var(--beacon);
  background:var(--surface);box-shadow:var(--shade);padding:1.5rem 1.6rem}
-.kisa .k{font-family:var(--mono);font-size:.6875rem;letter-spacing:.18em;
- text-transform:uppercase;color:var(--beacon)}
+.kisa .k{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+ text-transform:none;color:var(--beacon);font-weight:600}
 .kisa p{margin-top:.85rem;font-size:1rem;line-height:1.75}
 .kisa ol{margin-top:.85rem;padding-left:1.15rem;display:grid;gap:.5rem}
 .kisa li{font-size:.9375rem;line-height:1.7}
 .kisa li::marker{font-family:var(--mono);font-size:.8125rem;color:var(--beacon)}
 
 .gsec{border-top:1px solid var(--line);padding:3.5rem 0}
-.ghead .k{font-family:var(--mono);font-size:.6875rem;letter-spacing:.18em;
- text-transform:uppercase;color:var(--beacon)}
+.ghead .k{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+ text-transform:none;color:var(--beacon);font-weight:600}
 .ghead h2{margin-top:.5rem;font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem);letter-spacing:-.035em}
 .prose{margin-top:1.75rem;max-width:68ch}
 .prose p{margin-top:1.1rem;font-size:1rem;line-height:1.8}
@@ -83,8 +82,8 @@
  gap:.6rem 2rem;grid-template-columns:1fr}
 .steps li:last-child{border-bottom:1px solid var(--line)}
 @media (min-width:760px){.steps li{grid-template-columns:15rem 1fr}}
-.steps .n{display:block;font-family:var(--mono);font-size:.625rem;letter-spacing:.18em;
- text-transform:uppercase;color:var(--muted)}
+.steps .n{display:block;font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+ text-transform:none;color:var(--muted);font-weight:600}
 .steps h4{margin-top:.4rem;font-family:var(--sans);font-weight:500;font-size:1rem;
  letter-spacing:-.01em}
 .steps p{font-size:.9375rem;line-height:1.75;color:var(--muted)}
@@ -95,16 +94,16 @@
  border:1px solid var(--line);box-shadow:var(--shade)}
 .plan>div{background:var(--surface);padding:1.35rem 1.5rem;display:grid;gap:.55rem 1.75rem}
 @media (min-width:760px){.plan>div{grid-template-columns:9rem 1fr;align-items:start}}
-.plan .ay{font-family:var(--mono);font-size:.6875rem;letter-spacing:.16em;
- text-transform:uppercase;color:var(--beacon)}
+.plan .ay{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+ text-transform:none;color:var(--beacon);font-weight:600}
 .plan b{display:block;font-weight:500;font-size:.9375rem}
 .plan p{margin-top:.4rem;font-size:.875rem;line-height:1.7;color:var(--muted)}
 
 .cards{margin-top:1.5rem;display:grid;gap:1px;background:var(--line);
  border:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
 .cards>div{background:var(--surface);padding:1.35rem 1.45rem}
-.cards dt{font-family:var(--mono);font-size:.6875rem;letter-spacing:.16em;
- text-transform:uppercase;color:var(--muted)}
+.cards dt{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+ text-transform:none;color:var(--muted);font-weight:600}
 .cards dd{margin-top:.6rem;font-size:.9375rem;line-height:1.7}
 .cards dd b{font-weight:500}
 
@@ -113,8 +112,8 @@
  border:1px solid var(--line)}
 @media (min-width:760px){.vs{grid-template-columns:1fr 1fr}}
 .vs>div{background:var(--surface);padding:1.35rem 1.45rem}
-.vs .et{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;
- text-transform:uppercase;color:var(--muted)}
+.vs .et{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+ text-transform:none;color:var(--muted);font-weight:600}
 .vs .kotu .et{color:var(--muted)}
 .vs .iyi .et{color:var(--beacon)}
 .vs p{margin-top:.7rem;font-size:.9375rem;line-height:1.7}
@@ -125,8 +124,8 @@
  font-size:.875rem;min-width:34rem}
 .tablo th,.tablo td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid var(--line);
  vertical-align:top;line-height:1.6}
-.tablo th{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;
- text-transform:uppercase;color:var(--muted);font-weight:400;white-space:nowrap}
+.tablo th{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+ text-transform:none;color:var(--muted);font-weight:400;white-space:nowrap}
 .tablo tr:last-child td{border-bottom:0}
 .tablo td b{font-weight:500}
 .tablo .sn{font-family:var(--mono);color:var(--muted);white-space:nowrap}
@@ -150,8 +149,8 @@
 .komsu a{background:var(--surface);padding:1.35rem 1.45rem;text-decoration:none;
  color:inherit;display:grid;gap:.4rem;transition:background .25s}
 .komsu a:hover{background:var(--raise)}
-.komsu .et{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;
- text-transform:uppercase;color:var(--beacon)}
+.komsu .et{font-family:var(--sans);font-size:.8125rem;letter-spacing:-.01em;
+ text-transform:none;color:var(--beacon);font-weight:600}
 .komsu b{font-family:var(--serif);font-weight:400;font-variation-settings:"opsz" 40;
  font-size:1.125rem;letter-spacing:-.01em}
 .komsu span{font-size:.8125rem;line-height:1.6;color:var(--muted)}
@@ -688,7 +687,7 @@ ekipmanı belli bir yük aralığına göre sertifikalıdır.</b></p>
   <p class="ara-alt">Yukarı/aşağı ok ile gez, enter ile aç. Her yerde <b>/</b> tuşuyla açılır.</p>
  </div>
 </div>
-<script src="/assets/site.js?v=4c8a974d" defer></script>
+<script src="/assets/site.js?v=01648942" defer></script>
 <script src="/assets/ara.js?v=dd9fbf64" defer></script>
 <script>
 (function(){var b=document.getElementById("burger"),m=document.getElementById("mobmenu");
